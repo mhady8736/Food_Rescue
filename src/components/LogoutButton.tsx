@@ -21,7 +21,7 @@ export function LogoutButton() {
       type="button"
       onClick={logout}
       disabled={pending}
-      className="rounded-lg border border-forest/30 px-4 py-2 text-sm font-medium text-forest hover:bg-surface disabled:opacity-60"
+      className="whitespace-nowrap rounded-lg border border-forest/30 px-3 py-2 text-sm font-medium text-forest sm:px-4 hover:bg-surface disabled:opacity-60"
     >
       {pending ? "Logging out…" : "Log out"}
     </button>

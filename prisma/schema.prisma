@@ -40,6 +40,8 @@ enum ReservationStatus {
 // ---------- Tables ----------
 
 /// Everyone who uses the app: donors, receivers and admins.
+/// Users are never deleted (admins set status = suspended), so every relation
+/// to users uses onDelete: Restrict: the database refuses to delete a user who has data.
 model User {
   id            Int        @id @default(autoincrement())
   name          String
@@ -83,7 +85,7 @@ model Donation {
   status      DonationStatus @default(available)
   createdAt   DateTime       @default(now())
 
-  donor        User          @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  donor        User          @relation(fields: [donorId], references: [id], onDelete: Restrict)
   reservations Reservation[]
 
   @@index([donorId])
@@ -101,7 +103,7 @@ model Reservation {
   completedAt DateTime?
 
   donation Donation @relation(fields: [donationId], references: [id], onDelete: Cascade)
-  receiver User     @relation(fields: [receiverId], references: [id], onDelete: Cascade)
+  receiver User     @relation(fields: [receiverId], references: [id], onDelete: Restrict)
   reviews  Review[]
 
   @@index([donationId])
@@ -121,8 +123,8 @@ model Review {
   createdAt     DateTime @default(now())
 
   reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
-  reviewer    User        @relation("ReviewReviewer", fields: [reviewerId], references: [id], onDelete: Cascade)
-  reviewee    User        @relation("ReviewReviewee", fields: [revieweeId], references: [id], onDelete: Cascade)
+  reviewer    User        @relation("ReviewReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+  reviewee    User        @relation("ReviewReviewee", fields: [revieweeId], references: [id], onDelete: Restrict)
 
   @@unique([reservationId, reviewerId])
   @@index([reviewerId])
@@ -140,7 +142,7 @@ model Notification {
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId, isRead])
   @@map("notifications")
