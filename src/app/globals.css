@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Design tokens (Tailwind v4).
+  Every --color-* here becomes utilities like bg-primary, text-ink, border-mint.
+  Every --font-* here becomes utilities like font-heading, font-sans.
+*/
+@theme {
+  /* Brand colors */
+  --color-primary: #012d1d;
+  --color-forest: #1a4331;
+  --color-accent: #fdac6a;
+  --color-mint: #c6f0da;
+  --color-cream: #f9faf5; /* page background */
+  --color-surface: #f3f4ef;
+  --color-danger: #93000a;
+
+  /* Text colors */
+  --color-ink: #1a1c19; /* main text */
+  --color-muted: #5b6b61; /* secondary text (gray-green) */
+
+  /* Fonts (loaded from @fontsource-variable in layout.tsx) */
+  --font-heading: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
 }

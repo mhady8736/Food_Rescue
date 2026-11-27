@@ -1,0 +1,147 @@
+// Food Rescue database schema.
+// After changing this file run: npx prisma migrate dev --name <what-changed>
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------- Enums ----------
+
+enum Role {
+  donor
+  receiver
+  admin
+}
+
+enum UserStatus {
+  active
+  suspended
+}
+
+enum DonationStatus {
+  available
+  reserved
+  completed
+  expired
+}
+
+enum ReservationStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+}
+
+// ---------- Tables ----------
+
+/// Everyone who uses the app: donors, receivers and admins.
+model User {
+  id            Int        @id @default(autoincrement())
+  name          String
+  email         String     @unique
+  passwordHash  String
+  role          Role
+  status        UserStatus @default(active)
+  phone         String?
+  address       String?
+  lat           Float?
+  lng           Float?
+  ratingAverage Float      @default(0)
+  ratingCount   Int        @default(0)
+  createdAt     DateTime   @default(now())
+
+  donations       Donation[]
+  reservations    Reservation[]
+  reviewsWritten  Review[]       @relation("ReviewReviewer")
+  reviewsReceived Review[]       @relation("ReviewReviewee")
+  notifications   Notification[]
+
+  @@map("users")
+}
+
+/// Food offered by a donor.
+model Donation {
+  id          Int            @id @default(autoincrement())
+  donorId     Int
+  foodType    String
+  description String
+  quantity    Float
+  unit        String
+  imageUrl    String?
+  expiryTime  DateTime
+  pickupStart DateTime
+  pickupEnd   DateTime
+  address     String
+  lat         Float
+  lng         Float
+  notes       String?
+  status      DonationStatus @default(available)
+  createdAt   DateTime       @default(now())
+
+  donor        User          @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+
+  @@index([donorId])
+  @@index([status])
+  @@map("donations")
+}
+
+/// A receiver asking to pick up a donation.
+model Reservation {
+  id          Int               @id @default(autoincrement())
+  donationId  Int
+  receiverId  Int
+  status      ReservationStatus @default(pending)
+  reservedAt  DateTime          @default(now())
+  completedAt DateTime?
+
+  donation Donation @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  receiver User     @relation(fields: [receiverId], references: [id], onDelete: Cascade)
+  reviews  Review[]
+
+  @@index([donationId])
+  @@index([receiverId])
+  @@map("reservations")
+}
+
+/// A rating (1-5) one user leaves for another after a reservation.
+/// The 1-5 rule is enforced by a CHECK constraint in the migration SQL.
+model Review {
+  id            Int      @id @default(autoincrement())
+  reservationId Int
+  reviewerId    Int
+  revieweeId    Int
+  rating        Int
+  comment       String?
+  createdAt     DateTime @default(now())
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  reviewer    User        @relation("ReviewReviewer", fields: [reviewerId], references: [id], onDelete: Cascade)
+  reviewee    User        @relation("ReviewReviewee", fields: [revieweeId], references: [id], onDelete: Cascade)
+
+  @@unique([reservationId, reviewerId])
+  @@index([reviewerId])
+  @@index([revieweeId])
+  @@map("reviews")
+}
+
+/// Messages shown to a user inside the app.
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String
+  type      String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
