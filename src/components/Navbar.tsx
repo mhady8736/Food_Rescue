@@ -27,7 +27,7 @@ export async function Navbar() {
             {t.nav.browseFood}
           </Link>
         </div>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
           <Suspense fallback={<div className="h-9 w-40" aria-hidden />}>
             <NavUser />
           </Suspense>

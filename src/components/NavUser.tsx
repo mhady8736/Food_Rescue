@@ -1,4 +1,4 @@
-// User part of the navbar: login links, or (logged in) Add donation, Reservations,
+// User part of the navbar: login links, or (logged in) Dashboard, Add donation, Reservations,
 // the notifications bell with its unread count, the user's name and Log out.
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -12,7 +12,7 @@ export async function NavUser() {
 
   if (!user) {
     return (
-      <div className="flex items-center gap-1 sm:gap-3">
+      <div className="contents">
         <Link
           href="/login"
           className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-4"
@@ -33,7 +33,14 @@ export async function NavUser() {
   const hasReservations = user.role === "donor" || user.role === "receiver";
 
   return (
-    <div className="flex items-center gap-1 sm:gap-2">
+    // "contents": the links join the navbar row, so on phones they wrap together with the language switch.
+    <div className="contents">
+      <Link
+        href="/dashboard"
+        className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-3"
+      >
+        {t.nav.dashboard}
+      </Link>
       {user.role === "donor" && (
         <Link
           href="/donations/new"

@@ -3,7 +3,8 @@
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 
-const COOKIE_NAME = "fr_session";
+export const SESSION_COOKIE = "fr_session";
+const COOKIE_NAME = SESSION_COOKIE;
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getSecret(): Uint8Array {

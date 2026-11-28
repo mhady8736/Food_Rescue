@@ -1,6 +1,6 @@
 "use client";
 
-// The login form: email + password, then go home with the new session.
+// The login form: email + password, then go to the dashboard with the new session.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -38,7 +38,7 @@ export function LoginForm() {
         setError(errorText(data));
         return;
       }
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError(t.common.networkError);

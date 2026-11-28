@@ -17,6 +17,7 @@ const en = {
       reservations: "Reservations",
       notifications: "Notifications",
       notFound: "Page not found",
+      dashboard: "Dashboard",
     },
   },
 
@@ -35,6 +36,7 @@ const en = {
 
   nav: {
     browseFood: "Browse food",
+    dashboard: "Dashboard",
     logIn: "Log in",
     joinNow: "Join now",
     addDonation: "Add donation",
@@ -49,12 +51,95 @@ const en = {
   },
 
   home: {
-    title: "Food Rescue",
-    sampleHeading: "Sample heading",
-    sampleParagraph:
-      "This is a sample paragraph in the body font. Good food should feed people, not landfills.",
-    mutedLine: "This line uses the muted color for secondary text.",
-    colors: "Colors",
+    heroEyebrow: "Less waste, more meals",
+    heroTitle: "Rescue food. Feed people.",
+    heroText:
+      "Restaurants, bakeries and shops share the food they have left over. Food banks, shelters and volunteers nearby reserve it and pick it up the same day.",
+    joinCta: "Join the movement",
+    dashboardCta: "Go to dashboard",
+    browseCta: "Browse available food",
+    statsTitle: "Food Rescue so far",
+    stats: {
+      completedPickups: "Completed pickups",
+      donationsPosted: "Donations posted",
+      donors: "Donors",
+      receivers: "Receivers",
+    },
+    howTitle: "How it works",
+    steps: [
+      { title: "Post surplus food", text: "A donor adds what they have, how much, and when it can be picked up." },
+      { title: "Reserve it nearby", text: "Receivers see the food closest to them and reserve it in one tap." },
+      {
+        title: "Pick it up",
+        text: "The donor confirms, you both see each other's phone number, and the food gets picked up.",
+      },
+    ],
+    donorsTitle: "For donors",
+    donorsText:
+      "Restaurants, bakeries, shops and home cooks: turn food you would throw away into meals for people near you.",
+    donorsPoints: [
+      "Post a donation in under a minute",
+      "Confirm who picks it up",
+      "Follow every pickup from your dashboard",
+    ],
+    receiversTitle: "For receivers",
+    receiversText:
+      "Food banks, shelters and volunteers: find free food close to you and collect it before it goes to waste.",
+    receiversPoints: [
+      "See donations sorted by distance",
+      "Get notified when food is posted near you",
+      "Call the donor once they confirm",
+    ],
+    footerTagline: "Connecting surplus food with people who need it.",
+    footerLinks: "Footer links",
+  },
+
+  dashboard: {
+    title: "Dashboard",
+    hello: "Hi, {name}",
+    donorIntro: "Here's what's happening with your donations.",
+    receiverIntro: "Your reservations, and food available near you.",
+    statsLabel: "Your numbers",
+    addDonation: "+ Add new donation",
+    stats: {
+      activeDonations: "Active donations",
+      completedPickups: "Completed pickups",
+      waitingConfirm: "Waiting for your confirmation",
+      activeReservations: "Active reservations",
+      nearYou: "Available within {km} km",
+      availableNow: "Available donations",
+    },
+    pendingTitle: p({
+      one: "{count} reservation is waiting for you",
+      other: "{count} reservations are waiting for you",
+    }),
+    pendingText: "Confirm them so receivers can come and pick up the food.",
+    pendingItem: "{name} reserved {what}",
+    manageReservations: "Manage reservations →",
+    myDonations: "My donations",
+    noDonationsTitle: "You haven't posted any donations yet",
+    noDonationsText: "Have surplus food today? Post it and receivers nearby get notified.",
+    postFirst: "Post your first donation",
+    posted: "Posted {time}",
+    myReservations: "My active reservations",
+    noReservationsTitle: "No active reservations",
+    noReservationsText: "Reserve food from the list below, or browse everything that's available.",
+    from: "From {name}",
+    viewReservations: "View in Reservations →",
+    nearestTitle: "Nearest to you",
+    availableTitle: "Available now",
+    browseAll: "Browse all food →",
+    noFoodTitle: "No food available right now",
+    noFoodText: "Check back soon: new donations are posted every day.",
+    locationBrowser: "Distances from your current location.",
+    locationSaved: "Distances from your saved address.",
+    locationNone: "Share your location to see the nearest food first.",
+    useMyLocation: "Use my current location",
+    gettingLocation: "Getting your location…",
+    locationFailed: "Couldn't get your location.",
+    adminTitle: "Admin panel",
+    adminText: "Tools to manage users and donations are coming in the next update.",
+    browseFood: "Browse food",
   },
 
   roles: {

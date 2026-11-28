@@ -82,7 +82,7 @@ export function RegisterForm() {
         setErrors(fieldErrors(data));
         return;
       }
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError(t.common.networkError);
