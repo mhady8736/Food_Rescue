@@ -23,14 +23,16 @@ export async function expireOldDonations(now = new Date()): Promise<number> {
 
 /**
  * List donations.
- * - Public (no donorId): only "available" donations.
+ * - Public (no donorId): only "available" donations from donors who are not suspended.
  * - Mine (donorId given): all of that donor's donations, any status.
  * With lat/lng: adds distanceKm, sorts nearest first, and applies maxKm.
  */
 export async function listDonations(filters: ListDonationsFilters, donorId?: number) {
   await expireOldDonations();
 
-  const where: Prisma.DonationWhereInput = donorId ? { donorId } : { status: "available" };
+  const where: Prisma.DonationWhereInput = donorId
+    ? { donorId }
+    : { status: "available", donor: { status: "active" } };
   if (filters.foodType) where.foodType = filters.foodType;
   if (filters.q) {
     // SQLite "contains" is case-insensitive for English letters.
@@ -61,13 +63,28 @@ export async function listDonations(filters: ListDonationsFilters, donorId?: num
 
 export type DonationListItem = Awaited<ReturnType<typeof listDonations>>[number];
 
-/** One donation with its donor's public info, or null. Expires it first if needed. */
+/** One donation with its donor's public info (+ whether the donor is active), or null. Expires it first if needed. */
 export async function getDonation(id: number) {
   await expireOldDonations();
-  return db.donation.findUnique({
+  const row = await db.donation.findUnique({
     where: { id },
-    include: { donor: { select: donorPublicSelect } },
+    include: { donor: { select: { ...donorPublicSelect, status: true } } },
   });
+  if (!row) return null;
+  const { donor: { status, ...donor }, ...donation } = row;
+  return { ...donation, donor, donorActive: status === "active" };
+}
+
+/**
+ * Removed donations, and donations of suspended donors, are hidden from everyone
+ * except the donor and admins.
+ */
+export function isHiddenFrom(
+  donation: { status: string; donorId: number; donorActive: boolean },
+  viewer: { id: number; role: string } | null,
+): boolean {
+  if (donation.status !== "removed" && donation.donorActive) return false;
+  return viewer?.id !== donation.donorId && viewer?.role !== "admin";
 }
 
 export type DonationDetails = NonNullable<Awaited<ReturnType<typeof getDonation>>>;

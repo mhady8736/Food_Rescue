@@ -178,14 +178,15 @@ const ar: Dictionary = {
     other: "أخرى",
   },
 
+  // 3-10 = plural (few), 11-99 = singular with tanween (many: "13 صندوقًا"), 100+ = singular (other).
   units: {
-    meals: p({ one: "وجبة", few: "وجبات", other: "وجبة" }),
-    portions: p({ one: "حصة", few: "حصص", other: "حصة" }),
+    meals: p({ one: "وجبة", few: "وجبات", many: "وجبةً", other: "وجبة" }),
+    portions: p({ one: "حصة", few: "حصص", many: "حصةً", other: "حصة" }),
     kg: p({ other: "كجم" }),
-    pieces: p({ one: "قطعة", few: "قطع", other: "قطعة" }),
-    boxes: p({ one: "صندوق", few: "صناديق", other: "صندوق" }),
-    bags: p({ one: "كيس", few: "أكياس", other: "كيس" }),
-    liters: p({ one: "لتر", few: "لترات", other: "لتر" }),
+    pieces: p({ one: "قطعة", few: "قطع", many: "قطعةً", other: "قطعة" }),
+    boxes: p({ one: "صندوق", few: "صناديق", many: "صندوقًا", other: "صندوق" }),
+    bags: p({ one: "كيس", few: "أكياس", many: "كيسًا", other: "كيس" }),
+    liters: p({ one: "لتر", few: "لترات", many: "لترًا", other: "لتر" }),
   },
 
   time: {

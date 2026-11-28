@@ -10,7 +10,7 @@ import { fmt, plural } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
-import { type DonationDetails, getDonation } from "@/lib/donations";
+import { type DonationDetails, getDonation, isHiddenFrom } from "@/lib/donations";
 import { canSeePhone, getActiveReservation, getMyLatestReservation } from "@/lib/reservations";
 import { DeleteDonationButton } from "./DeleteDonationButton";
 import { ReserveButton } from "./ReserveButton";
@@ -47,8 +47,8 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
     getCurrentUser(),
   ]);
   if (!donation) notFound();
-  // Removed by an admin: only the donor and admins can still open it.
-  if (donation.status === "removed" && user?.id !== donation.donorId && user?.role !== "admin") notFound();
+  // Removed by an admin, or the donor is suspended: only the donor and admins can still open it.
+  if (isHiddenFrom(donation, user)) notFound();
 
   const now = new Date();
   const d = donation;

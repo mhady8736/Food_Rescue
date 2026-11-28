@@ -32,16 +32,17 @@ export async function reserveDonation(receiver: Actor, donationId: number) {
     // The conditional update is the "lock": it only succeeds while the donation is
     // still available and not expired. A second receiver gets count = 0.
     const { count } = await tx.donation.updateMany({
-      where: { id: donationId, status: "available", expiryTime: { gt: now } },
+      // donor must not be suspended (their donations are hidden from everyone)
+      where: { id: donationId, status: "available", expiryTime: { gt: now }, donor: { status: "active" } },
       data: { status: "reserved" },
     });
 
     if (count === 0) {
       const donation = await tx.donation.findUnique({
         where: { id: donationId },
-        select: { status: true, expiryTime: true },
+        select: { status: true, expiryTime: true, donor: { select: { status: true } } },
       });
-      if (!donation) throw new ApiError(404, "donationNotFound");
+      if (!donation || donation.donor.status !== "active") throw new ApiError(404, "donationNotFound");
       if (donation.status === "expired" || donation.expiryTime <= now) {
         throw new ApiError(409, "donationExpired");
       }

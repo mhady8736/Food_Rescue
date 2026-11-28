@@ -1,5 +1,5 @@
 // GET    /api/donations/[id]: public details (with donor name and rating).
-//        A donation removed by an admin is visible only to its donor and to admins.
+//        Removed donations and donations of suspended donors: only the donor and admins.
 // PATCH  /api/donations/[id]: owner only, only while "available".
 // DELETE /api/donations/[id]: owner only, not while reserved.
 import { NextResponse, connection } from "next/server";
@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { ApiError, handle, parseBody, parseId } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
 import { checkDonationTimes, updateDonationSchema } from "@/lib/donation-rules";
-import { donorPublicSelect, getDonation, hasActiveReservation } from "@/lib/donations";
+import { donorPublicSelect, getDonation, hasActiveReservation, isHiddenFrom } from "@/lib/donations";
 
 type Ctx = RouteContext<"/api/donations/[id]">;
 
@@ -28,11 +28,11 @@ export const GET = handle(async (_request: Request, ctx: Ctx) => {
   const id = parseId((await ctx.params).id);
   const donation = await getDonation(id);
   if (!donation) throw new ApiError(404, "donationNotFound");
-  if (donation.status === "removed") {
-    const viewer = await getCurrentUser();
-    if (viewer?.id !== donation.donorId && viewer?.role !== "admin") throw new ApiError(404, "donationNotFound");
-  }
-  return NextResponse.json({ donation });
+  if (isHiddenFrom(donation, await getCurrentUser())) throw new ApiError(404, "donationNotFound");
+  // donorActive is an internal flag, not part of the API response.
+  const { donorActive, ...publicDonation } = donation;
+  void donorActive;
+  return NextResponse.json({ donation: publicDonation });
 });
 
 export const PATCH = handle(async (request: Request, ctx: Ctx) => {
