@@ -1,5 +1,6 @@
-// Rules for what the API accepts (checked with zod before touching the database).
+// Rules for what the auth API accepts (checked with zod before touching the database).
 // Enum values are stored as text in SQLite, so the allowed values live here in code.
+// Error messages are error codes (keys of dictionary.errors), translated by the pages.
 import { z } from "zod";
 
 export const ROLES = ["donor", "receiver", "admin"] as const;
@@ -9,30 +10,30 @@ export type Role = (typeof ROLES)[number];
 export const SIGNUP_ROLES = ["donor", "receiver"] as const;
 
 const email = z
-  .string({ error: "Email is required." })
+  .string({ error: "emailRequired" })
   .trim()
   .toLowerCase()
-  .pipe(z.email({ error: "Enter a valid email address." }));
+  .pipe(z.email({ error: "emailInvalid" }));
 
 export const registerSchema = z.object({
   name: z
-    .string({ error: "Name is required." })
+    .string({ error: "nameRequired" })
     .trim()
-    .min(2, { error: "Name must be at least 2 characters." })
-    .max(100, { error: "Name is too long." }),
+    .min(2, { error: "nameMin" })
+    .max(100, { error: "nameMax" }),
   email,
   password: z
-    .string({ error: "Password is required." })
-    .min(8, { error: "Password must be at least 8 characters." })
-    .max(200, { error: "Password is too long." }),
-  role: z.enum(SIGNUP_ROLES, { error: 'Role must be "donor" or "receiver".' }),
-  phone: z.string().trim().max(30, { error: "Phone is too long." }).optional(),
-  address: z.string().trim().max(300, { error: "Address is too long." }).optional(),
-  lat: z.number().min(-90).max(90).optional(),
-  lng: z.number().min(-180).max(180).optional(),
+    .string({ error: "passwordRequired" })
+    .min(8, { error: "passwordMin" })
+    .max(200, { error: "passwordMax" }),
+  role: z.enum(SIGNUP_ROLES, { error: "roleInvalid" }),
+  phone: z.string().trim().max(30, { error: "phoneMax" }).optional(),
+  address: z.string().trim().max(300, { error: "addressMax" }).optional(),
+  lat: z.number({ error: "latInvalid" }).min(-90, { error: "latInvalid" }).max(90, { error: "latInvalid" }).optional(),
+  lng: z.number({ error: "lngInvalid" }).min(-180, { error: "lngInvalid" }).max(180, { error: "lngInvalid" }).optional(),
 });
 
 export const loginSchema = z.object({
   email,
-  password: z.string({ error: "Password is required." }).min(1, { error: "Password is required." }),
+  password: z.string({ error: "passwordRequired" }).min(1, { error: "passwordRequired" }),
 });

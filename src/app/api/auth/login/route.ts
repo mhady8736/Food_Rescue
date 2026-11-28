@@ -20,8 +20,8 @@ export const POST = handle(async (request: Request) => {
   });
   const passwordOk = await verifyPassword(password, account?.passwordHash ?? (await dummyHash));
 
-  if (!account || !passwordOk) throw new ApiError(401, "Invalid email or password.");
-  if (account.status === "suspended") throw new ApiError(403, "Your account is suspended.");
+  if (!account || !passwordOk) throw new ApiError(401, "invalidCredentials");
+  if (account.status === "suspended") throw new ApiError(403, "suspended");
 
   await createSession(account.id);
 

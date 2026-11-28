@@ -1,0 +1,83 @@
+"use client";
+
+// The login form: email + password, then go home with the new session.
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import {
+  errorBoxClass,
+  inputClass,
+  labelClass,
+  primaryButtonClass,
+} from "@/components/form-styles";
+import { useI18n } from "@/i18n/client";
+
+export function LoginForm() {
+  const router = useRouter();
+  const { t, errorText } = useI18n();
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setPending(true);
+
+    const form = new FormData(event.currentTarget);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: String(form.get("email") ?? ""),
+          password: String(form.get("password") ?? ""),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(errorText(data));
+        return;
+      }
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError(t.common.networkError);
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      <div>
+        <label htmlFor="email" className={labelClass}>{t.login.email}</label>
+        <input id="email" name="email" type="email" dir="ltr" required autoComplete="email" className={inputClass} />
+      </div>
+
+      <div>
+        <label htmlFor="password" className={labelClass}>{t.login.password}</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autoComplete="current-password"
+          className={inputClass}
+        />
+      </div>
+
+      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
+
+      <button type="submit" disabled={pending} className={primaryButtonClass}>
+        {pending ? t.login.submitting : t.login.submit}
+      </button>
+
+      <p className="text-center text-sm text-muted">
+        {t.login.newHere}{" "}
+        <Link href="/register" className="font-medium text-forest hover:underline">
+          {t.login.joinNow}
+        </Link>
+      </p>
+    </form>
+  );
+}

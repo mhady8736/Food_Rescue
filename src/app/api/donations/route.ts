@@ -5,7 +5,7 @@ import { NextResponse, connection } from "next/server";
 import { db } from "@/lib/db";
 import { handle, parseBody, parseQuery } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
-import { createDonationSchema, foodTypeLabel, listDonationsQuery } from "@/lib/donation-rules";
+import { createDonationSchema, listDonationsQuery } from "@/lib/donation-rules";
 import { donorPublicSelect, listDonations } from "@/lib/donations";
 import { notifyNearbyReceivers } from "@/lib/notifications";
 
@@ -36,7 +36,7 @@ export const POST = handle(async (request: Request) => {
       lng: donation.lng,
       quantity: donation.quantity,
       unit: donation.unit,
-      foodLabel: foodTypeLabel(donation.foodType),
+      foodType: donation.foodType,
       donorName: donation.donor.name,
     });
   } catch (error) {

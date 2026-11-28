@@ -5,10 +5,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
+import { fmt } from "@/i18n/core";
+import { useI18n } from "@/i18n/client";
 
 const REFRESH_MS = 30_000;
 
 export function NotificationBell({ initialCount }: { initialCount: number }) {
+  const { t } = useI18n();
   const [count, setCount] = useState(initialCount);
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
     };
   }, []);
 
-  const label = count > 0 ? `Notifications, ${count} unread` : "Notifications";
+  const label = count > 0 ? fmt(t.nav.notificationsUnread, { count }) : t.nav.notifications;
 
   return (
     <Link
@@ -52,7 +55,7 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
         <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
       </svg>
       {count > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-primary">
+        <span className="absolute -top-0.5 -end-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-primary">
           {count > 9 ? "9+" : count}
         </span>
       )}

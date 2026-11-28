@@ -37,13 +37,13 @@ function findPublicUser(id: number) {
  */
 export async function requireUser(...roles: Role[]) {
   const userId = await readSession();
-  if (!userId) throw new ApiError(401, "You need to log in.");
+  if (!userId) throw new ApiError(401, "loginRequired");
 
   const user = await findPublicUser(userId);
-  if (!user) throw new ApiError(401, "You need to log in.");
-  if (user.status === "suspended") throw new ApiError(403, "Your account is suspended.");
+  if (!user) throw new ApiError(401, "loginRequired");
+  if (user.status === "suspended") throw new ApiError(403, "suspended");
   if (roles.length > 0 && !roles.includes(user.role)) {
-    throw new ApiError(403, "You don't have permission to do this.");
+    throw new ApiError(403, "forbidden");
   }
   return user;
 }

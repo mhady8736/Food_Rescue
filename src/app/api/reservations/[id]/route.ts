@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { RESERVATION_ACTIONS, changeReservation } from "@/lib/reservations";
 
 const bodySchema = z.object({
-  action: z.enum(RESERVATION_ACTIONS, { error: 'action must be "confirm", "complete" or "cancel".' }),
+  action: z.enum(RESERVATION_ACTIONS, { error: "actionInvalid" }),
 });
 
 export const PATCH = handle(async (request: Request, ctx: RouteContext<"/api/reservations/[id]">) => {

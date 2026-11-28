@@ -3,7 +3,6 @@
 // the same moment can't both win (e.g. two receivers reserving the same donation).
 import { db } from "@/lib/db";
 import { ApiError } from "@/lib/api";
-import { foodTypeLabel } from "@/lib/donation-rules";
 import { expireOldDonations } from "@/lib/donations";
 import { notify } from "@/lib/notifications";
 import type { ReservationStatus } from "@/generated/prisma/enums";
@@ -16,8 +15,13 @@ export type ReservationAction = (typeof RESERVATION_ACTIONS)[number];
 export const ACTIVE_STATUSES = ["pending", "confirmed"] as const;
 export const PAST_STATUSES = ["completed", "cancelled"] as const;
 
-const describe = (d: { quantity: number; unit: string; foodType: string }) =>
-  `${d.quantity} ${d.unit} of ${foodTypeLabel(d.foodType).toLowerCase()}`;
+/** The values a reservation notification needs (its text is built in the reader's language). */
+const noteParams = (name: string, d: { quantity: number; unit: string; foodType: string }) => ({
+  name,
+  qty: d.quantity,
+  unit: d.unit,
+  foodType: d.foodType,
+});
 
 /** A receiver reserves a donation. Only one reservation can ever win. */
 export async function reserveDonation(receiver: Actor, donationId: number) {
@@ -37,11 +41,11 @@ export async function reserveDonation(receiver: Actor, donationId: number) {
         where: { id: donationId },
         select: { status: true, expiryTime: true },
       });
-      if (!donation) throw new ApiError(404, "Donation not found.");
+      if (!donation) throw new ApiError(404, "donationNotFound");
       if (donation.status === "expired" || donation.expiryTime <= now) {
-        throw new ApiError(409, "This donation has expired.");
+        throw new ApiError(409, "donationExpired");
       }
-      throw new ApiError(409, `Sorry, this donation is already ${donation.status}.`);
+      throw new ApiError(409, "donationTaken", { status: donation.status });
     }
 
     const reservation = await tx.reservation.create({
@@ -53,7 +57,7 @@ export async function reserveDonation(receiver: Actor, donationId: number) {
       {
         userId: reservation.donation.donorId,
         type: "reservation_created",
-        message: `${receiver.name} reserved your ${describe(reservation.donation)}. Please confirm it.`,
+        params: noteParams(receiver.name, reservation.donation),
         link: "/reservations",
       },
       tx,
@@ -65,9 +69,9 @@ export async function reserveDonation(receiver: Actor, donationId: number) {
 
 /** Rules for each action: who may do it, from which status, and the new status. */
 const RULES = {
-  confirm: { who: ["donor"], from: ["pending"], to: "confirmed" },
-  complete: { who: ["donor"], from: ["confirmed"], to: "completed" },
-  cancel: { who: ["donor", "receiver"], from: ["pending", "confirmed"], to: "cancelled" },
+  confirm: { who: ["donor"], from: ["pending"], to: "confirmed", wrongStatus: "cantConfirm" },
+  complete: { who: ["donor"], from: ["confirmed"], to: "completed", wrongStatus: "cantComplete" },
+  cancel: { who: ["donor", "receiver"], from: ["pending", "confirmed"], to: "cancelled", wrongStatus: "cantCancel" },
 } as const;
 
 /** Confirm / complete / cancel a reservation, with all the permission and status checks. */
@@ -82,23 +86,20 @@ export async function changeReservation(user: Actor, reservationId: number, acti
         receiver: { select: { id: true, name: true } },
       },
     });
-    if (!reservation) throw new ApiError(404, "Reservation not found.");
+    if (!reservation) throw new ApiError(404, "reservationNotFound");
 
     const isDonor = reservation.donation.donorId === user.id;
     const isReceiver = reservation.receiverId === user.id;
     if (!isDonor && !isReceiver) {
-      throw new ApiError(403, "This reservation isn't yours.");
+      throw new ApiError(403, "reservationNotYours");
     }
 
     const side = isDonor ? "donor" : "receiver";
     if (!(rule.who as readonly string[]).includes(side)) {
-      throw new ApiError(403, `Only the donor can ${action === "complete" ? "mark it as picked up" : action} a reservation.`);
+      throw new ApiError(403, action === "complete" ? "onlyDonorComplete" : "onlyDonorConfirm");
     }
     if (!(rule.from as readonly string[]).includes(reservation.status)) {
-      throw new ApiError(
-        400,
-        `Can't ${action} a reservation that is ${reservation.status}. Allowed from: ${rule.from.join(" or ")}.`,
-      );
+      throw new ApiError(400, rule.wrongStatus, { status: reservation.status });
     }
 
     // Conditional update: fails if someone else changed it a moment ago.
@@ -107,7 +108,7 @@ export async function changeReservation(user: Actor, reservationId: number, acti
       where: { id: reservationId, status: { in: [...rule.from] } },
       data: { status: rule.to, ...(action === "complete" ? { completedAt: now } : {}) },
     });
-    if (count === 0) throw new ApiError(409, "This reservation was just changed. Refresh and try again.");
+    if (count === 0) throw new ApiError(409, "reservationChanged");
 
     // Keep the donation in step with the reservation.
     if (action === "complete") {
@@ -121,18 +122,12 @@ export async function changeReservation(user: Actor, reservationId: number, acti
     }
 
     // Tell the other side.
-    const food = describe(reservation.donation);
     const otherUserId = isDonor ? reservation.receiverId : reservation.donation.donorId;
-    const messages: Record<ReservationAction, string> = {
-      confirm: `${user.name} confirmed your reservation for ${food}. You can now see their phone number.`,
-      complete: `${user.name} marked ${food} as picked up. Thank you for rescuing food!`,
-      cancel: `${user.name} cancelled the reservation for ${food}.`,
-    };
     await notify(
       {
         userId: otherUserId,
         type: `reservation_${rule.to}`,
-        message: messages[action],
+        params: noteParams(user.name, reservation.donation),
         link: action === "confirm" ? "/reservations" : "/reservations?tab=past",
       },
       tx,
@@ -153,7 +148,7 @@ export function canSeePhone(status: string): boolean {
  */
 export async function listMyReservations(user: Actor, statuses?: readonly ReservationStatus[]) {
   if (user.role !== "donor" && user.role !== "receiver") {
-    throw new ApiError(403, "Only donors and receivers have reservations.");
+    throw new ApiError(403, "reservationsRoleOnly");
   }
   const isDonor = user.role === "donor";
 

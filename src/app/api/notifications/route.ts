@@ -29,7 +29,7 @@ const markSchema = z.union(
     z.object({ id: z.number().int().positive() }).strict(),
     z.object({ all: z.literal(true) }).strict(),
   ],
-  { error: 'Send { "id": <number> } or { "all": true }.' },
+  { error: "markInvalid" },
 );
 
 export const PATCH = handle(async (request: Request) => {
@@ -44,7 +44,7 @@ export const PATCH = handle(async (request: Request) => {
   if ("id" in body && count === 0) {
     // Either not mine / doesn't exist, or already read.
     const exists = await db.notification.count({ where: { id: body.id, userId: user.id } });
-    if (!exists) throw new ApiError(404, "Notification not found.");
+    if (!exists) throw new ApiError(404, "notificationNotFound");
   }
 
   const unreadCount = await db.notification.count({ where: { userId: user.id, isRead: false } });

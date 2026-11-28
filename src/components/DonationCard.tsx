@@ -1,11 +1,12 @@
 // One donation in the browse grid. Clicking it opens the details page.
 import Link from "next/link";
-import { foodTypeLabel } from "@/lib/donation-rules";
-import type { DonationListItem } from "@/lib/donations";
-import { expiresInLabel, expiresSoon, formatPickupWindow } from "@/lib/format";
 import { StatusBadge } from "@/components/StatusBadge";
+import { fmt, plural } from "@/i18n/core";
+import { expiresSoon } from "@/i18n/format";
+import { getI18n } from "@/i18n/server";
+import type { DonationListItem } from "@/lib/donations";
 
-export function DonationCard({
+export async function DonationCard({
   donation: d,
   now,
   showStatus = false,
@@ -14,6 +15,7 @@ export function DonationCard({
   now: Date;
   showStatus?: boolean;
 }) {
+  const { t, f, locale } = await getI18n();
   const soon = expiresSoon(d.expiryTime, now);
 
   return (
@@ -27,16 +29,14 @@ export function DonationCard({
         <img src={d.imageUrl} alt="" className="h-40 w-full object-cover" />
       ) : (
         <div className="flex h-24 items-end bg-forest px-4 pb-3">
-          <span className="font-heading text-lg font-semibold text-mint">
-            {foodTypeLabel(d.foodType)}
-          </span>
+          <span className="font-heading text-lg font-semibold text-mint">{f.food(d.foodType)}</span>
         </div>
       )}
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-medium text-primary">
-            {foodTypeLabel(d.foodType)}
+            {f.food(d.foodType)}
           </span>
           {d.status === "available" && (
             <span
@@ -44,40 +44,42 @@ export function DonationCard({
                 soon ? "bg-accent text-primary" : "bg-surface text-muted"
               }`}
             >
-              {expiresInLabel(d.expiryTime, now)}
+              {f.expiresIn(d.expiryTime, now)}
             </span>
           )}
           {showStatus && <StatusBadge status={d.status} />}
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-primary">
-            {d.quantity} {d.unit}
-          </h3>
-          <p className="mt-1 line-clamp-2 text-sm text-muted">{d.description}</p>
+          <h3 className="text-lg font-semibold text-primary">{f.quantity(d.quantity, d.unit)}</h3>
+          <p dir="auto" className="mt-1 line-clamp-2 [text-align:match-parent] text-sm text-muted">{d.description}</p>
         </div>
 
         <dl className="mt-auto space-y-1.5 text-sm">
           <div className="flex gap-2">
-            <dt className="sr-only">Donor</dt>
+            <dt className="sr-only">{t.donation.donorLabel}</dt>
             <dd className="font-medium">
-              {d.donor.name}
+              <bdi>{d.donor.name}</bdi>
               {d.donor.ratingCount > 0 && (
-                <span className="ml-1 font-normal text-muted">
-                  ★ {d.donor.ratingAverage.toFixed(1)}
+                <span className="ms-1 font-normal text-muted">
+                  {plural(locale, t.donation.reviews, d.donor.ratingCount, {
+                    rating: f.number(Number(d.donor.ratingAverage.toFixed(1))),
+                  })}
                 </span>
               )}
             </dd>
           </div>
           <div>
-            <dt className="sr-only">Pickup window</dt>
-            <dd className="text-muted">🕒 {formatPickupWindow(d.pickupStart, d.pickupEnd)}</dd>
+            <dt className="sr-only">{t.donation.pickupLabel}</dt>
+            <dd className="text-muted">🕒 {f.pickupWindow(d.pickupStart, d.pickupEnd)}</dd>
           </div>
           <div className="flex items-start justify-between gap-3">
-            <dt className="sr-only">Address</dt>
-            <dd className="line-clamp-1 text-muted">📍 {d.address}</dd>
+            <dt className="sr-only">{t.donation.addressLabel}</dt>
+            <dd className="line-clamp-1 text-muted">📍 <bdi>{d.address}</bdi></dd>
             {d.distanceKm !== null && (
-              <dd className="shrink-0 font-medium text-forest">{d.distanceKm} km</dd>
+              <dd className="shrink-0 font-medium text-forest">
+                {fmt(t.common.km, { km: f.number(d.distanceKm) })}
+              </dd>
             )}
           </div>
         </dl>

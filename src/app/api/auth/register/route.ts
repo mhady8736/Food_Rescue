@@ -8,13 +8,11 @@ import { hashPassword } from "@/lib/password";
 import { createSession } from "@/lib/session";
 import { registerSchema } from "@/lib/validation";
 
-const EMAIL_TAKEN = "An account with this email already exists.";
-
 export const POST = handle(async (request: Request) => {
   const { password, ...data } = await parseBody(request, registerSchema);
 
   const existing = await db.user.findUnique({ where: { email: data.email }, select: { id: true } });
-  if (existing) throw new ApiError(409, EMAIL_TAKEN);
+  if (existing) throw new ApiError(409, "emailTaken");
 
   let user;
   try {
@@ -25,7 +23,7 @@ export const POST = handle(async (request: Request) => {
   } catch (error) {
     // Two sign-ups with the same email at the same moment: the unique index catches it.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-      throw new ApiError(409, EMAIL_TAKEN);
+      throw new ApiError(409, "emailTaken");
     }
     throw error;
   }

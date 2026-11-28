@@ -6,7 +6,10 @@ import { requireUser } from "@/lib/auth";
 import { reserveDonation } from "@/lib/reservations";
 
 const bodySchema = z.object({
-  donationId: z.number({ error: "donationId must be a number." }).int().positive(),
+  donationId: z
+    .number({ error: "donationIdInvalid" })
+    .int({ error: "donationIdInvalid" })
+    .positive({ error: "donationIdInvalid" }),
 });
 
 export const POST = handle(async (request: Request) => {

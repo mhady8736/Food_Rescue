@@ -1,9 +1,8 @@
 "use client";
 
-// Add / edit donation form. Shows each server validation error under its field.
+// Add / edit donation form. Shows each server validation error (translated) under its field.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FOOD_TYPES, FOOD_TYPE_LABELS, UNITS } from "@/lib/donation-rules";
 import {
   errorBoxClass,
   inputClass,
@@ -11,6 +10,8 @@ import {
   primaryButtonClass,
 } from "@/components/form-styles";
 import { useIsClient } from "@/components/useIsClient";
+import { useI18n } from "@/i18n/client";
+import { FOOD_TYPES, UNITS } from "@/lib/donation-rules";
 
 export type DonationFormValues = {
   foodType: string;
@@ -54,6 +55,7 @@ function FieldError({ message }: { message?: string }) {
 export function DonationForm({ mode, donationId, initial }: Props) {
   const router = useRouter();
   const isClient = useIsClient();
+  const { t, f, errorText, fieldErrors } = useI18n();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -66,23 +68,20 @@ export function DonationForm({ mode, donationId, initial }: Props) {
 
   function shareMyLocation() {
     if (!("geolocation" in navigator)) {
-      setLocationMessage("Your browser doesn't support location. Enter it manually below.");
+      setLocationMessage(t.donationForm.locationUnsupported);
       return;
     }
     setLocating(true);
     setLocationMessage(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setCoords({
-          lat: pos.coords.latitude.toFixed(6),
-          lng: pos.coords.longitude.toFixed(6),
-        });
+        setCoords({ lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) });
         setLocating(false);
-        setLocationMessage("Location added.");
+        setLocationMessage(t.donationForm.locationAdded);
       },
       () => {
         setLocating(false);
-        setLocationMessage("Couldn't get your location. Enter it manually below.");
+        setLocationMessage(t.donationForm.locationFailed);
       },
       { enableHighAccuracy: true, timeout: 10000 },
     );
@@ -121,16 +120,14 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrors(data.fields ?? {});
-        setFormError(
-          data.fields ? "Please fix the highlighted fields." : (data.error ?? "Something went wrong."),
-        );
+        setErrors(fieldErrors(data));
+        setFormError(data.fields ? t.donationForm.fixFields : errorText(data));
         return;
       }
       router.push(`/donations/${data.donation.id}`);
       router.refresh();
     } catch {
-      setFormError("Network error. Please try again.");
+      setFormError(t.common.networkError);
     } finally {
       setPending(false);
     }
@@ -149,32 +146,32 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       {formError && <p role="alert" className={errorBoxClass}>{formError}</p>}
 
       <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">The food</h2>
+        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionFood}</h2>
 
         <div>
-          <label htmlFor="foodType" className={labelClass}>Food type</label>
+          <label htmlFor="foodType" className={labelClass}>{t.donationForm.foodType}</label>
           <select
             id="foodType"
             name="foodType"
             defaultValue={initial?.foodType ?? ""}
             className={`${inputClass} ${err("foodType")}`}
           >
-            <option value="" disabled>Choose a food type…</option>
+            <option value="" disabled>{t.donationForm.chooseFoodType}</option>
             {FOOD_TYPES.map((type) => (
-              <option key={type} value={type}>{FOOD_TYPE_LABELS[type]}</option>
+              <option key={type} value={type}>{f.food(type)}</option>
             ))}
           </select>
           <FieldError message={errors.foodType} />
         </div>
 
         <div>
-          <label htmlFor="description" className={labelClass}>Description</label>
+          <label htmlFor="description" className={labelClass}>{t.donationForm.description}</label>
           <textarea
             id="description"
             name="description"
             rows={3}
             defaultValue={initial?.description ?? ""}
-            placeholder="What is it, how is it packed, anything receivers should know?"
+            placeholder={t.donationForm.descriptionPlaceholder}
             className={`${inputClass} ${err("description")}`}
           />
           <FieldError message={errors.description} />
@@ -182,7 +179,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="quantity" className={labelClass}>Quantity</label>
+            <label htmlFor="quantity" className={labelClass}>{t.donationForm.quantity}</label>
             <input
               id="quantity"
               name="quantity"
@@ -196,16 +193,16 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             <FieldError message={errors.quantity} />
           </div>
           <div>
-            <label htmlFor="unit" className={labelClass}>Unit</label>
+            <label htmlFor="unit" className={labelClass}>{t.donationForm.unit}</label>
             <select
               id="unit"
               name="unit"
               defaultValue={initial?.unit ?? ""}
               className={`${inputClass} ${err("unit")}`}
             >
-              <option value="" disabled>Unit…</option>
+              <option value="" disabled>{t.donationForm.chooseUnit}</option>
               {UNITS.map((unit) => (
-                <option key={unit} value={unit}>{unit}</option>
+                <option key={unit} value={unit}>{f.unitName(unit)}</option>
               ))}
             </select>
             <FieldError message={errors.unit} />
@@ -214,10 +211,10 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       </section>
 
       <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">When</h2>
+        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionWhen}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="pickupStart" className={labelClass}>Pickup from</label>
+            <label htmlFor="pickupStart" className={labelClass}>{t.donationForm.pickupFrom}</label>
             <input
               id="pickupStart"
               name="pickupStart"
@@ -228,7 +225,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             <FieldError message={errors.pickupStart} />
           </div>
           <div>
-            <label htmlFor="pickupEnd" className={labelClass}>Pickup until</label>
+            <label htmlFor="pickupEnd" className={labelClass}>{t.donationForm.pickupUntil}</label>
             <input
               id="pickupEnd"
               name="pickupEnd"
@@ -240,7 +237,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
           </div>
         </div>
         <div>
-          <label htmlFor="expiryTime" className={labelClass}>Food expires at</label>
+          <label htmlFor="expiryTime" className={labelClass}>{t.donationForm.expiresAt}</label>
           <input
             id="expiryTime"
             name="expiryTime"
@@ -248,15 +245,15 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             defaultValue={toLocalInput(initial?.expiryTime)}
             className={`${inputClass} ${err("expiryTime")}`}
           />
-          <p className="mt-1.5 text-xs text-muted">Pickup must end before (or when) the food expires.</p>
+          <p className="mt-1.5 text-xs text-muted">{t.donationForm.timeHint}</p>
           <FieldError message={errors.expiryTime} />
         </div>
       </section>
 
       <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">Where</h2>
+        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionWhere}</h2>
         <div>
-          <label htmlFor="address" className={labelClass}>Pickup address</label>
+          <label htmlFor="address" className={labelClass}>{t.donationForm.pickupAddress}</label>
           <input
             id="address"
             name="address"
@@ -272,17 +269,18 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             type="button"
             onClick={shareMyLocation}
             disabled={locating}
-            className="text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
+            className="text-start text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
           >
-            {locating ? "Getting your location…" : "📍 Use my current location"}
+            📍 {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
           </button>
           {locationMessage && <p className="mt-1 text-xs text-muted">{locationMessage}</p>}
 
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="lat" className="mb-1 block text-xs text-muted">Latitude</label>
+              <label htmlFor="lat" className="mb-1 block text-xs text-muted">{t.donationForm.latitude}</label>
               <input
                 id="lat"
+                dir="ltr"
                 inputMode="decimal"
                 value={coords.lat}
                 onChange={(e) => setCoords((c) => ({ ...c, lat: e.target.value }))}
@@ -291,9 +289,10 @@ export function DonationForm({ mode, donationId, initial }: Props) {
               />
             </div>
             <div>
-              <label htmlFor="lng" className="mb-1 block text-xs text-muted">Longitude</label>
+              <label htmlFor="lng" className="mb-1 block text-xs text-muted">{t.donationForm.longitude}</label>
               <input
                 id="lng"
+                dir="ltr"
                 inputMode="decimal"
                 value={coords.lng}
                 onChange={(e) => setCoords((c) => ({ ...c, lng: e.target.value }))}
@@ -302,20 +301,21 @@ export function DonationForm({ mode, donationId, initial }: Props) {
               />
             </div>
           </div>
-          {locationError && (
-            <FieldError message="Add the pickup location: use the button or type the coordinates." />
-          )}
+          {locationError && <FieldError message={t.donationForm.locationRequired} />}
         </div>
       </section>
 
       <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">Extras <span className="text-sm font-normal text-muted">(optional)</span></h2>
+        <h2 className="text-lg font-semibold text-forest">
+          {t.donationForm.sectionExtras} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
+        </h2>
         <div>
-          <label htmlFor="imageUrl" className={labelClass}>Image URL</label>
+          <label htmlFor="imageUrl" className={labelClass}>{t.donationForm.imageUrl}</label>
           <input
             id="imageUrl"
             name="imageUrl"
             type="url"
+            dir="ltr"
             defaultValue={initial?.imageUrl ?? ""}
             placeholder="https://…"
             className={`${inputClass} ${err("imageUrl")}`}
@@ -323,13 +323,13 @@ export function DonationForm({ mode, donationId, initial }: Props) {
           <FieldError message={errors.imageUrl} />
         </div>
         <div>
-          <label htmlFor="notes" className={labelClass}>Notes for the receiver</label>
+          <label htmlFor="notes" className={labelClass}>{t.donationForm.notes}</label>
           <textarea
             id="notes"
             name="notes"
             rows={2}
             defaultValue={initial?.notes ?? ""}
-            placeholder="e.g. Ask for Ahmed at the back door."
+            placeholder={t.donationForm.notesPlaceholder}
             className={`${inputClass} ${err("notes")}`}
           />
           <FieldError message={errors.notes} />
@@ -337,11 +337,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       </section>
 
       <button type="submit" disabled={pending} className={primaryButtonClass}>
-        {pending
-          ? "Saving…"
-          : mode === "create"
-            ? "Publish donation"
-            : "Save changes"}
+        {pending ? t.donationForm.saving : mode === "create" ? t.donationForm.publish : t.donationForm.save}
       </button>
     </form>
   );

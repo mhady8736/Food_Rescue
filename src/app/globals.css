@@ -19,9 +19,16 @@
   --color-ink: #1a1c19; /* main text */
   --color-muted: #5b6b61; /* secondary text (gray-green) */
 
-  /* Fonts (loaded from @fontsource-variable in layout.tsx) */
-  --font-heading: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Fonts (loaded from @fontsource-variable in layout.tsx).
+     Cairo is the fallback for any Arabic letters typed by users on English pages. */
+  --font-heading: "Outfit Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Lexend Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Arabic pages use Cairo for both headings and body text. */
+:root[lang="ar"] {
+  --font-heading: "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

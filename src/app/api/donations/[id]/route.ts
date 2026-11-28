@@ -15,9 +15,9 @@ async function loadOwnDonation(ctx: Ctx) {
   const id = parseId((await ctx.params).id);
   const user = await requireUser();
   const donation = await getDonation(id);
-  if (!donation) throw new ApiError(404, "Donation not found.");
+  if (!donation) throw new ApiError(404, "donationNotFound");
   if (donation.donorId !== user.id) {
-    throw new ApiError(403, "Only the donor who posted this donation can change it.");
+    throw new ApiError(403, "notOwner");
   }
   return donation;
 }
@@ -26,14 +26,14 @@ export const GET = handle(async (_request: Request, ctx: Ctx) => {
   await connection();
   const id = parseId((await ctx.params).id);
   const donation = await getDonation(id);
-  if (!donation) throw new ApiError(404, "Donation not found.");
+  if (!donation) throw new ApiError(404, "donationNotFound");
   return NextResponse.json({ donation });
 });
 
 export const PATCH = handle(async (request: Request, ctx: Ctx) => {
   const donation = await loadOwnDonation(ctx);
   if (donation.status !== "available") {
-    throw new ApiError(409, `This donation is ${donation.status} and can no longer be edited.`);
+    throw new ApiError(409, "donationNotEditable", { status: donation.status });
   }
 
   const changes = await parseBody(request, updateDonationSchema);
@@ -43,7 +43,7 @@ export const PATCH = handle(async (request: Request, ctx: Ctx) => {
   const timeErrors = checkDonationTimes(merged);
   const firstField = Object.keys(timeErrors)[0];
   if (firstField) {
-    throw new ApiError(400, `${firstField}: ${timeErrors[firstField]}`, timeErrors);
+    throw new ApiError(400, timeErrors[firstField as keyof typeof timeErrors]!, undefined, timeErrors);
   }
 
   const updated = await db.donation.update({
@@ -57,7 +57,7 @@ export const PATCH = handle(async (request: Request, ctx: Ctx) => {
 export const DELETE = handle(async (_request: Request, ctx: Ctx) => {
   const donation = await loadOwnDonation(ctx);
   if (donation.status === "reserved" || (await hasActiveReservation(donation.id))) {
-    throw new ApiError(409, "This donation is reserved and can't be deleted.");
+    throw new ApiError(409, "donationReservedNoDelete");
   }
 
   await db.donation.delete({ where: { id: donation.id } });

@@ -1,7 +1,11 @@
-// Creating notifications (server only). Each one has a message, a type and a link
-// to the page it's about. Pass `tx` to create it inside the same transaction as the change.
+// Creating notifications (server only). Each one saves its type, the values needed to
+// write it in any language (params), an English copy (message) and a link.
+// Pass `tx` to create it inside the same transaction as the change it's about.
 import { db } from "@/lib/db";
 import { distanceKm } from "@/lib/geo";
+import en from "@/i18n/dictionaries/en";
+import { createFormatter } from "@/i18n/format";
+import { type NotificationParams, notificationText } from "@/i18n/notification-text";
 import type { Prisma } from "@/generated/prisma/client";
 
 export type NotificationType =
@@ -13,11 +17,23 @@ export type NotificationType =
 
 type Client = Prisma.TransactionClient;
 
+const enFormat = createFormatter("en", en);
+
+function toRow(input: { userId: number; type: NotificationType; params: NotificationParams; link: string }) {
+  return {
+    userId: input.userId,
+    type: input.type,
+    link: input.link,
+    params: JSON.stringify(input.params),
+    message: notificationText(en, enFormat, input.type, input.params),
+  };
+}
+
 export async function notify(
-  input: { userId: number; type: NotificationType; message: string; link: string },
+  input: { userId: number; type: NotificationType; params: NotificationParams; link: string },
   client: Client = db,
 ) {
-  return client.notification.create({ data: input });
+  return client.notification.create({ data: toRow(input) });
 }
 
 export const NEARBY_KM = 10;
@@ -29,7 +45,7 @@ export async function notifyNearbyReceivers(donation: {
   lng: number;
   quantity: number;
   unit: string;
-  foodLabel: string;
+  foodType: string;
   donorName: string;
 }): Promise<number> {
   // Cheap box filter in SQL first (1° latitude ≈ 111 km), exact distance in code after.
@@ -53,12 +69,20 @@ export async function notifyNearbyReceivers(donation: {
   if (nearby.length === 0) return 0;
 
   await db.notification.createMany({
-    data: nearby.map((u) => ({
-      userId: u.id,
-      type: "donation_nearby",
-      message: `New near you (${u.km.toFixed(1)} km): ${donation.quantity} ${donation.unit} of ${donation.foodLabel.toLowerCase()} from ${donation.donorName}.`,
-      link: `/donations/${donation.id}`,
-    })),
+    data: nearby.map((u) =>
+      toRow({
+        userId: u.id,
+        type: "donation_nearby",
+        link: `/donations/${donation.id}`,
+        params: {
+          name: donation.donorName,
+          qty: donation.quantity,
+          unit: donation.unit,
+          foodType: donation.foodType,
+          km: Math.round(u.km * 10) / 10,
+        },
+      }),
+    ),
   });
   return nearby.length;
 }

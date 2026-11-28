@@ -1,4 +1,8 @@
-// Small colored pill showing a donation or reservation status.
+"use client";
+
+// Small colored pill showing a donation or reservation status (label translated).
+import { useI18n } from "@/i18n/client";
+
 const styles: Record<string, string> = {
   // donations
   available: "bg-mint text-primary",
@@ -13,13 +17,14 @@ const styles: Record<string, string> = {
 };
 
 export function StatusBadge({ status }: { status: string }) {
+  const { f } = useI18n();
   return (
     <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${
         styles[status] ?? "bg-surface text-muted"
       }`}
     >
-      {status}
+      {f.status(status)}
     </span>
   );
 }
