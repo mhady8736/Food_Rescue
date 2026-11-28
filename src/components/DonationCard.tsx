@@ -52,7 +52,8 @@ export async function DonationCard({
 
         <div>
           <h3 className="text-lg font-semibold text-primary">{f.quantity(d.quantity, d.unit)}</h3>
-          <p dir="auto" className="mt-1 line-clamp-2 [text-align:match-parent] text-sm text-muted">{d.description}</p>
+          {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
+          <p dir="auto" className="mt-1 line-clamp-2 text-sm text-muted rtl:text-right">{d.description}</p>
         </div>
 
         <dl className="mt-auto space-y-1.5 text-sm">

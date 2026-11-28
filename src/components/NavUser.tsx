@@ -1,5 +1,5 @@
-// User part of the navbar: login links, or (logged in) Dashboard, Add donation, Reservations,
-// the notifications bell with its unread count, the user's name and Log out.
+// User part of the navbar: login links, or (logged in) Dashboard, Admin (admins), Add donation,
+// Reservations, the notifications bell with its unread count, Profile and Log out.
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -41,6 +41,14 @@ export async function NavUser() {
       >
         {t.nav.dashboard}
       </Link>
+      {user.role === "admin" && (
+        <Link
+          href="/admin"
+          className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-3"
+        >
+          {t.nav.admin}
+        </Link>
+      )}
       {user.role === "donor" && (
         <Link
           href="/donations/new"
@@ -61,10 +69,13 @@ export async function NavUser() {
       )}
       {/* key: when the server count changes (after router.refresh) the bell restarts from it */}
       <NotificationBell key={unread} initialCount={unread} />
-      <span className="hidden text-sm lg:inline">
-        <span className="text-muted">{t.nav.hi} </span>
-        <bdi className="font-medium">{user.name}</bdi>
-      </span>
+      <Link
+        href="/profile"
+        title={user.name}
+        className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-3"
+      >
+        {t.nav.profile}
+      </Link>
       <LogoutButton />
     </div>
   );

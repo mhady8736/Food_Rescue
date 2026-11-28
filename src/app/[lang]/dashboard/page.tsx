@@ -176,9 +176,8 @@ async function DonorView({ user }: { user: User }) {
                     <p className="font-semibold text-primary">
                       {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
                     </p>
-                    <p dir="auto" className="mt-0.5 line-clamp-1 [text-align:match-parent] text-sm text-muted">
-                      {d.description}
-                    </p>
+                    {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
+          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right">{d.description}</p>
                     <p className="mt-1 text-xs text-muted">
                       🕒 {f.pickupWindow(d.pickupStart, d.pickupEnd)} ·{" "}
                       {fmt(t.dashboard.posted, { time: f.timeAgo(d.createdAt, now) })}
@@ -307,8 +306,8 @@ async function AdminView() {
       <span className="text-4xl" aria-hidden>🛠️</span>
       <h2 className="mt-3 text-2xl font-bold text-primary">{t.dashboard.adminTitle}</h2>
       <p className="mt-2 max-w-lg text-muted">{t.dashboard.adminText}</p>
-      <Link href="/donations" className={`mt-6 inline-block ${ctaClass}`}>
-        {t.dashboard.browseFood}
+      <Link href="/admin" className={`mt-6 inline-block ${ctaClass}`}>
+        {t.dashboard.adminOpen}
       </Link>
     </section>
   );

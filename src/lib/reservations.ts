@@ -160,18 +160,21 @@ export async function listMyReservations(user: Actor, statuses?: readonly Reserv
     include: {
       donation: { include: { donor: { select: { id: true, name: true, phone: true } } } },
       receiver: { select: { id: true, name: true, phone: true } },
+      // The rating this user gave on this reservation (receivers rate donors), if any.
+      reviews: { where: { reviewerId: user.id }, select: { rating: true } },
     },
     orderBy: { reservedAt: "desc" },
     take: 200,
   });
 
-  return rows.map(({ receiver, donation: { donor, ...donation }, ...reservation }) => {
+  return rows.map(({ receiver, reviews, donation: { donor, ...donation }, ...reservation }) => {
     const other = isDonor ? receiver : donor;
     const showPhone = canSeePhone(reservation.status);
     return {
       ...reservation,
       donation,
       myRole: user.role as "donor" | "receiver",
+      myRating: reviews[0]?.rating ?? null,
       otherPerson: {
         id: other.id,
         name: other.name,

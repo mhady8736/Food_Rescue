@@ -28,6 +28,7 @@ enum DonationStatus {
   reserved
   completed
   expired
+  removed // taken down by an admin (kept for history, hidden from browsing)
 }
 
 enum ReservationStatus {

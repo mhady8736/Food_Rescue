@@ -5,11 +5,12 @@ import type { Dictionary } from "./dictionaries/en";
 import type { Formatter } from "./format";
 
 export type NotificationParams = {
-  name: string; // the other person (or the donor, for "nearby")
+  name?: string; // the other person (or the donor, for "nearby"); none for admin actions
   qty: number;
   unit: string; // stored value, e.g. "meals"
   foodType: string; // stored value, e.g. "bakery"
   km?: number; // only for donation_nearby
+  rating?: number; // only for review_received (1-5)
 };
 
 export function notificationText(
@@ -25,9 +26,10 @@ export function notificationText(
   if (!data || !template) return fallback;
 
   return fmt(template, {
-    name: data.name,
+    name: data.name ?? "",
     what: f.quantityOf(data.qty, data.unit, data.foodType),
     km: data.km !== undefined ? f.number(data.km) : "",
+    rating: data.rating !== undefined ? f.number(data.rating) : "",
   });
 }
 

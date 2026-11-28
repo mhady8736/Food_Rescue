@@ -13,7 +13,10 @@ export type NotificationType =
   | "reservation_created"
   | "reservation_confirmed"
   | "reservation_completed"
-  | "reservation_cancelled";
+  | "reservation_cancelled"
+  | "review_received"
+  | "donation_removed"
+  | "reservation_removed";
 
 type Client = Prisma.TransactionClient;
 

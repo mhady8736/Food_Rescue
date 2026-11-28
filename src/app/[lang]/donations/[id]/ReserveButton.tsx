@@ -1,7 +1,6 @@
 "use client";
 
-// "Reserve now" for receivers: POST /api/reservations, then reload the page data
-// so the details page shows the new reservation status.
+// "Reserve now" for receivers: POST /api/reservations, then show the success screen.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
@@ -21,13 +20,13 @@ export function ReserveButton({ donationId }: { donationId: number }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ donationId }),
       });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
         setError(errorText(data));
         router.refresh(); // e.g. someone else just reserved it: show the new state
         return;
       }
-      router.refresh();
+      router.push(`/success?type=reservation&id=${data.reservation.id}`);
     } catch {
       setError(t.common.networkError);
     } finally {

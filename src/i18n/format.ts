@@ -25,6 +25,12 @@ export function createFormatter(locale: Locale, t: Dictionary) {
     minute: "2-digit",
     hour12: true,
   });
+  const dateOnly = new Intl.DateTimeFormat(tag, {
+    timeZone: APP_TIME_ZONE,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
   const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE });
   const number = new Intl.NumberFormat(tag, { maximumFractionDigits: 2 });
 
@@ -32,6 +38,9 @@ export function createFormatter(locale: Locale, t: Dictionary) {
 
   return {
     dateTime,
+
+    /** "28 November 2026" / "28 نوفمبر 2026". */
+    date: (date: Date) => dateOnly.format(date),
 
     /** "Fri 28 Nov, 6:00 pm – 9:00 pm" (two full dates if it spans days). */
     pickupWindow(start: Date, end: Date) {

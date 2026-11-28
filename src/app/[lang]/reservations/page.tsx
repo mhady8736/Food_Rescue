@@ -14,6 +14,7 @@ import {
   type MyReservation,
   listMyReservations,
 } from "@/lib/reservations";
+import { RateDonor } from "./RateDonor";
 import { ReservationActions } from "./ReservationActions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -121,7 +122,8 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
           <Link href={`/donations/${d.id}`} className="font-heading text-lg font-semibold text-primary hover:underline">
             {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
           </Link>
-          <p dir="auto" className="mt-0.5 line-clamp-1 [text-align:match-parent] text-sm text-muted">{d.description}</p>
+          {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
+          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right">{d.description}</p>
         </div>
         <StatusBadge status={r.status} />
       </div>
@@ -131,7 +133,9 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
           <dt className="text-xs uppercase tracking-wide text-muted">
             {other.role === "donor" ? t.reservations.donor : t.reservations.receiver}
           </dt>
-          <dd className="mt-0.5 font-medium"><bdi>{other.name}</bdi></dd>
+          <dd className="mt-0.5 font-medium">
+            <Link href={`/users/${other.id}`} className="hover:underline"><bdi>{other.name}</bdi></Link>
+          </dd>
           <dd className="mt-0.5">
             {other.phoneVisible ? (
               other.phone ? (
@@ -161,6 +165,9 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
           {r.completedAt && ` · ${fmt(t.reservations.pickedUpAt, { date: f.dateTime(r.completedAt) })}`}
         </p>
         <ReservationActions reservationId={r.id} status={r.status} myRole={r.myRole} />
+        {r.status === "completed" && r.myRole === "receiver" && (
+          <RateDonor reservationId={r.id} donorName={other.name} myRating={r.myRating} />
+        )}
       </div>
     </article>
   );

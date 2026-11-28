@@ -47,6 +47,8 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
     getCurrentUser(),
   ]);
   if (!donation) notFound();
+  // Removed by an admin: only the donor and admins can still open it.
+  if (donation.status === "removed" && user?.id !== donation.donorId && user?.role !== "admin") notFound();
 
   const now = new Date();
   const d = donation;
@@ -82,7 +84,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
         <h1 className="mt-3 text-3xl font-bold text-primary sm:text-4xl">
           {f.quantityOf(d.quantity, d.unit, d.foodType)}
         </h1>
-        <p dir="auto" className="mt-4 whitespace-pre-line [text-align:match-parent] leading-relaxed">{d.description}</p>
+        <p dir="auto" className="mt-4 whitespace-pre-line rtl:text-right leading-relaxed">{d.description}</p>
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-2">
           <Info label={t.donation.pickupWindow} value={f.pickupWindow(d.pickupStart, d.pickupEnd)} />
@@ -108,7 +110,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
         {d.notes && (
           <div className="mt-8 rounded-2xl bg-surface p-5">
             <h2 className="text-sm font-semibold text-forest">{t.donation.notesTitle}</h2>
-            <p dir="auto" className="mt-1 whitespace-pre-line [text-align:match-parent]">{d.notes}</p>
+            <p dir="auto" className="mt-1 whitespace-pre-line rtl:text-right">{d.notes}</p>
           </div>
         )}
       </div>
@@ -116,7 +118,13 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
       <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
         <div className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-xs uppercase tracking-wide text-muted">{t.donation.donatedBy}</p>
-          <p dir="auto" className="mt-1 [text-align:match-parent] font-heading text-xl font-semibold text-primary">{d.donor.name}</p>
+          <Link
+            href={`/users/${d.donor.id}`}
+            dir="auto"
+            className="mt-1 block rtl:text-right font-heading text-xl font-semibold text-primary hover:underline"
+          >
+            {d.donor.name}
+          </Link>
           <p className="mt-1 text-sm text-muted">
             {d.donor.ratingCount > 0
               ? plural(locale, t.donation.reviews, d.donor.ratingCount, {
@@ -160,7 +168,7 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
               <p className="text-xs uppercase tracking-wide text-muted">{t.donation.reservedBy}</p>
               <StatusBadge status={active.status} />
             </div>
-            <p dir="auto" className="mt-1 [text-align:match-parent] font-heading text-lg font-semibold text-primary">{active.receiver.name}</p>
+            <p dir="auto" className="mt-1 rtl:text-right font-heading text-lg font-semibold text-primary">{active.receiver.name}</p>
             <p className="mt-1 text-sm">
               {canSeePhone(active.status) && active.receiver.phone ? (
                 <a href={`tel:${active.receiver.phone}`} className="text-forest hover:underline">

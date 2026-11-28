@@ -124,7 +124,10 @@ export function DonationForm({ mode, donationId, initial }: Props) {
         setFormError(data.fields ? t.donationForm.fixFields : errorText(data));
         return;
       }
-      router.push(`/donations/${data.donation.id}`);
+      // New donation: success screen. Edit: back to the donation.
+      router.push(
+        mode === "create" ? `/success?type=donation&id=${data.donation.id}` : `/donations/${data.donation.id}`,
+      );
       router.refresh();
     } catch {
       setFormError(t.common.networkError);
