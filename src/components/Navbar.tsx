@@ -7,7 +7,8 @@ import { NavUser } from "@/components/NavUser";
 export function Navbar() {
   return (
     <header className="border-b border-ink/10 bg-cream">
-      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      {/* flex-wrap: on narrow phones the right side drops to a second row instead of overflowing */}
+      <nav className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 py-2 sm:px-6">
         <div className="flex items-center gap-1 sm:gap-6">
           <Link href="/" className="font-heading text-lg font-bold text-primary sm:text-xl">
             Food Rescue

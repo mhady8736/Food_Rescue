@@ -1,5 +1,5 @@
 // /donations/[id]: full details. The owner sees Edit/Delete; receivers see "Reserve now"
-// (disabled until reservations are built in the next step).
+// and, after reserving, their reservation status; the owner sees who reserved it.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -9,7 +9,9 @@ import { getCurrentUser } from "@/lib/auth";
 import { foodTypeLabel } from "@/lib/donation-rules";
 import { type DonationDetails, getDonation } from "@/lib/donations";
 import { expiresInLabel, expiresSoon, formatDateTime, formatPickupWindow } from "@/lib/format";
+import { canSeePhone, getActiveReservation, getMyLatestReservation } from "@/lib/reservations";
 import { DeleteDonationButton } from "./DeleteDonationButton";
+import { ReserveButton } from "./ReserveButton";
 
 export default function DonationPage({ params }: PageProps<"/donations/[id]">) {
   return (
@@ -124,22 +126,42 @@ function Info({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-function Actions({
-  donation,
-  user,
-}: {
-  donation: DonationDetails;
-  user: Awaited<ReturnType<typeof getCurrentUser>>;
-}) {
+
+type Viewer = Awaited<ReturnType<typeof getCurrentUser>>;
+
+/** Right-hand box: what this visitor can do with the donation. */
+async function Actions({ donation, user }: { donation: DonationDetails; user: Viewer }) {
   const isOwner = user?.id === donation.donorId;
 
   if (isOwner) {
+    const active = await getActiveReservation(donation.id);
     const canEdit = donation.status === "available";
-    const canDelete = donation.status !== "reserved";
+    const canDelete = donation.status !== "reserved" && !active;
     return (
       <div className="space-y-3 rounded-2xl bg-surface p-5">
         <p className="text-sm font-medium">This is your donation.</p>
-        {canEdit && (
+        {active && (
+          <div className="rounded-xl bg-white p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs uppercase tracking-wide text-muted">Reserved by</p>
+              <StatusBadge status={active.status} />
+            </div>
+            <p className="mt-1 font-heading text-lg font-semibold text-primary">{active.receiver.name}</p>
+            <p className="mt-1 text-sm">
+              {canSeePhone(active.status) && active.receiver.phone ? (
+                <a href={`tel:${active.receiver.phone}`} className="text-forest hover:underline">
+                  📞 {active.receiver.phone}
+                </a>
+              ) : (
+                <span className="text-muted">Phone shown after confirmation</span>
+              )}
+            </p>
+            <Link href="/reservations" className="mt-3 inline-block text-sm font-medium text-forest hover:underline">
+              Manage in Reservations →
+            </Link>
+          </div>
+        )}
+        {canEdit && !active && (
           <Link
             href={`/donations/${donation.id}/edit`}
             className="block w-full rounded-lg bg-primary px-5 py-2.5 text-center font-semibold text-cream hover:bg-forest"
@@ -154,6 +176,33 @@ function Actions({
         )}
       </div>
     );
+  }
+
+  if (user?.role === "receiver") {
+    const mine = await getMyLatestReservation(donation.id, user.id);
+    const myActive = mine && (mine.status === "pending" || mine.status === "confirmed");
+
+    if (mine && (myActive || mine.status === "completed")) {
+      const text = {
+        pending: "Waiting for the donor to confirm. You'll get a notification.",
+        confirmed: "Confirmed! The donor's phone is on your Reservations page.",
+        completed: "You picked this up. Thank you for rescuing food!",
+      }[mine.status as "pending" | "confirmed" | "completed"];
+      return (
+        <div className="rounded-2xl bg-mint/40 p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-primary">Your reservation</p>
+            <StatusBadge status={mine.status} />
+          </div>
+          <p className="mt-2 text-sm">{text}</p>
+          <Link href="/reservations" className="mt-3 inline-block text-sm font-medium text-forest hover:underline">
+            Go to my reservations →
+          </Link>
+        </div>
+      );
+    }
+
+    if (donation.status === "available") return <ReserveButton donationId={donation.id} />;
   }
 
   if (donation.status !== "available") {
@@ -172,21 +221,6 @@ function Actions({
       >
         Log in to reserve
       </Link>
-    );
-  }
-
-  if (user.role === "receiver") {
-    return (
-      <div>
-        <button
-          type="button"
-          disabled
-          className="w-full cursor-not-allowed rounded-lg bg-accent px-5 py-3 font-semibold text-primary opacity-60"
-        >
-          Reserve now
-        </button>
-        <p className="mt-2 text-center text-xs text-muted">Reservations are coming soon.</p>
-      </div>
     );
   }
 

@@ -1,9 +1,15 @@
-// Small colored pill showing a donation's status.
+// Small colored pill showing a donation or reservation status.
 const styles: Record<string, string> = {
+  // donations
   available: "bg-mint text-primary",
   reserved: "bg-accent/30 text-primary",
-  completed: "bg-surface text-muted",
   expired: "bg-danger/10 text-danger",
+  // reservations
+  pending: "bg-accent/30 text-primary",
+  confirmed: "bg-mint text-primary",
+  cancelled: "bg-danger/10 text-danger",
+  // both
+  completed: "bg-surface text-muted",
 };
 
 export function StatusBadge({ status }: { status: string }) {

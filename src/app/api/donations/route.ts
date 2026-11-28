@@ -5,8 +5,9 @@ import { NextResponse, connection } from "next/server";
 import { db } from "@/lib/db";
 import { handle, parseBody, parseQuery } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
-import { createDonationSchema, listDonationsQuery } from "@/lib/donation-rules";
+import { createDonationSchema, foodTypeLabel, listDonationsQuery } from "@/lib/donation-rules";
 import { donorPublicSelect, listDonations } from "@/lib/donations";
+import { notifyNearbyReceivers } from "@/lib/notifications";
 
 export const GET = handle(async (request: Request) => {
   await connection(); // always run at request time (never cached at build)
@@ -25,5 +26,22 @@ export const POST = handle(async (request: Request) => {
     data: { ...data, donorId: donor.id, status: "available" },
     include: { donor: { select: donorPublicSelect } },
   });
-  return NextResponse.json({ donation }, { status: 201 });
+
+  // Let receivers within 10 km know. A failure here must not undo the donation.
+  let notifiedReceivers = 0;
+  try {
+    notifiedReceivers = await notifyNearbyReceivers({
+      id: donation.id,
+      lat: donation.lat,
+      lng: donation.lng,
+      quantity: donation.quantity,
+      unit: donation.unit,
+      foodLabel: foodTypeLabel(donation.foodType),
+      donorName: donation.donor.name,
+    });
+  } catch (error) {
+    console.error("Failed to notify nearby receivers", error);
+  }
+
+  return NextResponse.json({ donation, notifiedReceivers }, { status: 201 });
 });
