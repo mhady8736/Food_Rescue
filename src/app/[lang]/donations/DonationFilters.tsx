@@ -35,6 +35,8 @@ export function DonationFilters() {
       const value = String(form.get(key) ?? "").trim();
       if (value) next.set(key, value);
     }
+    const view = params.get("view");
+    if (view) next.set("view", view); // stay on the map (or list) when filtering
     if (hasLocation) {
       next.set("lat", lat!);
       next.set("lng", lng!);

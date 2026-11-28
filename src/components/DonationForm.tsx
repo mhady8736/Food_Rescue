@@ -9,6 +9,7 @@ import {
   labelClass,
   primaryButtonClass,
 } from "@/components/form-styles";
+import { LocationPickerLazy } from "@/components/map/MapLoaders";
 import { useIsClient } from "@/components/useIsClient";
 import { useI18n } from "@/i18n/client";
 import { FOOD_TYPES, UNITS } from "@/lib/donation-rules";
@@ -143,6 +144,14 @@ export function DonationForm({ mode, donationId, initial }: Props) {
 
   const err = (field: string) => (errors[field] ? "border-danger focus:border-danger" : "");
   const locationError = errors.lat ?? errors.lng;
+  // The map pin follows the two coordinate fields (when they hold valid numbers).
+  const pinLat = Number(coords.lat);
+  const pinLng = Number(coords.lng);
+  const pin =
+    coords.lat.trim() !== "" && coords.lng.trim() !== "" && Number.isFinite(pinLat) && Number.isFinite(pinLng) &&
+    Math.abs(pinLat) <= 90 && Math.abs(pinLng) <= 180
+      ? { lat: pinLat, lng: pinLng }
+      : null;
 
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
@@ -277,6 +286,17 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             📍 {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
           </button>
           {locationMessage && <p className="mt-1 text-xs text-muted">{locationMessage}</p>}
+
+          <p className="mt-3 text-xs text-muted">{t.map.pickHint}</p>
+          <div className="mt-2 h-60 overflow-hidden rounded-lg border border-ink/10 sm:h-72">
+            <LocationPickerLazy
+              value={pin}
+              onChange={(p) => {
+                setCoords({ lat: String(p.lat), lng: String(p.lng) });
+                setLocationMessage(null);
+              }}
+            />
+          </div>
 
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div>

@@ -118,9 +118,14 @@ async function LiveStats() {
   return (
     <section aria-labelledby="stats-title" className="border-b border-ink/10 bg-surface">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-        <h2 id="stats-title" className="text-sm font-semibold uppercase tracking-widest text-muted">
-          {t.home.statsTitle}
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="stats-title" className="text-sm font-semibold uppercase tracking-widest text-muted">
+            {t.home.statsTitle}
+          </h2>
+          <Link href="/impact" className="text-sm font-medium text-forest hover:underline">
+            {t.home.impactLink}
+          </Link>
+        </div>
         <dl className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
           {items.map((item) => (
             <div key={item.label} className="flex flex-col-reverse">
@@ -181,6 +186,7 @@ async function Footer() {
         </div>
         <nav aria-label={t.home.footerLinks} className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-forest">
           <Link href="/donations" className="hover:underline">{t.nav.browseFood}</Link>
+          <Link href="/impact" className="hover:underline">{t.nav.impact}</Link>
           <Link href="/register" className="hover:underline">{t.nav.joinNow}</Link>
           <Link href="/login" className="hover:underline">{t.nav.logIn}</Link>
         </nav>

@@ -1,4 +1,4 @@
-// Top bar shown on every page. The logo, "Browse food" and the language switch are static;
+// Top bar shown on every page. The logo, "Browse food", "Impact" and the language switch are static;
 // the user part depends on the login cookie, so it streams in behind <Suspense>.
 import Link from "next/link";
 import { Suspense } from "react";
@@ -25,6 +25,12 @@ export async function Navbar() {
             className="rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-3"
           >
             {t.nav.browseFood}
+          </Link>
+          <Link
+            href="/impact"
+            className="rounded-lg px-2 py-2 text-sm font-medium text-forest hover:bg-surface sm:px-3"
+          >
+            {t.nav.impact}
           </Link>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">

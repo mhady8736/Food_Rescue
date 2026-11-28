@@ -32,12 +32,21 @@ export function createFormatter(locale: Locale, t: Dictionary) {
     year: "numeric",
   });
   const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE });
+  // For calendar days given as "2026-11-28" (already a Cairo day, so formatted in UTC).
+  const dayShort = new Intl.DateTimeFormat(tag, { timeZone: "UTC", day: "numeric", month: "short" });
+  const dayLong = new Intl.DateTimeFormat(tag, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
   const number = new Intl.NumberFormat(tag, { maximumFractionDigits: 2 });
 
   const dateTime = (date: Date) => dayTime.format(date);
 
   return {
     dateTime,
+
+    /** A calendar day "2026-11-28" -> "28 Nov" (short) or "Saturday 28 November" (long). */
+    day(key: string, style: "short" | "long" = "short") {
+      const date = new Date(`${key}T12:00:00Z`);
+      return (style === "short" ? dayShort : dayLong).format(date);
+    },
 
     /** "28 November 2026" / "28 نوفمبر 2026". */
     date: (date: Date) => dateOnly.format(date),

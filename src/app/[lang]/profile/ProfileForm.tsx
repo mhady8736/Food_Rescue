@@ -1,10 +1,11 @@
 "use client";
 
 // Edit name, phone, address and location. Sends PATCH /api/profile.
-// Empty phone/address = remove them. Location: browser location, or remove it.
+// Empty phone/address = remove them. Location: click the map, use the browser location, or remove it.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles";
+import { LocationPickerLazy } from "@/components/map/MapLoaders";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 
@@ -158,6 +159,17 @@ export function ProfileForm({
           )}
         </div>
         {locationError && <p className="mt-1 text-xs text-danger">{locationError}</p>}
+        <p className="mt-3 text-xs text-muted">{t.map.pickHint}</p>
+        <div className="mt-2 h-60 overflow-hidden rounded-lg border border-ink/10">
+          <LocationPickerLazy
+            value={coords}
+            onChange={(p) => {
+              setCoords(p);
+              setDone(false);
+              setLocationError(null);
+            }}
+          />
+        </div>
         <p className="mt-1 text-xs text-muted">{t.profile.locationHint}</p>
         {fieldError("lat")}
       </div>
