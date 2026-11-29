@@ -2,6 +2,7 @@
 
 // Bell icon with the unread count. Starts with the count from the server, then checks
 // GET /api/notifications?countOnly=1 every 30 seconds (and right after marking as read).
+import { Bell } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
@@ -49,13 +50,11 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
       href="/notifications"
       aria-label={label}
       title={label}
-      className="relative rounded-lg p-2 text-forest hover:bg-surface"
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-forest transition-colors hover:bg-forest/5"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" />
-      </svg>
+      <Bell className="h-5 w-5" aria-hidden />
       {count > 0 && (
-        <span className="absolute -top-0.5 -end-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-primary">
+        <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-primary ring-2 ring-cream">
           {count > 9 ? "9+" : count}
         </span>
       )}

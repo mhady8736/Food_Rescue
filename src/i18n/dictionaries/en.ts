@@ -55,6 +55,11 @@ const en = {
     logOut: "Log out",
     loggingOut: "Logging out…",
     mainMenu: "Main menu",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    accountMenu: "Account menu",
+    signedInAs: "Signed in as",
+    skipToContent: "Skip to content",
   },
 
   home: {
@@ -66,6 +71,7 @@ const en = {
     dashboardCta: "Go to dashboard",
     browseCta: "Browse available food",
     impactLink: "See our impact →",
+    impactCta: "See our impact",
     statsTitle: "Food Rescue so far",
     stats: {
       completedPickups: "Completed pickups",
@@ -100,6 +106,20 @@ const en = {
     ],
     footerTagline: "Connecting surplus food with people who need it.",
     footerLinks: "Footer links",
+    heroPoints: ["Free to use", "Pickups near you", "Every number is real"],
+    howText: "From surplus to someone's plate in three simple steps.",
+    donorsCta: "Start donating",
+    receiversCta: "Find food near you",
+    ctaTitle: "Have food to share today?",
+    ctaText: "Post it in a minute. Receivers nearby get notified right away.",
+    footer: {
+      explore: "Explore",
+      getInvolved: "Get involved",
+      mapView: "Food map",
+      donate: "Donate food",
+      findFood: "Find food",
+      made: "Built to reduce food waste, one pickup at a time.",
+    },
   },
 
   dashboard: {

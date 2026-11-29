@@ -6,6 +6,7 @@ import "@fontsource-variable/outfit";
 import "@fontsource-variable/lexend";
 import "@fontsource-variable/cairo";
 import "../globals.css";
+import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { I18nProvider } from "@/i18n/client";
 import { LOCALES, dirOf, isLocale } from "@/i18n/config";
@@ -30,7 +31,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-full flex flex-col bg-cream font-sans text-ink">
         <I18nProvider locale={lang} dict={getDictionary(lang)}>
           <Navbar />
-          {children}
+          {/* "Skip to content" in the navbar jumps here. */}
+          <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+            {children}
+          </div>
+          <Footer />
         </I18nProvider>
       </body>
     </html>

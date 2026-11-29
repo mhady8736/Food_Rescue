@@ -56,6 +56,11 @@ const ar: Dictionary = {
     logOut: "تسجيل الخروج",
     loggingOut: "جارٍ تسجيل الخروج…",
     mainMenu: "القائمة الرئيسية",
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
+    accountMenu: "قائمة الحساب",
+    signedInAs: "مسجّل الدخول باسم",
+    skipToContent: "انتقل إلى المحتوى",
   },
 
   home: {
@@ -67,6 +72,7 @@ const ar: Dictionary = {
     dashboardCta: "اذهب إلى لوحة التحكم",
     browseCta: "تصفح الطعام المتاح",
     impactLink: "شاهد أثرنا ←",
+    impactCta: "شاهد أثرنا",
     statsTitle: "إنقاذ الطعام حتى الآن",
     stats: {
       completedPickups: "عمليات استلام مكتملة",
@@ -96,6 +102,20 @@ const ar: Dictionary = {
     ],
     footerTagline: "نوصل فائض الطعام إلى من يحتاجه.",
     footerLinks: "روابط أسفل الصفحة",
+    heroPoints: ["مجاني للجميع", "استلام بالقرب منك", "كل رقم حقيقي"],
+    howText: "من الفائض إلى طبق شخص محتاج في ثلاث خطوات بسيطة.",
+    donorsCta: "ابدأ التبرع",
+    receiversCta: "اعثر على طعام قريب",
+    ctaTitle: "لديك طعام تريد مشاركته اليوم؟",
+    ctaText: "انشره في دقيقة، وسيصل إشعار للمستلمين القريبين فورًا.",
+    footer: {
+      explore: "استكشف",
+      getInvolved: "شارك معنا",
+      mapView: "خريطة الطعام",
+      donate: "تبرّع بطعام",
+      findFood: "اعثر على طعام",
+      made: "صُنع لتقليل هدر الطعام، عملية استلام تلو الأخرى.",
+    },
   },
 
   dashboard: {

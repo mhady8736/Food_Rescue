@@ -15,6 +15,11 @@
   --color-surface: #f3f4ef;
   --color-danger: #93000a;
 
+  /* Supporting tones (derived from the brand colors) */
+  --color-accent-strong: #f08a3c; /* accent hover */
+  --color-accent-ink: #9a4a0c; /* accent-colored text that stays readable on light backgrounds */
+  --color-line: #e2e6de; /* borders and dividers */
+
   /* Text colors */
   --color-ink: #1a1c19; /* main text */
   --color-muted: #5b6b61; /* secondary text (gray-green) */
@@ -23,6 +28,10 @@
      Cairo is the fallback for any Arabic letters typed by users on English pages. */
   --font-heading: "Outfit Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Lexend Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows: soft, tinted with the brand green instead of plain black */
+  --shadow-card: 0 1px 2px rgb(1 45 29 / 0.04), 0 6px 20px -8px rgb(1 45 29 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(1 45 29 / 0.06), 0 18px 40px -12px rgb(1 45 29 / 0.22);
 }
 
 /* Arabic pages use Cairo for both headings and body text. */
@@ -34,6 +43,18 @@
 @layer base {
   body {
     @apply bg-cream font-sans text-ink;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One clear keyboard focus style everywhere (mouse clicks don't show it). */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-primary);
   }
 
   h1,
