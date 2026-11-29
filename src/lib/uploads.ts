@@ -4,9 +4,14 @@
 // - Each file gets a random name; the database stores only that name (Donation.imageFile).
 // - The real type is read from the file's first bytes ("magic numbers"), never trusted from
 //   the extension or the browser: a .txt renamed to .jpg is rejected.
+// - Every photo is re-saved with sharp BEFORE it touches the disk: it is turned the right way up
+//   (phones store "rotate me" in EXIF), then saved WITHOUT any metadata. That removes the GPS
+//   location, camera/phone model, date taken, XMP and IPTC. A file that only looks like an image
+//   but can't really be decoded is rejected too.
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import { ApiError } from "@/lib/api";
 import { MAX_PHOTO_BYTES, MAX_PHOTO_MB, type PhotoType, detectPhotoType } from "@/lib/photo-type";
 
@@ -14,7 +19,7 @@ import { MAX_PHOTO_BYTES, MAX_PHOTO_MB, type PhotoType, detectPhotoType } from "
 const PHOTO_DIR = path.join(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads"), "donations");
 
 /** Our file names: 32 random hex characters + a known extension. Nothing else is ever served. */
-const NAME = /^[0-9a-f]{32}.(jpg|png|webp)$/;
+const NAME = /^[0-9a-f]{32}\.(jpg|png|webp)$/;
 export const isPhotoName = (name: string) => NAME.test(name);
 
 const MIME: Record<PhotoType["ext"], PhotoType["mime"]> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
@@ -34,10 +39,33 @@ export async function savePhotoFrom(value: FormDataEntryValue | null): Promise<s
   const type = detectPhotoType(bytes);
   if (!type) throw new ApiError(400, "photoType", undefined, { photo: "photoType" });
 
+  const clean = await withoutMetadata(bytes, type);
+
   const name = `${randomBytes(16).toString("hex")}.${type.ext}`;
   await mkdir(PHOTO_DIR, { recursive: true });
-  await writeFile(path.join(PHOTO_DIR, name), bytes, { flag: "wx" }); // wx: never overwrite
+  await writeFile(path.join(PHOTO_DIR, name), clean, { flag: "wx" }); // wx: never overwrite
   return name;
+}
+
+/**
+ * Re-save the image in the same format with no metadata at all (sharp drops EXIF, GPS, XMP,
+ * IPTC and ICC unless asked to keep them). rotate() first applies the EXIF orientation to the
+ * pixels, so the photo still shows the right way up after the orientation tag is gone.
+ */
+async function withoutMetadata(bytes: Uint8Array, type: PhotoType): Promise<Buffer> {
+  try {
+    const image = sharp(bytes, { failOn: "error" }).rotate();
+    const out =
+      type.ext === "jpg"
+        ? image.jpeg({ quality: 88, mozjpeg: true })
+        : type.ext === "png"
+          ? image.png({ compressionLevel: 9 })
+          : image.webp({ quality: 88 });
+    return await out.toBuffer();
+  } catch {
+    // Starts like an image but isn't one (broken or fake): treat it as the wrong type.
+    throw new ApiError(400, "photoType", undefined, { photo: "photoType" });
+  }
 }
 
 /**
