@@ -29,7 +29,6 @@ const demoDonations: {
   pickup: [number, number];
   expiresIn: number;
   notes?: string;
-  imageUrl?: string;
 }[] = [
   { donor: "bakery@foodrescue.test", foodType: "bakery", description: "Fresh baladi bread and croissants from today's batch.", quantity: 40, unit: "pieces", pickup: [1, 4], expiresIn: 20, notes: "Ask for Mohamed at the counter." },
   { donor: "bakery@foodrescue.test", foodType: "bakery", description: "Assorted cakes and pastries, unsold but fresh.", quantity: 3, unit: "boxes", pickup: [2, 5], expiresIn: 30 },
@@ -58,6 +57,15 @@ async function main() {
   const donorIds = [...ids.entries()]
     .filter(([email]) => demoUsers.find((u) => u.email === email)?.role === "donor")
     .map(([, id]) => id);
+  // Their uploaded photo files go too (same folder as src/lib/uploads.ts).
+  const oldPhotos = await db.donation.findMany({
+    where: { donorId: { in: donorIds }, imageFile: { not: null } },
+    select: { imageFile: true },
+  });
+  const { rm } = await import("node:fs/promises");
+  const path = await import("node:path");
+  const photoDir = path.join(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads"), "donations");
+  for (const p of oldPhotos) await rm(path.join(photoDir, p.imageFile!), { force: true });
   await db.donation.deleteMany({ where: { donorId: { in: donorIds } } });
 
   const now = Date.now();
@@ -70,7 +78,7 @@ async function main() {
         description: d.description,
         quantity: d.quantity,
         unit: d.unit,
-        imageUrl: d.imageUrl ?? null,
+        imageFile: null, // demo donations have no photo (a placeholder per food type is shown)
         notes: d.notes ?? null,
         pickupStart: new Date(now + d.pickup[0] * HOUR),
         pickupEnd: new Date(now + d.pickup[1] * HOUR),

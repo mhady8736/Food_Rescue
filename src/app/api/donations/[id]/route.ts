@@ -8,6 +8,7 @@ import { ApiError, handle, parseBody, parseId } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
 import { checkDonationTimes, updateDonationSchema } from "@/lib/donation-rules";
 import { donorPublicSelect, getDonation, hasActiveReservation, isHiddenFrom } from "@/lib/donations";
+import { deletePhoto } from "@/lib/uploads";
 
 type Ctx = RouteContext<"/api/donations/[id]">;
 
@@ -66,5 +67,6 @@ export const DELETE = handle(async (_request: Request, ctx: Ctx) => {
   }
 
   await db.donation.delete({ where: { id: donation.id } });
+  await deletePhoto(donation.imageFile);
   return NextResponse.json({ ok: true });
 });

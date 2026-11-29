@@ -1,6 +1,8 @@
 "use client";
 
 // Add / edit donation form. Shows each server validation error (translated) under its field.
+// Photo: chosen with <PhotoPicker>. New donation = one multipart request (fields + photo).
+// Edit = PATCH the fields, then upload / remove the photo (PUT / DELETE …/photo).
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -10,8 +12,10 @@ import {
   primaryButtonClass,
 } from "@/components/form-styles";
 import { LocationPickerLazy } from "@/components/map/MapLoaders";
+import { type PhotoChoice, PhotoPicker } from "@/components/PhotoPicker";
 import { useIsClient } from "@/components/useIsClient";
 import { useI18n } from "@/i18n/client";
+import { fmt } from "@/i18n/core";
 import { FOOD_TYPES, UNITS } from "@/lib/donation-rules";
 
 export type DonationFormValues = {
@@ -19,7 +23,7 @@ export type DonationFormValues = {
   description: string;
   quantity: number;
   unit: string;
-  imageUrl: string | null;
+  imageFile: string | null; // the saved photo, if any
   expiryTime: string; // ISO
   pickupStart: string; // ISO
   pickupEnd: string; // ISO
@@ -64,6 +68,8 @@ export function DonationForm({ mode, donationId, initial }: Props) {
     lat: initial ? String(initial.lat) : "",
     lng: initial ? String(initial.lng) : "",
   });
+  const [photo, setPhoto] = useState<PhotoChoice>({ kind: "keep" });
+  const [foodType, setFoodType] = useState(initial?.foodType ?? "");
   const [locating, setLocating] = useState(false);
   const [locationMessage, setLocationMessage] = useState<string | null>(null);
 
@@ -103,7 +109,6 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       description: text("description"),
       quantity: number(text("quantity")),
       unit: text("unit"),
-      imageUrl: text("imageUrl"),
       pickupStart: fromLocalInput(text("pickupStart")),
       pickupEnd: fromLocalInput(text("pickupEnd")),
       expiryTime: fromLocalInput(text("expiryTime")),
@@ -114,16 +119,44 @@ export function DonationForm({ mode, donationId, initial }: Props) {
     };
 
     try {
-      const res = await fetch(mode === "create" ? "/api/donations" : `/api/donations/${donationId}`, {
-        method: mode === "create" ? "POST" : "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
+      let res: Response;
+      if (mode === "create" && photo.kind === "file") {
+        // One request: the fields (as JSON) and the photo together.
+        const multipart = new FormData();
+        multipart.append("data", JSON.stringify(body));
+        multipart.append("photo", photo.file);
+        res = await fetch("/api/donations", { method: "POST", body: multipart });
+      } else {
+        res = await fetch(mode === "create" ? "/api/donations" : `/api/donations/${donationId}`, {
+          method: mode === "create" ? "POST" : "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setErrors(fieldErrors(data));
         setFormError(data.fields ? t.donationForm.fixFields : errorText(data));
         return;
+      }
+
+      // Edit: now apply the photo change.
+      if (mode === "edit" && photo.kind !== "keep") {
+        let photoRes: Response;
+        if (photo.kind === "file") {
+          const multipart = new FormData();
+          multipart.append("photo", photo.file);
+          photoRes = await fetch(`/api/donations/${donationId}/photo`, { method: "PUT", body: multipart });
+        } else {
+          photoRes = await fetch(`/api/donations/${donationId}/photo`, { method: "DELETE" });
+        }
+        if (!photoRes.ok) {
+          const photoData = await photoRes.json().catch(() => ({}));
+          setErrors(fieldErrors(photoData));
+          setFormError(fmt(t.donationForm.photoNotSaved, { error: errorText(photoData) }));
+          router.refresh();
+          return;
+        }
       }
       // New donation: success screen. Edit: back to the donation.
       router.push(
@@ -166,6 +199,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
             id="foodType"
             name="foodType"
             defaultValue={initial?.foodType ?? ""}
+            onChange={(e) => setFoodType(e.target.value)}
             className={`${inputClass} ${err("foodType")}`}
           >
             <option value="" disabled>{t.donationForm.chooseFoodType}</option>
@@ -180,6 +214,7 @@ export function DonationForm({ mode, donationId, initial }: Props) {
           <label htmlFor="description" className={labelClass}>{t.donationForm.description}</label>
           <textarea
             id="description"
+            dir="auto"
             name="description"
             rows={3}
             defaultValue={initial?.description ?? ""}
@@ -332,23 +367,21 @@ export function DonationForm({ mode, donationId, initial }: Props) {
         <h2 className="text-lg font-semibold text-forest">
           {t.donationForm.sectionExtras} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
         </h2>
-        <div>
-          <label htmlFor="imageUrl" className={labelClass}>{t.donationForm.imageUrl}</label>
-          <input
-            id="imageUrl"
-            name="imageUrl"
-            type="url"
-            dir="ltr"
-            defaultValue={initial?.imageUrl ?? ""}
-            placeholder="https://…"
-            className={`${inputClass} ${err("imageUrl")}`}
-          />
-          <FieldError message={errors.imageUrl} />
-        </div>
+        <PhotoPicker
+          existing={initial?.imageFile ?? null}
+          foodType={foodType}
+          value={photo}
+          onChange={(choice) => {
+            setPhoto(choice);
+            setErrors((e) => ({ ...e, photo: "" }));
+          }}
+          serverError={errors.photo || undefined}
+        />
         <div>
           <label htmlFor="notes" className={labelClass}>{t.donationForm.notes}</label>
           <textarea
             id="notes"
+            dir="auto"
             name="notes"
             rows={2}
             defaultValue={initial?.notes ?? ""}

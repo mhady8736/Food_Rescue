@@ -6,6 +6,7 @@
 // Browser only: loaded through MapLoaders.tsx (dynamic import, ssr: false).
 import Link from "next/link";
 import { CircleMarker, MapContainer, Marker, Popup, Tooltip } from "react-leaflet";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { useI18n } from "@/i18n/client";
 import { BaseLayers, CAIRO, pinIcon } from "./mapShared";
 
@@ -17,6 +18,8 @@ export type DonationMarker = {
   quantity: string; // already formatted ("12 kg")
   expires: string; // "Expires in 5 hrs"
   soon: boolean;
+  foodType: string; // stored value, for the placeholder
+  imageFile: string | null;
 };
 
 const normalPin = pinIcon("#1a4331");
@@ -58,6 +61,7 @@ export default function DonationsMap({
             <Popup>
               {/* [&_p]:m-0!: Leaflet gives every <p> in a popup a big margin */}
               <div dir={dir} className="flex min-w-40 flex-col items-start gap-1 text-start font-sans [&_p]:m-0!">
+                <DonationPhoto imageFile={m.imageFile} foodType={m.foodType} alt="" className="mb-1 h-24 w-44 rounded-md" iconClass="text-3xl" />
                 <p className="text-xs font-medium text-forest">{m.food}</p>
                 <p className="font-heading text-base font-semibold text-primary">{m.quantity}</p>
                 <p className={`text-xs ${m.soon ? "font-semibold text-[#b4561a]" : "text-muted"}`}>{m.expires}</p>

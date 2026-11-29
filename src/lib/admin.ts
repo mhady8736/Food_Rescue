@@ -7,6 +7,7 @@ import { publicUserSelect } from "@/lib/auth";
 import { expireOldDonations } from "@/lib/donations";
 import { notify } from "@/lib/notifications";
 import { refreshRating } from "@/lib/reviews";
+import { deletePhoto } from "@/lib/uploads";
 import { ROLES } from "@/lib/validation";
 
 export const DONATION_STATUSES = ["available", "reserved", "completed", "expired", "removed"] as const;
@@ -149,7 +150,7 @@ export async function removeDonation(donationId: number) {
  * Its old reservations (and their reviews) go with it, so the donor's rating is recounted.
  */
 export async function deleteDonation(donationId: number) {
-  return db.$transaction(async (tx) => {
+  const photo = await db.$transaction(async (tx) => {
     const donation = await tx.donation.findUnique({ where: { id: donationId } });
     if (!donation) throw new ApiError(404, "donationNotFound");
     const active = await tx.reservation.count({ where: { donationId, status: { in: ["pending", "confirmed"] } } });
@@ -161,5 +162,7 @@ export async function deleteDonation(donationId: number) {
       { userId: donation.donorId, type: "donation_removed", params: what(donation), link: "/dashboard" },
       tx,
     );
+    return donation.imageFile;
   });
+  await deletePhoto(photo); // after the delete is committed
 }

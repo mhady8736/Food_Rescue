@@ -40,14 +40,6 @@ export const donationFields = z.object({
     .gt(0, { error: "quantityPositive" })
     .max(100000, { error: "quantityMax" }),
   unit: z.enum(UNITS, { error: "unitInvalid" }),
-  imageUrl: z.preprocess(
-    blankToNull,
-    z
-      .url({ protocol: /^https?$/, error: "imageUrlInvalid" })
-      .max(500, { error: "imageUrlMax" })
-      .nullable()
-      .optional(),
-  ),
   expiryTime: dateTime("expiryInvalid"),
   pickupStart: dateTime("pickupStartInvalid"),
   pickupEnd: dateTime("pickupEndInvalid"),

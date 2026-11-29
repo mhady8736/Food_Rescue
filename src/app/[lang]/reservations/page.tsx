@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -118,12 +119,15 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
   return (
     <article className="rounded-2xl border border-ink/10 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 gap-3">
+        <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-14 w-14 shrink-0 rounded-lg" iconClass="text-2xl" />
         <div className="min-w-0">
           <Link href={`/donations/${d.id}`} className="font-heading text-lg font-semibold text-primary hover:underline">
             {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
           </Link>
           {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
           <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right">{d.description}</p>
+        </div>
         </div>
         <StatusBadge status={r.status} />
       </div>

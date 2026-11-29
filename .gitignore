@@ -49,3 +49,6 @@ next-env.d.ts
 *.db-journal
 *.db-wal
 *.db-shm
+
+# uploaded donation photos (stored outside public/, served by /api/uploads/[file])
+/uploads

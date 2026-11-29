@@ -158,6 +158,8 @@ async function ResultsMap({
     quantity: f.quantity(d.quantity, d.unit),
     expires: f.expiresIn(d.expiryTime, now),
     soon: expiresSoon(d.expiryTime, now),
+    foodType: d.foodType,
+    imageFile: d.imageFile,
   }));
   const user = query.lat !== undefined && query.lng !== undefined ? { lat: query.lat, lng: query.lng } : null;
   return (

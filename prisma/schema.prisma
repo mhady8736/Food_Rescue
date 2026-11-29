@@ -75,7 +75,8 @@ model Donation {
   description String
   quantity    Float
   unit        String
-  imageUrl    String?
+  /// Stored photo file name inside the uploads folder (e.g. "3f2b…c1.webp"), served by /api/uploads/[file]. Null = no photo.
+  imageFile   String?
   expiryTime  DateTime
   pickupStart DateTime
   pickupEnd   DateTime

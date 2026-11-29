@@ -67,7 +67,7 @@ async function OwnerOnly({ params }: { params: PageProps<"/[lang]/donations/[id]
         description: donation.description,
         quantity: donation.quantity,
         unit: donation.unit,
-        imageUrl: donation.imageUrl,
+        imageFile: donation.imageFile,
         expiryTime: donation.expiryTime.toISOString(),
         pickupStart: donation.pickupStart.toISOString(),
         pickupEnd: donation.pickupEnd.toISOString(),

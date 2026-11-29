@@ -1,5 +1,6 @@
 // One donation in the browse grid. Clicking it opens the details page.
 import Link from "next/link";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt, plural } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
@@ -23,15 +24,12 @@ export async function DonationCard({
       href={`/donations/${d.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      {d.imageUrl ? (
-        // Donors can paste any image URL, so we use a plain <img> (next/image needs a host allow-list).
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={d.imageUrl} alt="" className="h-40 w-full object-cover" />
-      ) : (
-        <div className="flex h-24 items-end bg-forest px-4 pb-3">
-          <span className="font-heading text-lg font-semibold text-mint">{f.food(d.foodType)}</span>
-        </div>
-      )}
+      <DonationPhoto
+        imageFile={d.imageFile}
+        foodType={d.foodType}
+        alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
+        className="h-40 w-full"
+      />
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center gap-2">

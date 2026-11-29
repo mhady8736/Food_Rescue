@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt, plural } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
@@ -56,14 +57,14 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
   return (
     <article className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
       <div className="min-w-0">
-        {d.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={d.imageUrl} alt="" className="h-64 w-full rounded-2xl object-cover sm:h-80" />
-        ) : (
-          <div className="flex h-40 items-end rounded-2xl bg-forest p-6">
-            <span className="font-heading text-2xl font-semibold text-mint">{f.food(d.foodType)}</span>
-          </div>
-        )}
+        <DonationPhoto
+          imageFile={d.imageFile}
+          foodType={d.foodType}
+          alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
+          label={d.imageFile ? undefined : f.food(d.foodType)}
+          iconClass="text-6xl"
+          className="h-64 w-full rounded-2xl sm:h-80"
+        />
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-medium text-primary">

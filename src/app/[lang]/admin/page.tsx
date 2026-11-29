@@ -6,6 +6,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { inputClass } from "@/components/form-styles";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt, plural } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -226,6 +227,8 @@ async function DonationsTab({ query }: { query: Query }) {
         <ul className="mt-3 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
           {donations.map((d) => (
             <li key={d.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 flex-1 gap-3">
+              <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-14 w-14 shrink-0 rounded-lg" iconClass="text-2xl" />
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-2">
                   <Link href={`/donations/${d.id}`} className="font-semibold text-primary hover:underline">
@@ -238,6 +241,7 @@ async function DonationsTab({ query }: { query: Query }) {
                 <p className="mt-0.5 text-xs text-muted">
                   {fmt(t.admin.donor, { name: d.donor.name })} · {f.timeAgo(d.createdAt, now)}
                 </p>
+              </div>
               </div>
               <AdminDonationActions
                 donationId={d.id}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DonationCard } from "@/components/DonationCard";
+import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt, plural } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -172,6 +173,7 @@ async function DonorView({ user }: { user: User }) {
                   href={`/donations/${d.id}`}
                   className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4 hover:bg-surface"
                 >
+                  <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-14 w-14 shrink-0 rounded-lg" iconClass="text-2xl" />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-primary">
                       {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
@@ -248,18 +250,21 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
               <li key={r.id}>
                 <Link
                   href={`/donations/${r.donation.id}`}
-                  className="block rounded-2xl border border-ink/10 bg-white p-4 hover:bg-surface"
+                  className="flex gap-3 rounded-2xl border border-ink/10 bg-white p-4 hover:bg-surface"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 font-semibold text-primary">
-                      {f.quantity(r.donation.quantity, r.donation.unit)} · {f.food(r.donation.foodType)}
+                  <DonationPhoto imageFile={r.donation.imageFile} foodType={r.donation.foodType} alt="" className="h-16 w-16 shrink-0 rounded-lg" iconClass="text-2xl" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="min-w-0 font-semibold text-primary">
+                        {f.quantity(r.donation.quantity, r.donation.unit)} · {f.food(r.donation.foodType)}
+                      </p>
+                      <StatusBadge status={r.status} />
+                    </div>
+                    <p className="mt-1 text-sm">{fmt(t.dashboard.from, { name: r.otherPerson.name })}</p>
+                    <p className="mt-1 text-xs text-muted">
+                      🕒 {f.pickupWindow(r.donation.pickupStart, r.donation.pickupEnd)}
                     </p>
-                    <StatusBadge status={r.status} />
                   </div>
-                  <p className="mt-1 text-sm">{fmt(t.dashboard.from, { name: r.otherPerson.name })}</p>
-                  <p className="mt-1 text-xs text-muted">
-                    🕒 {f.pickupWindow(r.donation.pickupStart, r.donation.pickupEnd)}
-                  </p>
                 </Link>
               </li>
             ))}
