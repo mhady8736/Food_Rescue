@@ -14,13 +14,23 @@ export function LogoMark({ className = "h-9 w-9", tile = "#012d1d" }: { classNam
   );
 }
 
-export function Logo({ name, tone = "dark" }: { name: string; tone?: "dark" | "light" }) {
+/**
+ * Mark + name. `sub` is a small second line (the name in the other language, as in the design).
+ * `tone="light"` for dark backgrounds (footer).
+ */
+export function Logo({ name, sub, tone = "dark" }: { name: string; sub?: string; tone?: "dark" | "light" }) {
+  const light = tone === "light";
   return (
     <span className="inline-flex items-center gap-2.5">
       {/* on the dark footer the tile is a lighter green so it doesn't disappear */}
-      <LogoMark tile={tone === "light" ? "#1a4331" : "#012d1d"} />
-      <span className={`font-heading text-lg font-bold tracking-tight ${tone === "light" ? "text-cream" : "text-primary"}`}>
-        {name}
+      <LogoMark tile={light ? "#1a4331" : "#012d1d"} className="h-10 w-10" />
+      <span className="flex flex-col leading-tight">
+        <span className={`font-heading text-lg font-semibold tracking-tight ${light ? "text-white" : "text-primary"}`}>{name}</span>
+        {sub && (
+          <span lang={/[؀-ۿ]/.test(sub) ? "ar" : "en"} className={`text-[11px] font-medium ${light ? "text-white/60" : "text-muted"}`}>
+            {sub}
+          </span>
+        )}
       </span>
     </span>
   );

@@ -1,18 +1,27 @@
-// A donation's photo, or (no photo) a simple placeholder: an icon and a soft color per food type.
+// A donation's photo. The donor's uploaded photo always comes first; without one we show a
+// stock photo of the food type (public/images/food, see CREDITS.md). That fallback is decorative
+// (alt=""), because the food type is always written next to it.
+// fallback="icon" shows a plain icon tile instead (the photo picker's "no photo yet" state).
 // No hooks, so it works in server and client components alike. Size it with `className`.
+import { FOOD_TYPES } from "@/lib/donation-rules";
 import { photoUrl } from "@/lib/photo-url";
 
-const PLACEHOLDER: Record<string, { icon: string; bg: string }> = {
-  cooked_meals: { icon: "🍲", bg: "bg-[#f6e3cf]" },
-  bakery: { icon: "🥖", bg: "bg-[#f3e6c8]" },
-  fruits_vegetables: { icon: "🥕", bg: "bg-[#dff0d5]" },
-  dairy: { icon: "🥛", bg: "bg-[#e4eef5]" },
-  meat_poultry: { icon: "🍗", bg: "bg-[#f5ddd5]" },
-  canned_goods: { icon: "🥫", bg: "bg-[#efdcdc]" },
-  dry_goods: { icon: "🌾", bg: "bg-[#efe9d6]" },
-  beverages: { icon: "🧃", bg: "bg-[#dcefea]" },
-  other: { icon: "🍽️", bg: "bg-surface" },
+const ICONS: Record<string, string> = {
+  cooked_meals: "🍲",
+  bakery: "🥖",
+  fruits_vegetables: "🥕",
+  dairy: "🥛",
+  meat_poultry: "🍗",
+  canned_goods: "🥫",
+  dry_goods: "🌾",
+  beverages: "🧃",
+  other: "🍽️",
 };
+
+/** The stock photo for a food type (unknown types use "other"). */
+export function foodTypePhoto(foodType: string) {
+  return `/images/food/${(FOOD_TYPES as readonly string[]).includes(foodType) ? foodType : "other"}.webp`;
+}
 
 export function DonationPhoto({
   imageFile,
@@ -21,24 +30,29 @@ export function DonationPhoto({
   className = "",
   iconClass = "text-5xl",
   label,
+  fallback = "photo",
 }: {
   imageFile: string | null;
   foodType: string;
-  /** Describes the photo, e.g. "Photo of Bakery & bread". */
+  /** Describes the uploaded photo, e.g. "Photo of Bakery & bread". */
   alt: string;
   className?: string;
   iconClass?: string;
-  /** Optional text under the icon (e.g. the food type) when there is no photo. */
+  /** Text under the icon (fallback="icon" only). */
   label?: string;
+  fallback?: "photo" | "icon";
 }) {
   if (imageFile) {
     // eslint-disable-next-line @next/next/no-img-element -- our own route serves it; no remote host to allow-list
     return <img src={photoUrl(imageFile)} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
   }
-  const p = PLACEHOLDER[foodType] ?? PLACEHOLDER.other;
+  if (fallback === "photo") {
+    // eslint-disable-next-line @next/next/no-img-element -- small static WebP files, already sized
+    return <img src={foodTypePhoto(foodType)} alt="" loading="lazy" className={`bg-surface object-cover ${className}`} />;
+  }
   return (
-    <div className={`flex flex-col items-center justify-center gap-1 ${p.bg} ${className}`} aria-hidden>
-      <span className={`leading-none ${iconClass}`}>{p.icon}</span>
+    <div className={`flex flex-col items-center justify-center gap-1 bg-surface ${className}`} aria-hidden>
+      <span className={`leading-none ${iconClass}`}>{ICONS[foodType] ?? ICONS.other}</span>
       {label && <span className="text-sm font-medium text-forest">{label}</span>}
     </div>
   );

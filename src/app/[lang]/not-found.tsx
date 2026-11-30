@@ -1,13 +1,18 @@
 // 404 page in the visitor's language (used by notFound() and unknown URLs).
+// It renders outside the (public) layout, so it brings its own navbar and footer.
 import { SearchX } from "lucide-react";
 import Link from "next/link";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { button } from "@/components/ui/button";
 import { getI18n } from "@/i18n/server";
 
 export default async function NotFound() {
   const { t } = await getI18n();
   return (
-    <main className="flex flex-1 items-center justify-center bg-gradient-to-b from-mint/35 to-cream px-6 py-20">
+    <>
+    <Navbar />
+    <main id="main-content" tabIndex={-1} className="flex flex-1 items-center justify-center bg-gradient-to-b from-mint/35 to-cream px-6 py-20">
       <div className="flex max-w-xl flex-col items-center text-center">
         <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-forest shadow-card" aria-hidden>
           <SearchX className="h-10 w-10" />
@@ -25,5 +30,7 @@ export default async function NotFound() {
         </div>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

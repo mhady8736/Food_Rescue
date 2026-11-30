@@ -11,9 +11,11 @@ export function switchLanguage(next: string) {
   window.location.reload();
 }
 
-export function LanguageToggle({ className = "" }: { className?: string }) {
+/** "EN / عربي" with the current language in bold; one click switches to the other. */
+export function LanguageToggle({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   const { locale, t } = useI18n();
   const next = locale === "ar" ? "en" : "ar";
+  const dim = tone === "light" ? "text-white/55" : "text-subtle";
 
   return (
     <button
@@ -21,10 +23,17 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
       onClick={() => switchLanguage(next)}
       aria-label={t.language.switchToName}
       title={t.language.switchToName}
-      className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-forest transition-colors hover:bg-forest/5 ${className}`}
+      className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium tracking-wide transition-colors ${
+        tone === "light" ? "text-white hover:bg-white/10" : "text-muted hover:bg-surface hover:text-primary"
+      } ${className}`}
     >
       <Globe className="h-4 w-4" aria-hidden />
-      <span lang={next}>{t.language.switchTo}</span>
+      {/* LTR so "EN / عربي" keeps the same order on both pages */}
+      <span dir="ltr" className="inline-flex items-center gap-1" aria-hidden>
+        <span lang="en" className={locale === "en" ? "font-semibold" : dim}>EN</span>
+        <span className={dim}>/</span>
+        <span lang="ar" className={locale === "ar" ? "font-semibold" : dim}>عربي</span>
+      </span>
     </button>
   );
 }

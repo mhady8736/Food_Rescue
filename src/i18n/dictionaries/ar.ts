@@ -29,6 +29,7 @@ const ar: Dictionary = {
 
   common: {
     brand: "إنقاذ الطعام",
+    brandAlt: "Food Rescue",
     optional: "(اختياري)",
     networkError: "مشكلة في الاتصال. حاول مرة أخرى.",
     km: "{km} كم",
@@ -61,6 +62,11 @@ const ar: Dictionary = {
     accountMenu: "قائمة الحساب",
     signedInAs: "مسجّل الدخول باسم",
     skipToContent: "انتقل إلى المحتوى",
+    howItWorks: "كيف يعمل",
+    search: "بحث",
+    searchPlaceholder: "ابحث عن طعام أو منطقة…",
+    reservationsOpen: "الحجوزات، {count} مفتوحة",
+    language: "اللغة",
   },
 
   home: {
@@ -74,6 +80,30 @@ const ar: Dictionary = {
     impactLink: "شاهد أثرنا ←",
     impactCta: "شاهد أثرنا",
     statsTitle: "إنقاذ الطعام حتى الآن",
+    live: "مباشر",
+    statsHints: {
+      completedPickups: "طعام استلمه المستلمون",
+      donationsPosted: "شاركها المتبرعون حتى الآن",
+      donors: "حسابات متبرعين نشطة",
+      receivers: "حسابات مستلمين نشطة",
+    },
+    howEyebrow: "ثلاث خطوات",
+    stepLabel: "الخطوة {n}",
+    donorsHeading: "امنح فائض طعامك حياة ثانية",
+    donorsPhotoTag: "مطاعم ومخابز ومتاجر",
+    receiversHeading: "طعام مجاني لمطبخك ومجتمعك",
+    receiversPhotoTag: "بنوك طعام وملاجئ ومتطوعون",
+    availableEyebrow: "متاح الآن",
+    availableTitle: "طعام يمكنك حجزه الآن",
+    availableAll: p({
+      one: "عرض التبرع المتاح",
+      two: "عرض التبرعين المتاحين",
+      few: "عرض كل التبرعات ({count})",
+      many: "عرض كل التبرعات ({count})",
+      other: "عرض كل التبرعات ({count})",
+    }),
+    availableEmpty: "لا يوجد طعام متاح الآن. تظهر التبرعات الجديدة هنا فور نشرها.",
+    viewDetails: "عرض التفاصيل",
     stats: {
       completedPickups: "عمليات استلام مكتملة",
       donationsPosted: "تبرعات منشورة",
@@ -115,6 +145,7 @@ const ar: Dictionary = {
       donate: "تبرّع بطعام",
       findFood: "اعثر على طعام",
       made: "صُنع لتقليل هدر الطعام، عملية استلام تلو الأخرى.",
+      platform: "المنصة",
     },
   },
 

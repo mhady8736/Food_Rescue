@@ -67,7 +67,7 @@ export function PhotoPicker({
             // eslint-disable-next-line @next/next/no-img-element -- a local preview (blob:) or our own route
             <img src={showing} alt={t.donationForm.photo} className="h-full w-full object-cover" />
           ) : (
-            <DonationPhoto imageFile={null} foodType={foodType || "other"} alt="" className="h-full w-full" label={t.donationForm.noPhoto} iconClass="text-4xl" />
+            <DonationPhoto imageFile={null} foodType={foodType || "other"} alt="" className="h-full w-full" label={t.donationForm.noPhoto} iconClass="text-4xl" fallback="icon" />
           )}
         </div>
 

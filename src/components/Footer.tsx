@@ -1,4 +1,4 @@
-// Site-wide footer: brand + tagline, two link columns, language switch.
+// Footer of the public pages: brand + tagline + language, link columns, a closing line.
 // Static (no cookies), so it is prerendered for each language.
 import Link from "next/link";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -12,11 +12,12 @@ export async function Footer() {
 
   const columns = [
     {
-      title: f.explore,
+      title: f.platform,
       links: [
         { href: "/donations", label: t.nav.browseFood },
         { href: "/donations?view=map", label: f.mapView },
         { href: "/impact", label: t.nav.impact },
+        { href: "/#how-it-works", label: t.nav.howItWorks },
       ],
     },
     {
@@ -30,22 +31,22 @@ export async function Footer() {
   ];
 
   return (
-    <footer className="mt-auto bg-primary text-cream">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+    <footer className="mt-auto bg-primary text-white">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Link href="/" aria-label={t.common.brand} className="inline-block rounded-lg">
-            <Logo name={t.common.brand} tone="light" />
+          <Link href="/" aria-label={t.common.brand} className="inline-block rounded-xl">
+            <Logo name={t.common.brand} sub={t.common.brandAlt} tone="light" />
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/70">{t.home.footerTagline}</p>
-          <LanguageToggle className="mt-5 -ms-2.5 text-mint hover:bg-cream/10" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{t.home.footerTagline}</p>
+          <LanguageToggle tone="light" className="mt-5 -ms-3" />
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
             <h2 className="text-sm font-semibold text-mint">{col.title}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-3 text-sm">
               {col.links.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-cream/75 transition-colors hover:text-cream">
+                  <Link href={link.href} className="text-white/75 transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -54,8 +55,8 @@ export async function Footer() {
           </nav>
         ))}
       </Container>
-      <div className="border-t border-cream/10">
-        <Container className="py-5 text-xs text-cream/55">{f.made}</Container>
+      <div className="border-t border-white/10">
+        <Container className="py-5 text-xs text-white/55">{f.made}</Container>
       </div>
     </footer>
   );

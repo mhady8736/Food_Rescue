@@ -52,3 +52,6 @@ next-env.d.ts
 
 # uploaded donation photos (stored outside public/, served by /api/uploads/[file])
 /uploads
+
+# Stitch design export (reference only)
+/design

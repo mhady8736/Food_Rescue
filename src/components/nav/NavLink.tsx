@@ -15,18 +15,23 @@ export function isActive(current: string, href: string) {
   return path === "/" ? current === "/" : current === path || current.startsWith(`${path}/`);
 }
 
+/** Navbar link; the current page gets a soft pill (design: "Browse food" in the header). */
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const active = isActive(useCurrentPath(), href);
+  const current = useCurrentPath();
+  const active = !href.includes("#") && isActive(current, href);
+  return <NavLinkView href={href} active={active}>{children}</NavLinkView>;
+}
+
+export function NavLinkView({ href, active = false, children }: { href: string; active?: boolean; children: React.ReactNode }) {
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-        active ? "text-primary" : "text-muted hover:bg-forest/5 hover:text-primary"
+      className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+        active ? "bg-surface-high text-primary" : "text-muted hover:bg-surface hover:text-primary"
       }`}
     >
       {children}
-      {active && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent" aria-hidden />}
     </Link>
   );
 }

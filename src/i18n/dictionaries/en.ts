@@ -28,6 +28,7 @@ const en = {
 
   common: {
     brand: "Food Rescue",
+    brandAlt: "إنقاذ الطعام",
     optional: "(optional)",
     networkError: "Network error. Please try again.",
     km: "{km} km",
@@ -60,6 +61,11 @@ const en = {
     accountMenu: "Account menu",
     signedInAs: "Signed in as",
     skipToContent: "Skip to content",
+    howItWorks: "How it works",
+    search: "Search",
+    searchPlaceholder: "Search food or areas…",
+    reservationsOpen: "Reservations, {count} open",
+    language: "Language",
   },
 
   home: {
@@ -73,6 +79,24 @@ const en = {
     impactLink: "See our impact →",
     impactCta: "See our impact",
     statsTitle: "Food Rescue so far",
+    live: "Live",
+    statsHints: {
+      completedPickups: "Food picked up by receivers",
+      donationsPosted: "Shared by donors so far",
+      donors: "Active donor accounts",
+      receivers: "Active receiver accounts",
+    },
+    howEyebrow: "Three steps",
+    stepLabel: "Step {n}",
+    donorsHeading: "Give your surplus food a second life",
+    donorsPhotoTag: "Restaurants, bakeries & shops",
+    receiversHeading: "Free food for your kitchen and community",
+    receiversPhotoTag: "Food banks, shelters & volunteers",
+    availableEyebrow: "Available now",
+    availableTitle: "Food you can reserve right now",
+    availableAll: p({ one: "View the {count} donation", other: "View all {count} donations" }),
+    availableEmpty: "Nothing is available right now. New donations show up here as soon as they're posted.",
+    viewDetails: "View details",
     stats: {
       completedPickups: "Completed pickups",
       donationsPosted: "Donations posted",
@@ -119,6 +143,7 @@ const en = {
       donate: "Donate food",
       findFood: "Find food",
       made: "Built to reduce food waste, one pickup at a time.",
+      platform: "Platform",
     },
   },
 

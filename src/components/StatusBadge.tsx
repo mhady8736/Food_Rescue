@@ -3,28 +3,30 @@
 // Small pill with a colored dot showing a donation, reservation or user status (label translated).
 import { useI18n } from "@/i18n/client";
 
+// Pastel fill, matching text and a faint border (design system status chips).
+const GOOD = { pill: "border-mint bg-mint/40 text-mint-ink", dot: "bg-mint-ink" };
+const WAIT = { pill: "border-accent/40 bg-accent/15 text-accent-ink", dot: "bg-accent" };
+const DONE = { pill: "border-line bg-surface text-muted", dot: "bg-subtle" };
+const BAD = { pill: "border-danger/25 bg-danger/[0.08] text-danger", dot: "bg-danger" };
+
 const styles: Record<string, { pill: string; dot: string }> = {
-  // good / open
-  available: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
-  confirmed: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
-  active: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
-  // waiting
-  reserved: { pill: "bg-accent/25 text-accent-ink", dot: "bg-accent-strong" },
-  pending: { pill: "bg-accent/25 text-accent-ink", dot: "bg-accent-strong" },
-  // done
-  completed: { pill: "bg-surface text-muted", dot: "bg-muted" },
-  // ended badly
-  expired: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
-  cancelled: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
-  removed: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
-  suspended: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
+  available: GOOD,
+  confirmed: GOOD,
+  active: GOOD,
+  reserved: WAIT,
+  pending: WAIT,
+  completed: DONE,
+  expired: BAD,
+  cancelled: BAD,
+  removed: BAD,
+  suspended: BAD,
 };
 
 export function StatusBadge({ status }: { status: string }) {
   const { f } = useI18n();
-  const s = styles[status] ?? { pill: "bg-surface text-muted", dot: "bg-muted" };
+  const s = styles[status] ?? DONE;
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${s.pill}`}>
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${s.pill}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden />
       {f.status(status)}
     </span>
