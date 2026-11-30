@@ -366,7 +366,9 @@ const ar: Dictionary = {
     resetFilters: "إعادة ضبط الفلاتر",
     viewLabel: "طريقة العرض",
     viewList: "قائمة",
-    viewMap: "خريطة",
+    viewMap: "الخريطة والقائمة",
+    sortedBySoonest: "الترتيب: الأقرب انتهاءً",
+    eyebrow: "تبرعات متاحة الآن",
   },
 
   donation: {

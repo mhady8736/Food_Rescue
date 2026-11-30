@@ -1,7 +1,8 @@
-// One donation in a grid (landing, browse, dashboard, public profile). The whole card links to
-// the details page. Design: photo (16:10) with the food type and time left on top, then the
-// donor, the description, quantity / pickup time / address, and a full-width button.
-import { Clock, MapPin, Package, Star, Timer } from "lucide-react";
+// One donation (landing, browse, dashboard, public profile). The whole card links to the details page.
+// layout="column" (grids): photo (16:10) with the food type and time left on top, then the donor,
+//   the description, quantity / pickup time / address, and a full-width button.
+// layout="row" (browse list): the same facts with the photo on the start side.
+import { ArrowRight, Clock, MapPin, Package, Star, Store, Timer } from "lucide-react";
 import Link from "next/link";
 import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -16,13 +17,90 @@ export async function DonationCard({
   donation: d,
   now,
   showStatus = false,
+  layout = "column",
 }: {
   donation: DonationListItem;
   now: Date;
   showStatus?: boolean;
+  layout?: "column" | "row";
 }) {
   const { t, f } = await getI18n();
   const soon = expiresSoon(d.expiryTime, now);
+  const expiryPill = `inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
+    soon ? "bg-[#ffdad6] text-danger" : "bg-accent-soft text-accent-ink"
+  }`;
+
+  if (layout === "row") {
+    return (
+      <Link href={`/donations/${d.id}`} className={`group flex flex-col gap-4 p-3 sm:flex-row sm:p-4 ${card} ${cardHover}`}>
+        <div className="relative aspect-[16/10] shrink-0 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:h-auto sm:w-48 lg:w-52">
+          <DonationPhoto
+            imageFile={d.imageFile}
+            foodType={d.foodType}
+            alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
+            className="h-full w-full transition-transform duration-500 group-hover:scale-105 sm:absolute sm:inset-0"
+          />
+          {d.distanceKm !== null && (
+            <span className="glass absolute start-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-primary">
+              {fmt(t.common.km, { km: f.number(d.distanceKm) })}
+            </span>
+          )}
+          {d.status === "available" && (
+            <span className={`absolute bottom-2.5 start-2.5 ${expiryPill}`}>
+              <Timer className="h-3.5 w-3.5" aria-hidden />
+              {f.expiresIn(d.expiryTime, now)}
+            </span>
+          )}
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-2 py-1 sm:pe-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">{f.food(d.foodType)}</p>
+            {showStatus && d.status !== "available" && <StatusBadge status={d.status} />}
+          </div>
+          <h3 dir="auto" className="line-clamp-2 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-secondary rtl:text-right ltr:text-left">
+            {d.description}
+          </h3>
+          <dl className="space-y-1.5 text-sm text-muted">
+            <div className="flex items-center gap-2">
+              <dt className="sr-only">{t.donation.donorLabel}</dt>
+              <Store className="h-4 w-4 shrink-0" aria-hidden />
+              <dd className="min-w-0 truncate"><bdi>{d.donor.name}</bdi></dd>
+              {d.donor.ratingCount > 0 && (
+                <dd className="inline-flex shrink-0 items-center gap-1 text-xs">
+                  <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
+                  <span className="font-medium text-ink">{f.number(Number(d.donor.ratingAverage.toFixed(1)))}</span>
+                  ({f.number(d.donor.ratingCount)})
+                </dd>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <dt className="sr-only">{t.donationForm.quantity}</dt>
+              <Package className="h-4 w-4 shrink-0" aria-hidden />
+              <dd className="font-medium text-ink">{f.quantity(d.quantity, d.unit)}</dd>
+            </div>
+            <div className="flex items-start gap-2">
+              <dt className="sr-only">{t.donation.pickupLabel}</dt>
+              <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              <dd>{f.pickupWindow(d.pickupStart, d.pickupEnd)}</dd>
+            </div>
+            <div className="flex items-start gap-2">
+              <dt className="sr-only">{t.donation.addressLabel}</dt>
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-subtle" aria-hidden />
+              <dd className="line-clamp-1"><bdi>{d.address}</bdi></dd>
+            </div>
+          </dl>
+          <div className="mt-auto pt-2">
+            {/* looks like a button; the whole card is the link */}
+            <span className={button("primary", "sm")}>
+              {t.home.viewDetails}
+              <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link href={`/donations/${d.id}`} className={`group flex flex-col overflow-hidden ${card} ${cardHover}`}>
@@ -38,11 +116,7 @@ export async function DonationCard({
             {f.food(d.foodType)}
           </span>
           {d.status === "available" ? (
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
-                soon ? "bg-[#ffdad6] text-danger" : "bg-accent-soft text-accent-ink"
-              }`}
-            >
+            <span className={expiryPill}>
               <Timer className="h-3.5 w-3.5" aria-hidden />
               {f.expiresIn(d.expiryTime, now)}
             </span>

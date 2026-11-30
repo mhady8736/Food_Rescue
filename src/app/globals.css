@@ -102,3 +102,12 @@
     border: 1px solid rgb(255 255 255 / 0.2);
   }
 }
+
+/* Leaflet popups as soft cards (design system level 2 shadow). */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: var(--shadow-lift);
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+}

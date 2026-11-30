@@ -331,7 +331,9 @@ const en = {
     resetFilters: "Reset filters",
     viewLabel: "Show as",
     viewList: "List",
-    viewMap: "Map",
+    viewMap: "Map & list",
+    sortedBySoonest: "Sorted by: expiring soonest",
+    eyebrow: "Live listings",
   },
 
   donation: {
