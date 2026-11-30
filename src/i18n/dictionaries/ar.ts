@@ -312,6 +312,17 @@ const ar: Dictionary = {
     logIn: "سجّل الدخول",
   },
 
+  auth: {
+    tabs: "تسجيل الدخول أو إنشاء حساب",
+    signUp: "إنشاء حساب",
+    logIn: "تسجيل الدخول",
+    showPassword: "إظهار كلمة المرور",
+    hidePassword: "إخفاء كلمة المرور",
+    strength: { weak: "قصيرة جدًا", fair: "مقبولة", good: "جيدة", strong: "قوية" },
+    strengthLabel: "قوة كلمة المرور: {level}",
+    panelStat: "عمليات استلام مكتملة حتى الآن",
+  },
+
   login: {
     title: "أهلًا بعودتك",
     subtitle: "سجّل الدخول لتواصل إنقاذ الطعام.",

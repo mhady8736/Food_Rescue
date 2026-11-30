@@ -1,49 +1,126 @@
-// Shared layout for /login and /register: a dark brand panel (large screens only) next to
-// the form on a white card.
-import { Check } from "lucide-react";
+// Shared layout for /login and /register (design: food_rescue_login_register).
+// Start side (large screens): a photo under a green veil with the three steps and one real,
+// live number. End side: a white card with "Sign up / Log in" tabs, the title and the form.
+import { PackageCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { connection } from "next/server";
+import { unstable_rethrow } from "next/navigation";
+import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
-import { LogoMark } from "@/components/ui/Logo";
 import { getI18n } from "@/i18n/server";
+import { getPlatformStats } from "@/lib/stats";
 
 export async function AuthLayout({
+  mode,
   title,
   subtitle,
-  wide = false,
   children,
 }: {
+  mode: "login" | "register";
   title: string;
   subtitle: string;
-  wide?: boolean;
   children: React.ReactNode;
 }) {
   const { t } = await getI18n();
+  const tabs = [
+    { mode: "register", href: "/register", label: t.auth.signUp },
+    { mode: "login", href: "/login", label: t.auth.logIn },
+  ] as const;
+
   return (
-    <main className="flex-1 bg-gradient-to-b from-mint/30 to-cream py-10 sm:py-16">
-      <Container className={`grid gap-8 ${wide ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]" : "max-w-5xl lg:grid-cols-2"}`}>
-        <aside className="relative hidden overflow-hidden rounded-3xl bg-primary p-10 text-cream lg:flex lg:flex-col">
-          <div aria-hidden className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-forest" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-28 -start-16 h-72 w-72 rounded-full bg-forest/60" />
-          <LogoMark className="relative h-12 w-12" tile="#1a4331" />
-          <h2 className="relative mt-10 text-4xl font-bold leading-tight tracking-tight">{t.register.heroTitle}</h2>
-          <p className="relative mt-4 max-w-md text-cream/75">{t.register.heroText}</p>
-          <ul className="relative mt-auto space-y-3 pt-10">
-            {t.register.points.map((point) => (
-              <li key={point} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint text-primary">
-                  <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+    <main className="flex-1 py-8 sm:py-12">
+      <Container className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        {/* ---------- photo panel (large screens) */}
+        <aside className="relative isolate hidden min-h-[640px] overflow-hidden rounded-[28px] p-10 text-white shadow-lift lg:flex lg:flex-col">
+          <Image
+            src={mode === "register" ? "/images/donor-chef.webp" : "/images/receivers-kitchen.webp"}
+            alt=""
+            fill
+            sizes="40vw"
+            className="-z-20 object-cover"
+          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-primary/80 via-primary/85 to-primary" />
+
+          <p className="glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-mint">
+            <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
+            {t.home.heroEyebrow}
+          </p>
+          <h2 className="mt-5 text-4xl font-bold tracking-tight">{t.register.heroTitle}</h2>
+          <p className="mt-3 max-w-md text-white/75">{t.register.heroText}</p>
+
+          <ol className="mt-8 flex flex-col gap-3">
+            {t.home.steps.map((step, i) => (
+              <li key={step.title} className="glass-dark flex gap-4 rounded-2xl p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint font-heading text-lg font-bold text-primary">
+                  {i + 1}
                 </span>
-                <span className="text-cream/90">{point}</span>
+                <div>
+                  <h3 className="text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-0.5 text-sm leading-relaxed text-white/75">{step.text}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
+
+          <div className="mt-auto pt-8">
+            <Suspense fallback={<div className="h-[76px] rounded-2xl bg-white/10" aria-hidden />}>
+              <PanelStat />
+            </Suspense>
+          </div>
         </aside>
 
-        <section className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10">
-          <h1 className="text-3xl font-bold tracking-tight text-primary">{title}</h1>
-          <p className="mt-2 mb-8 text-muted">{subtitle}</p>
+        {/* ---------- the form card */}
+        <section className="rounded-[28px] bg-white p-6 shadow-card sm:p-10 lg:p-12">
+          <nav aria-label={t.auth.tabs} className="mx-auto grid max-w-sm grid-cols-2 gap-1 rounded-full bg-surface p-1">
+            {tabs.map((tab) => (
+              <Link
+                key={tab.mode}
+                href={tab.href}
+                aria-current={tab.mode === mode ? "page" : undefined}
+                className={`rounded-full py-2 text-center text-sm font-semibold transition-colors ${
+                  tab.mode === mode ? "bg-primary text-white shadow-sm" : "text-muted hover:text-primary"
+                }`}
+              >
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
+          <h1 className="mt-8 text-3xl font-semibold tracking-tight text-ink">{title}</h1>
+          <p className="mb-8 mt-2 text-muted">{subtitle}</p>
           {children}
         </section>
       </Container>
     </main>
+  );
+}
+
+/** One real number, counted live. Hidden if the database can't be read (no made-up numbers). */
+async function PanelStat() {
+  await connection();
+  const { t, f } = await getI18n();
+  let completed: number;
+  try {
+    completed = (await getPlatformStats()).completedPickups;
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
+  return (
+    <div className="glass-dark flex items-center justify-between gap-4 rounded-2xl p-4">
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mint text-primary">
+          <PackageCheck className="h-5 w-5" aria-hidden />
+        </span>
+        <p className="flex flex-col">
+          <span className="font-heading text-2xl font-bold leading-none">{f.number(completed)}</span>
+          <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/70">{t.auth.panelStat}</span>
+        </p>
+      </div>
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-mint">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint motion-reduce:animate-none" aria-hidden />
+        {t.home.live}
+      </span>
+    </div>
   );
 }

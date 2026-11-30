@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LoginPage() {
   const { t } = await getI18n();
   return (
-    <AuthLayout title={t.login.title} subtitle={t.login.subtitle}>
+    <AuthLayout mode="login" title={t.login.title} subtitle={t.login.subtitle}>
       <LoginForm />
     </AuthLayout>
   );

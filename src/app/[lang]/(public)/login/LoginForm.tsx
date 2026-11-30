@@ -1,6 +1,7 @@
 "use client";
 
 // The login form: email + password, then go to the dashboard with the new session.
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import {
   labelClass,
   primaryButtonClass,
 } from "@/components/form-styles";
+import { PasswordInput } from "@/components/auth/PasswordInput";
 import { useI18n } from "@/i18n/client";
 
 export function LoginForm() {
@@ -56,25 +58,19 @@ export function LoginForm() {
 
       <div>
         <label htmlFor="password" className={labelClass}>{t.login.password}</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          autoComplete="current-password"
-          className={inputClass}
-        />
+        <PasswordInput id="password" name="password" autoComplete="current-password" />
       </div>
 
       {error && <p role="alert" className={errorBoxClass}>{error}</p>}
 
       <button type="submit" disabled={pending} className={primaryButtonClass}>
         {pending ? t.login.submitting : t.login.submit}
+        {!pending && <ArrowRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden />}
       </button>
 
       <p className="text-center text-sm text-muted">
         {t.login.newHere}{" "}
-        <Link href="/register" className="font-medium text-forest hover:underline">
+        <Link href="/register" className="font-semibold text-secondary hover:text-primary hover:underline">
           {t.login.joinNow}
         </Link>
       </p>

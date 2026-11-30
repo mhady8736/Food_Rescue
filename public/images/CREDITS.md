@@ -10,8 +10,8 @@ Generated with AI (Google Stitch) for Food Rescue. They do not show real people 
 | File | Used for |
 | --- | --- |
 | `hero-bakery.webp` | Landing page hero |
-| `donor-chef.webp` | Landing "For donors" section |
-| `receivers-kitchen.webp` | Landing "For receivers" section |
+| `donor-chef.webp` | Landing "For donors" section, register page panel |
+| `receivers-kitchen.webp` | Landing "For receivers" section, login page panel |
 
 ## Unsplash
 

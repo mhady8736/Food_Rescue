@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RegisterPage() {
   const { t } = await getI18n();
   return (
-    <AuthLayout title={t.register.title} subtitle={t.register.subtitle} wide>
+    <AuthLayout mode="register" title={t.register.title} subtitle={t.register.subtitle}>
       <RegisterForm />
     </AuthLayout>
   );

@@ -282,6 +282,17 @@ const en = {
     logIn: "Log in",
   },
 
+  auth: {
+    tabs: "Log in or sign up",
+    signUp: "Sign up",
+    logIn: "Log in",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
+    strength: { weak: "Too short", fair: "Fair", good: "Good", strong: "Strong" },
+    strengthLabel: "Password strength: {level}",
+    panelStat: "Completed pickups so far",
+  },
+
   login: {
     title: "Welcome back",
     subtitle: "Log in to keep rescuing food.",

@@ -62,6 +62,12 @@
     outline-offset: 2px;
   }
 
+  /* Edge/IE draw their own "reveal password" and "clear" buttons; our fields have their own. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+
   ::selection {
     background: var(--color-mint);
     color: var(--color-primary);
