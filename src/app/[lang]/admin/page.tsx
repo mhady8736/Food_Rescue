@@ -5,7 +5,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Search, ShieldAlert } from "lucide-react";
 import { inputClass } from "@/components/form-styles";
+import { button } from "@/components/ui/button";
+import { Container } from "@/components/ui/Container";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { card } from "@/components/ui/styles";
+import { Tabs } from "@/components/ui/Tabs";
 import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { fmt, plural } from "@/i18n/core";
@@ -35,8 +42,8 @@ const one = (v: string | string[] | undefined) => {
 
 export default function AdminPage({ searchParams }: PageProps<"/[lang]/admin">) {
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
+    <main className="flex-1 pb-16">
+      <Suspense fallback={<div className="h-96 animate-pulse bg-mint/20" />}>
         <Admin searchParams={searchParams} />
       </Suspense>
     </main>
@@ -48,10 +55,11 @@ async function Admin({ searchParams }: { searchParams: SearchParams }) {
   if (!user) redirect("/login");
   if (user.role !== "admin") {
     return (
-      <div className="rounded-2xl border border-dashed border-ink/15 px-6 py-16 text-center">
-        <h1 className="text-2xl font-bold text-primary">{t.admin.forbiddenTitle}</h1>
-        <p className="mt-2 text-muted">{t.admin.forbiddenText}</p>
-      </div>
+      <Container className="pt-10">
+        {/* h1 for the page; EmptyState's own heading is h2 */}
+        <h1 className="sr-only">{t.admin.forbiddenTitle}</h1>
+        <EmptyState icon={ShieldAlert} title={t.admin.forbiddenTitle} text={t.admin.forbiddenText} />
+      </Container>
     );
   }
 
@@ -59,32 +67,19 @@ async function Admin({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <>
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.admin.title}</h1>
-      <p className="mt-2 text-muted">{t.admin.subtitle}</p>
-
-      <Counters />
-
-      <nav className="mt-10 flex gap-2 border-b border-ink/10" aria-label={t.admin.tabsLabel}>
-        <Tab href="/admin?tab=users" active={tab === "users"} label={t.admin.users} />
-        <Tab href="/admin?tab=donations" active={tab === "donations"} label={t.admin.donations} />
-      </nav>
-
-      {tab === "users" ? <UsersTab adminId={user.id} query={query} /> : <DonationsTab query={query} />}
+      <PageHeader title={t.admin.title} subtitle={t.admin.subtitle} />
+      <Container className="pt-8">
+        <Counters />
+        <Tabs
+          label={t.admin.tabsLabel}
+          tabs={[
+            { href: "/admin?tab=users", label: t.admin.users, active: tab === "users" },
+            { href: "/admin?tab=donations", label: t.admin.donations, active: tab === "donations" },
+          ]}
+        />
+        {tab === "users" ? <UsersTab adminId={user.id} query={query} /> : <DonationsTab query={query} />}
+      </Container>
     </>
-  );
-}
-
-function Tab({ href, active, label }: { href: string; active: boolean; label: string }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold ${
-        active ? "border-forest text-primary" : "border-transparent text-muted hover:text-forest"
-      }`}
-    >
-      {label}
-    </Link>
   );
 }
 
@@ -102,9 +97,9 @@ async function Counters() {
   ];
 
   return (
-    <section aria-label={t.admin.countersLabel} className="mt-8 grid gap-4 md:grid-cols-3">
+    <section aria-label={t.admin.countersLabel} className="grid gap-4 md:grid-cols-3">
       {groups.map((g) => (
-        <div key={g.title} className="rounded-2xl bg-surface p-5">
+        <div key={g.title} className={`${card} p-5`}>
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="font-semibold text-primary">{g.title}</h2>
             <span className="text-sm text-muted">
@@ -135,7 +130,7 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
 
   return (
     <section className="mt-6">
-      <form method="get" action="/admin" className="grid gap-3 rounded-2xl bg-surface p-4 sm:grid-cols-[2fr_1fr_auto]">
+      <form method="get" action="/admin" className={`mt-6 grid gap-3 ${card} p-3 sm:grid-cols-[2fr_1fr_auto] sm:p-4`}>
         <input type="hidden" name="tab" value="users" />
         <input
           name="q"
@@ -151,7 +146,8 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
             <option key={r} value={r}>{t.roles[r]}</option>
           ))}
         </select>
-        <button type="submit" className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-cream hover:bg-forest">
+        <button type="submit" className={button("primary", "md")}>
+          <Search className="h-4 w-4" aria-hidden />
           {t.admin.search}
         </button>
       </form>
@@ -159,9 +155,9 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
       <p className="mt-4 text-sm text-muted">{plural(locale, t.admin.results, users.length)}</p>
 
       {users.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-ink/15 px-6 py-10 text-center text-muted">{t.admin.noUsers}</p>
+        <p className="mt-3 rounded-2xl border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">{t.admin.noUsers}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+        <ul className={`mt-3 divide-y divide-line overflow-hidden ${card}`}>
           {users.map((u) => (
             <li key={u.id} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 flex-1">
@@ -170,7 +166,7 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
                     <bdi>{u.name}</bdi>
                   </Link>
                   {u.id === adminId && <span className="text-xs text-muted">{t.admin.you}</span>}
-                  <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted">{t.roles[u.role]}</span>
+                  <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-muted">{t.roles[u.role]}</span>
                   <StatusBadge status={u.status} />
                 </p>
                 <p className="mt-0.5 truncate text-sm text-muted">
@@ -198,7 +194,7 @@ async function DonationsTab({ query }: { query: Query }) {
 
   return (
     <section className="mt-6">
-      <form method="get" action="/admin" className="grid gap-3 rounded-2xl bg-surface p-4 sm:grid-cols-[2fr_1fr_auto]">
+      <form method="get" action="/admin" className={`mt-6 grid gap-3 ${card} p-3 sm:grid-cols-[2fr_1fr_auto] sm:p-4`}>
         <input type="hidden" name="tab" value="donations" />
         <input
           name="q"
@@ -214,7 +210,8 @@ async function DonationsTab({ query }: { query: Query }) {
             <option key={s} value={s}>{f.status(s)}</option>
           ))}
         </select>
-        <button type="submit" className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-cream hover:bg-forest">
+        <button type="submit" className={button("primary", "md")}>
+          <Search className="h-4 w-4" aria-hidden />
           {t.admin.search}
         </button>
       </form>
@@ -222,9 +219,9 @@ async function DonationsTab({ query }: { query: Query }) {
       <p className="mt-4 text-sm text-muted">{plural(locale, t.admin.results, donations.length)}</p>
 
       {donations.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-ink/15 px-6 py-10 text-center text-muted">{t.admin.noDonations}</p>
+        <p className="mt-3 rounded-2xl border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">{t.admin.noDonations}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+        <ul className={`mt-3 divide-y divide-line overflow-hidden ${card}`}>
           {donations.map((d) => (
             <li key={d.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-1 gap-3">
@@ -236,8 +233,8 @@ async function DonationsTab({ query }: { query: Query }) {
                   </Link>
                   <StatusBadge status={d.status} />
                 </p>
-                {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
-          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right">{d.description}</p>
+                {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right ltr:text-left still lines it up with an Arabic page */}
+          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right ltr:text-left">{d.description}</p>
                 <p className="mt-0.5 text-xs text-muted">
                   {fmt(t.admin.donor, { name: d.donor.name })} · {f.timeAgo(d.createdAt, now)}
                 </p>

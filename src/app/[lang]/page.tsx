@@ -149,7 +149,7 @@ export default async function Home() {
                 {t.home.donorsCta}
                 <Forward />
               </Link>
-              <Link href="/impact" className={button("secondary", "lg", "border-transparent")}>
+              <Link href="/impact" className={button("secondary", "lg")}>
                 {t.home.impactCta}
               </Link>
             </div>

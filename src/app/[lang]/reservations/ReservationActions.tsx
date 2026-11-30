@@ -3,7 +3,9 @@
 // The buttons on a reservation card. Which ones show depends on role and status:
 //   donor:    pending -> Confirm, Cancel     confirmed -> Mark as picked up, Cancel
 //   receiver: pending/confirmed -> Cancel
+import { Check, PackageCheck, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
@@ -64,25 +66,34 @@ export function ReservationActions({
     cancel: t.reservations.cancel,
   };
   const styles: Record<Action, string> = {
-    confirm: "bg-primary text-cream hover:bg-forest",
-    complete: "bg-primary text-cream hover:bg-forest",
-    cancel: "border border-danger/40 text-danger hover:bg-danger/5",
+    confirm: button("primary", "sm"),
+    complete: button("primary", "sm"),
+    cancel: button("danger", "sm"),
+  };
+  const icons: Record<Action, React.ComponentType<{ className?: string }>> = {
+    confirm: Check,
+    complete: PackageCheck,
+    cancel: X,
   };
 
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {actions.map((action) => (
-          <button
-            key={action}
-            type="button"
-            onClick={() => run(action)}
-            disabled={pending !== null}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60 ${styles[action]}`}
-          >
-            {pending === action ? t.reservations.saving : labels[action]}
-          </button>
-        ))}
+        {actions.map((action) => {
+          const Icon = icons[action];
+          return (
+            <button
+              key={action}
+              type="button"
+              onClick={() => run(action)}
+              disabled={pending !== null}
+              className={styles[action]}
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+              {pending === action ? t.reservations.saving : labels[action]}
+            </button>
+          );
+        })}
       </div>
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
     </div>

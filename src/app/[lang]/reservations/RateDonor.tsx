@@ -4,7 +4,9 @@
 // comment. After saving (or if already rated) it shows "You rated X stars".
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Star } from "lucide-react";
 import { Stars } from "@/components/Stars";
+import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 import { fmt, plural } from "@/i18n/core";
 
@@ -40,9 +42,10 @@ export function RateDonor({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-primary hover:brightness-95"
+        className={button("accent", "sm")}
       >
-        ★ {t.reviews.rateDonor}
+        <Star className="h-4 w-4" aria-hidden />
+        {t.reviews.rateDonor}
       </button>
     );
   }
@@ -76,7 +79,7 @@ export function RateDonor({
   }
 
   return (
-    <form onSubmit={submit} className="w-full space-y-3 rounded-xl bg-surface p-4">
+    <form onSubmit={submit} className="w-full space-y-3 rounded-xl border border-line bg-cream p-4">
       <p className="text-sm font-semibold text-primary">{fmt(t.reviews.rateTitle, { name: donorName })}</p>
 
       <fieldset>
@@ -129,14 +132,14 @@ export function RateDonor({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-cream hover:bg-forest disabled:opacity-60"
+          className={button("primary", "sm")}
         >
           {pending ? t.reviews.submitting : t.reviews.submit}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-lg px-4 py-2 text-sm font-medium text-muted hover:bg-white"
+          className={button("ghost", "sm")}
         >
           {t.reviews.cancel}
         </button>

@@ -1,7 +1,12 @@
 // /profile: the logged-in user edits their details and changes their password.
 // Email and role are shown but can't be changed.
 import type { Metadata } from "next";
+import { ArrowRight, KeyRound, UserRound } from "lucide-react";
 import Link from "next/link";
+import { button } from "@/components/ui/button";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { card, noArrow } from "@/components/ui/styles";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -16,12 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProfilePage() {
   const { t } = await getI18n();
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.profile.title}</h1>
-      <p className="mt-2 text-muted">{t.profile.subtitle}</p>
-      <Suspense fallback={<div className="mt-8 h-112 animate-pulse rounded-2xl bg-surface" />}>
-        <Forms />
-      </Suspense>
+    <main className="flex-1 pb-16">
+      <PageHeader title={t.profile.title} subtitle={t.profile.subtitle} />
+      <Container className="max-w-3xl pt-8">
+        <Suspense fallback={<div className="h-112 animate-pulse rounded-2xl bg-surface" />}>
+          <Forms />
+        </Suspense>
+      </Container>
     </main>
   );
 }
@@ -32,13 +38,30 @@ async function Forms() {
 
   return (
     <>
-      <Link href={`/users/${user.id}`} className="mt-3 inline-block text-sm font-medium text-forest hover:underline">
-        {t.profile.viewPublic}
-      </Link>
+      <div className={`${card} flex flex-wrap items-center justify-between gap-4 p-5`}>
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest font-heading text-lg font-bold text-mint" aria-hidden>
+            {user.name.trim().charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-heading text-lg font-semibold text-primary"><bdi>{user.name}</bdi></p>
+            <p className="text-sm text-muted">{t.roles[user.role]}</p>
+          </div>
+        </div>
+        <Link href={`/users/${user.id}`} className={button("secondary", "sm")}>
+          {noArrow(t.profile.viewPublic)}
+          <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+        </Link>
+      </div>
 
-      <section className="mt-8 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
-        <h2 className="text-xl font-semibold text-primary">{t.profile.detailsTitle}</h2>
-        <dl className="mt-4 grid gap-3 rounded-xl bg-surface p-4 text-sm sm:grid-cols-2">
+      <section className={`${card} mt-6 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <UserRound className="h-5 w-5" aria-hidden />
+          </span>
+          {t.profile.detailsTitle}
+        </h2>
+        <dl className="mt-5 grid gap-3 rounded-xl border border-line bg-cream p-4 text-sm sm:grid-cols-2">
           <div className="min-w-0">
             <dt className="text-muted">{t.profile.email}</dt>
             <dd className="truncate font-medium"><bdi dir="ltr">{user.email}</bdi></dd>
@@ -53,8 +76,13 @@ async function Forms() {
         />
       </section>
 
-      <section className="mt-6 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6">
-        <h2 className="text-xl font-semibold text-primary">{t.profile.passwordTitle}</h2>
+      <section className={`${card} mt-6 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <KeyRound className="h-5 w-5" aria-hidden />
+          </span>
+          {t.profile.passwordTitle}
+        </h2>
         <PasswordForm />
       </section>
     </>

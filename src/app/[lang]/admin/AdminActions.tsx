@@ -2,7 +2,9 @@
 
 // Admin buttons. Each asks for confirmation, calls the admin API, then refreshes the page
 // (so the list and the counters show the change).
+import { ShieldOff, ShieldCheck, Trash2, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
@@ -30,7 +32,7 @@ function useAdminRequest() {
   return { pending, error, run };
 }
 
-const buttonBase = "whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-60";
+
 
 export function AdminUserActions({ userId, name, status }: { userId: number; name: string; status: string }) {
   const { t } = useI18n();
@@ -51,10 +53,9 @@ export function AdminUserActions({ userId, name, status }: { userId: number; nam
         type="button"
         onClick={toggle}
         disabled={pending !== null}
-        className={`${buttonBase} ${
-          suspended ? "bg-primary text-cream hover:bg-forest" : "border border-danger/40 text-danger hover:bg-danger/5"
-        }`}
+        className={button(suspended ? "primary" : "danger", "sm")}
       >
+        {suspended ? <ShieldCheck className="h-4 w-4" aria-hidden /> : <ShieldOff className="h-4 w-4" aria-hidden />}
         {pending ? t.admin.saving : suspended ? t.admin.activate : t.admin.suspend}
       </button>
       {error && <p role="alert" className="mt-1 text-xs text-danger">{error}</p>}
@@ -89,8 +90,9 @@ export function AdminDonationActions({
                 body: JSON.stringify({ action: "remove" }),
               });
             }}
-            className={`${buttonBase} border border-danger/40 text-danger hover:bg-danger/5`}
+            className={button("danger", "sm")}
           >
+            <EyeOff className="h-4 w-4" aria-hidden />
             {pending === "remove" ? t.admin.saving : t.admin.remove}
           </button>
         )}
@@ -102,8 +104,9 @@ export function AdminDonationActions({
               if (!window.confirm(t.admin.deleteConfirm)) return;
               run("delete", `/api/admin/donations/${donationId}`, { method: "DELETE" });
             }}
-            className={`${buttonBase} bg-danger text-white hover:brightness-110`}
+            className={button("dangerSolid", "sm")}
           >
+            <Trash2 className="h-4 w-4" aria-hidden />
             {pending === "delete" ? t.admin.saving : t.admin.delete}
           </button>
         )}

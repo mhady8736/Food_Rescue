@@ -3,6 +3,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { notificationText } from "@/i18n/notification-text";
 import { db } from "@/lib/db";
@@ -17,11 +19,13 @@ export default async function NotificationsPage() {
   const { t } = await getI18n();
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.notifications.title}</h1>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-surface" />}>
-        <Content />
-      </Suspense>
+    <main className="flex-1 pb-16">
+      <PageHeader title={t.notifications.title} />
+      <Container className="max-w-3xl pt-6">
+        <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-surface" />}>
+          <Content />
+        </Suspense>
+      </Container>
     </main>
   );
 }
@@ -39,6 +43,7 @@ async function Content() {
   const now = new Date();
   const items = rows.map((n) => ({
     id: n.id,
+    type: n.type,
     message: notificationText(t, f, n.type, n.params, n.message),
     link: n.link,
     isRead: n.isRead,

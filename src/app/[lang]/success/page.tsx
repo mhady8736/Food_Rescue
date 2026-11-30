@@ -2,7 +2,9 @@
 // /success?type=donation&id=..     (after a donor publishes a donation)
 // A short "done" screen with the next steps. Only the person it belongs to can open it.
 import type { Metadata } from "next";
+import { CircleCheck } from "lucide-react";
 import Link from "next/link";
+import { button } from "@/components/ui/button";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -19,16 +21,18 @@ type SearchParams = PageProps<"/[lang]/success">["searchParams"];
 
 export default function SuccessPage({ searchParams }: PageProps<"/[lang]/success">) {
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
+    <main className="flex-1 bg-gradient-to-b from-mint/35 to-cream px-4 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto w-full max-w-xl">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
         <Success searchParams={searchParams} />
       </Suspense>
+      </div>
     </main>
   );
 }
 
-const primary = "rounded-lg bg-primary px-5 py-3 text-center font-semibold text-cream hover:bg-forest";
-const secondary = "rounded-lg border border-forest/30 px-5 py-3 text-center font-semibold text-forest hover:bg-surface";
+const primary = button("primary", "lg");
+const secondary = button("secondary", "lg");
 
 async function Success({ searchParams }: { searchParams: SearchParams }) {
   const query = await searchParams;
@@ -100,14 +104,14 @@ async function Card({
 }) {
   const { t } = await getI18n();
   return (
-    <div className="rounded-3xl border border-ink/10 bg-white p-6 text-center sm:p-10">
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mint text-3xl text-primary" aria-hidden>
-        ✓
+    <div className="rounded-3xl border border-line bg-white p-6 text-center shadow-lift sm:p-10">
+      <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-mint ring-8 ring-mint/40" aria-hidden>
+        <CircleCheck className="h-10 w-10 text-forest" strokeWidth={2.2} />
       </span>
       <h1 className="mt-5 text-3xl font-bold text-primary">{title}</h1>
       <p className="mt-2 text-muted">{text}</p>
 
-      <div className="mt-8 rounded-2xl bg-surface p-5 text-start">
+      <div className="mt-8 rounded-2xl border border-line bg-cream p-5 text-start">
         <h2 className="font-semibold text-primary">{t.success.stepsTitle}</h2>
         <ol className="mt-3 space-y-3">
           {steps.map((step, i) => (

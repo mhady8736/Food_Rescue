@@ -1,7 +1,9 @@
 "use client";
 
 // Asks for confirmation, calls DELETE /api/donations/[id], and shows the API's error if any.
+import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
@@ -37,8 +39,9 @@ export function DeleteDonationButton({ donationId }: { donationId: number }) {
         type="button"
         onClick={onDelete}
         disabled={pending}
-        className="w-full rounded-lg border border-danger/40 px-5 py-2.5 font-semibold text-danger hover:bg-danger/5 disabled:opacity-60"
+        className={button("danger", "md", "w-full")}
       >
+        <Trash2 className="h-4 w-4" aria-hidden />
         {pending ? t.donation.deleting : t.donation.delete}
       </button>
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}

@@ -2,7 +2,9 @@
 
 // Edit name, phone, address and location. Sends PATCH /api/profile.
 // Empty phone/address = remove them. Location: click the map, use the browser location, or remove it.
+import { Crosshair, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles";
 import { LocationPickerLazy } from "@/components/map/MapLoaders";
@@ -129,7 +131,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      <div className="rounded-lg bg-surface px-4 py-3">
+      <div className="rounded-xl border border-line bg-cream px-4 py-3">
         <p className="text-sm font-medium">{t.profile.location}</p>
         <p className="mt-1 text-sm text-muted">
           {coords
@@ -143,7 +145,8 @@ export function ProfileForm({
             disabled={locating}
             className="font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
           >
-            📍 {locating ? t.profile.gettingLocation : t.profile.useLocation}
+            <Crosshair className="me-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />
+            {locating ? t.profile.gettingLocation : t.profile.useLocation}
           </button>
           {coords && (
             <button
@@ -152,8 +155,9 @@ export function ProfileForm({
                 setCoords(null);
                 setDone(false);
               }}
-              className="text-muted underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-1 text-muted underline-offset-4 hover:text-primary hover:underline"
             >
+              <X className="h-3.5 w-3.5" aria-hidden />
               {t.profile.clearLocation}
             </button>
           )}
@@ -175,12 +179,12 @@ export function ProfileForm({
       </div>
 
       {error && <p role="alert" className={errorBoxClass}>{error}</p>}
-      {done && <p role="status" className="rounded-lg bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.saved}</p>}
+      {done && <p role="status" className="rounded-xl border border-forest/15 bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.saved}</p>}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-cream hover:bg-forest disabled:opacity-60"
+        className={button("primary", "md")}
       >
         {pending ? t.profile.saving : t.profile.save}
       </button>

@@ -1,33 +1,31 @@
 "use client";
 
-// Small colored pill showing a donation, reservation or user status (label translated).
+// Small pill with a colored dot showing a donation, reservation or user status (label translated).
 import { useI18n } from "@/i18n/client";
 
-const styles: Record<string, string> = {
-  // donations
-  available: "bg-mint text-primary",
-  reserved: "bg-accent/30 text-primary",
-  expired: "bg-danger/10 text-danger",
-  removed: "bg-danger/10 text-danger",
-  // reservations
-  pending: "bg-accent/30 text-primary",
-  confirmed: "bg-mint text-primary",
-  cancelled: "bg-danger/10 text-danger",
-  // both
-  completed: "bg-surface text-muted",
-  // users
-  active: "bg-mint text-primary",
-  suspended: "bg-danger/10 text-danger",
+const styles: Record<string, { pill: string; dot: string }> = {
+  // good / open
+  available: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
+  confirmed: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
+  active: { pill: "bg-mint/70 text-primary", dot: "bg-forest" },
+  // waiting
+  reserved: { pill: "bg-accent/25 text-accent-ink", dot: "bg-accent-strong" },
+  pending: { pill: "bg-accent/25 text-accent-ink", dot: "bg-accent-strong" },
+  // done
+  completed: { pill: "bg-surface text-muted", dot: "bg-muted" },
+  // ended badly
+  expired: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
+  cancelled: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
+  removed: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
+  suspended: { pill: "bg-danger/8 text-danger", dot: "bg-danger" },
 };
 
 export function StatusBadge({ status }: { status: string }) {
   const { f } = useI18n();
+  const s = styles[status] ?? { pill: "bg-surface text-muted", dot: "bg-muted" };
   return (
-    <span
-      className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${
-        styles[status] ?? "bg-surface text-muted"
-      }`}
-    >
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${s.pill}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden />
       {f.status(status)}
     </span>
   );

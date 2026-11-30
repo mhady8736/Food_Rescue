@@ -1,7 +1,7 @@
 // One button style for the whole app. Returns class names, so it works on <button> and <Link>:
 //   <Link href="/register" className={button("accent", "lg")}>…</Link>
 //   <button className={button("secondary", "sm", "w-full")}>…</button>
-export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "light";
+export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "dangerSolid" | "light";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -14,6 +14,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "border border-line bg-white text-primary shadow-sm hover:border-forest/30 hover:bg-surface",
   ghost: "text-forest hover:bg-forest/5",
   danger: "border border-danger/30 bg-white text-danger hover:bg-danger/5",
+  dangerSolid: "bg-danger text-white shadow-sm hover:bg-danger/90", // final, destructive actions
   light: "border border-cream/25 text-cream hover:bg-cream/10", // on dark backgrounds
 };
 

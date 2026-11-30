@@ -2,6 +2,7 @@
 
 // Change password: current + new. Sends POST /api/profile/password.
 import { useState } from "react";
+import { button } from "@/components/ui/button";
 import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles";
 import { useI18n } from "@/i18n/client";
 
@@ -80,12 +81,12 @@ export function PasswordForm() {
       </div>
 
       {error && <p role="alert" className={errorBoxClass}>{error}</p>}
-      {done && <p role="status" className="rounded-lg bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.passwordChanged}</p>}
+      {done && <p role="status" className="rounded-xl border border-forest/15 bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.passwordChanged}</p>}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg border border-forest/30 px-5 py-2.5 font-semibold text-forest hover:bg-surface disabled:opacity-60"
+        className={button("secondary", "md")}
       >
         {pending ? t.profile.changing : t.profile.changePassword}
       </button>

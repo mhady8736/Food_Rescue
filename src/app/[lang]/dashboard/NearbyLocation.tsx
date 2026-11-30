@@ -3,6 +3,7 @@
 // Receiver dashboard: where the distances come from, and a button to use the browser location.
 // If the browser already allows location for this site, it is used without asking (no popup).
 // The location goes into the URL (?lat=&lng=) and the server recalculates the list.
+import { Crosshair, MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
@@ -53,14 +54,18 @@ export function NearbyLocation({ source }: { source: "browser" | "saved" | "none
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-      <span className="text-muted">📍 {text}</span>
+      <span className="inline-flex items-center gap-1.5 text-muted">
+        <MapPin className="h-4 w-4 text-forest/70" aria-hidden />
+        {text}
+      </span>
       {source !== "browser" && (
         <button
           type="button"
           onClick={() => locate(false)}
           disabled={state === "loading"}
-          className="font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
         >
+          <Crosshair className="h-4 w-4" aria-hidden />
           {state === "loading" ? t.dashboard.gettingLocation : t.dashboard.useMyLocation}
         </button>
       )}

@@ -1,6 +1,7 @@
 "use client";
 
 // The sign-up form: pick Donor or Receiver, fill the fields, optionally share location.
+import { CircleCheck, Crosshair, HandHeart, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -104,10 +105,14 @@ export function RegisterForm() {
             return (
               <label
                 key={option.value}
-                className={`cursor-pointer rounded-xl border-2 p-4 transition ${
-                  selected ? "border-forest bg-mint/40" : "border-ink/10 bg-white hover:border-forest/40"
+                className={`relative cursor-pointer rounded-2xl border-2 p-4 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint ${
+                  selected ? "border-forest bg-mint/40" : "border-line bg-white hover:border-forest/40"
                 }`}
               >
+                {selected && <CircleCheck className="absolute end-3 top-3 h-5 w-5 text-forest" aria-hidden />}
+                <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl ${selected ? "bg-forest text-mint" : "bg-mint/60 text-primary"}`}>
+                  {option.value === "donor" ? <HandHeart className="h-5 w-5" aria-hidden /> : <Users className="h-5 w-5" aria-hidden />}
+                </span>
                 <input
                   type="radio"
                   name="role"
@@ -168,14 +173,15 @@ export function RegisterForm() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-surface px-4 py-3">
+      <div className="rounded-xl border border-line bg-cream px-4 py-3">
         <button
           type="button"
           onClick={shareMyLocation}
           disabled={location.kind === "loading"}
           className="text-start text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
         >
-          📍 {location.kind === "loading" ? t.register.gettingLocation : t.register.useLocation}
+          <Crosshair className="me-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />
+          {location.kind === "loading" ? t.register.gettingLocation : t.register.useLocation}
           <span className="font-normal text-muted"> {t.common.optional}</span>
         </button>
         {location.kind === "done" && (

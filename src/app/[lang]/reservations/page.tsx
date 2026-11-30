@@ -1,11 +1,17 @@
 // /reservations: tabs "Active" (pending, confirmed) and "Past" (completed, cancelled).
 // Receivers see their own reservations; donors see reservations on their donations.
+import { CalendarCheck, CalendarClock, Clock, History, MapPin, Phone, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
+import { Container } from "@/components/ui/Container";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { card } from "@/components/ui/styles";
+import { Tabs } from "@/components/ui/Tabs";
 import { fmt } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
@@ -23,12 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReservationsPage({ searchParams }: PageProps<"/[lang]/reservations">) {
-  const { t } = await getI18n();
-
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.reservations.title}</h1>
-      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-surface" />}>
+    <main className="flex-1 pb-16">
+      <Suspense fallback={<ReservationsSkeleton />}>
         <Content searchParams={searchParams} />
       </Suspense>
     </main>
@@ -41,7 +44,14 @@ async function Content({ searchParams }: { searchParams: PageProps<"/[lang]/rese
   if (!user) redirect("/login");
 
   if (user.role !== "donor" && user.role !== "receiver") {
-    return <p className="mt-6 text-muted">{t.reservations.notForAdmins}</p>;
+    return (
+      <>
+        <PageHeader title={t.reservations.title} />
+        <Container className="pt-8">
+          <EmptyState icon={ShieldCheck} title={t.reservations.notForAdmins} />
+        </Container>
+      </>
+    );
   }
 
   const showPast = tab === "past";
@@ -52,35 +62,43 @@ async function Content({ searchParams }: { searchParams: PageProps<"/[lang]/rese
 
   return (
     <>
-      <p className="mt-2 text-muted">
-        {user.role === "donor" ? t.reservations.donorIntro : t.reservations.receiverIntro}
-      </p>
+      <PageHeader
+        title={t.reservations.title}
+        subtitle={user.role === "donor" ? t.reservations.donorIntro : t.reservations.receiverIntro}
+      >
+        <Tabs
+          label={t.reservations.tabsLabel}
+          tabs={[
+            { href: "/reservations", label: t.reservations.active, active: !showPast, count: active.length },
+            { href: "/reservations?tab=past", label: t.reservations.past, active: showPast, count: past.length },
+          ]}
+        />
+      </PageHeader>
 
-      <nav className="mt-6 flex gap-2 border-b border-ink/10" aria-label={t.reservations.tabsLabel}>
-        <Tab href="/reservations" active={!showPast} label={t.reservations.active} count={active.length} />
-        <Tab href="/reservations?tab=past" active={showPast} label={t.reservations.past} count={past.length} />
-      </nav>
-
-      {list.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-ink/15 px-6 py-12 text-center">
-          <p className="font-medium text-primary">
-            {showPast ? t.reservations.emptyPast : t.reservations.emptyActive}
-          </p>
-          {!showPast && (
-            <p className="mt-1 text-sm text-muted">
-              {user.role === "receiver" ? <EmptyReceiverHint text={t.reservations.emptyActiveReceiver} link={t.reservations.browseLink} /> : t.reservations.emptyActiveDonor}
-            </p>
-          )}
-        </div>
-      ) : (
-        <ul className="mt-6 space-y-4">
-          {list.map((r) => (
-            <li key={r.id}>
-              <ReservationCard reservation={r} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <Container className="max-w-4xl pt-8">
+        {list.length === 0 ? (
+          <EmptyState
+            icon={showPast ? History : CalendarCheck}
+            title={showPast ? t.reservations.emptyPast : t.reservations.emptyActive}
+            text={
+              !showPast &&
+              (user.role === "receiver" ? (
+                <EmptyReceiverHint text={t.reservations.emptyActiveReceiver} link={t.reservations.browseLink} />
+              ) : (
+                t.reservations.emptyActiveDonor
+              ))
+            }
+          />
+        ) : (
+          <ul className="space-y-4">
+            {list.map((r) => (
+              <li key={r.id}>
+                <ReservationCard reservation={r} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Container>
     </>
   );
 }
@@ -91,23 +109,9 @@ function EmptyReceiverHint({ text, link }: { text: string; link: string }) {
   return (
     <>
       {before}
-      <Link href="/donations" className="text-forest underline">{link}</Link>
+      <Link href="/donations" className="font-medium text-forest underline">{link}</Link>
       {after}
     </>
-  );
-}
-
-function Tab({ href, active, label, count }: { href: string; active: boolean; label: string; count: number }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold ${
-        active ? "border-forest text-primary" : "border-transparent text-muted hover:text-forest"
-      }`}
-    >
-      {label} <span className="ms-1 rounded-full bg-surface px-2 py-0.5 text-xs">{count}</span>
-    </Link>
   );
 }
 
@@ -117,34 +121,35 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
   const other = r.otherPerson;
 
   return (
-    <article className="rounded-2xl border border-ink/10 bg-white p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-1 gap-3">
-        <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-14 w-14 shrink-0 rounded-lg" iconClass="text-2xl" />
-        <div className="min-w-0">
-          <Link href={`/donations/${d.id}`} className="font-heading text-lg font-semibold text-primary hover:underline">
-            {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
-          </Link>
-          {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right still lines it up with an Arabic page */}
-          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right">{d.description}</p>
-        </div>
+    <article className={`${card} overflow-hidden`}>
+      <div className="flex flex-wrap items-start justify-between gap-3 p-5">
+        <div className="flex min-w-0 flex-1 gap-4">
+          <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-16 w-16 shrink-0 rounded-xl" iconClass="text-2xl" />
+          <div className="min-w-0">
+            <Link href={`/donations/${d.id}`} className="font-heading text-lg font-semibold text-primary hover:underline">
+              {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
+            </Link>
+            {/* dir="auto": the text keeps its own direction (so "…" lands at its end); the page direction sets the alignment */}
+            <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right ltr:text-left">{d.description}</p>
+          </div>
         </div>
         <StatusBadge status={r.status} />
       </div>
 
-      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+      <dl className="grid gap-4 border-t border-line bg-cream/60 px-5 py-4 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs uppercase tracking-wide text-muted">
+          <dt className="text-xs font-medium text-muted">
             {other.role === "donor" ? t.reservations.donor : t.reservations.receiver}
           </dt>
-          <dd className="mt-0.5 font-medium">
+          <dd className="mt-1 font-semibold text-ink">
             <Link href={`/users/${other.id}`} className="hover:underline"><bdi>{other.name}</bdi></Link>
           </dd>
-          <dd className="mt-0.5">
+          <dd className="mt-1">
             {other.phoneVisible ? (
               other.phone ? (
-                <a href={`tel:${other.phone}`} className="text-forest hover:underline">
-                  📞 <span dir="ltr">{other.phone}</span>
+                <a href={`tel:${other.phone}`} className="inline-flex items-center gap-1.5 font-medium text-forest hover:underline">
+                  <Phone className="h-4 w-4" aria-hidden />
+                  <span dir="ltr">{other.phone}</span>
                 </a>
               ) : (
                 <span className="text-muted">{t.reservations.noPhone}</span>
@@ -157,16 +162,25 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs uppercase tracking-wide text-muted">{t.reservations.pickup}</dt>
-          <dd className="mt-0.5">{f.pickupWindow(d.pickupStart, d.pickupEnd)}</dd>
-          <dd className="mt-0.5 text-muted">📍 <bdi>{d.address}</bdi></dd>
+          <dt className="text-xs font-medium text-muted">{t.reservations.pickup}</dt>
+          <dd className="mt-1 flex items-start gap-1.5">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-forest/70" aria-hidden />
+            {f.pickupWindow(d.pickupStart, d.pickupEnd)}
+          </dd>
+          <dd className="mt-1 flex items-start gap-1.5 text-muted">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest/70" aria-hidden />
+            <bdi>{d.address}</bdi>
+          </dd>
         </div>
       </dl>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-4">
-        <p className="text-xs text-muted">
-          {fmt(t.reservations.reservedAt, { date: f.dateTime(r.reservedAt) })}
-          {r.completedAt && ` · ${fmt(t.reservations.pickedUpAt, { date: f.dateTime(r.completedAt) })}`}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
+        <p className="flex items-center gap-1.5 text-xs text-muted">
+          <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span>
+            {fmt(t.reservations.reservedAt, { date: f.dateTime(r.reservedAt) })}
+            {r.completedAt && ` · ${fmt(t.reservations.pickedUpAt, { date: f.dateTime(r.completedAt) })}`}
+          </span>
         </p>
         <ReservationActions reservationId={r.id} status={r.status} myRole={r.myRole} />
         {r.status === "completed" && r.myRole === "receiver" && (
@@ -174,5 +188,18 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
         )}
       </div>
     </article>
+  );
+}
+
+function ReservationsSkeleton() {
+  return (
+    <div aria-hidden>
+      <div className="h-48 animate-pulse bg-mint/20" />
+      <Container className="max-w-4xl space-y-4 pt-8">
+        {[0, 1].map((i) => (
+          <div key={i} className="h-56 animate-pulse rounded-2xl bg-surface" />
+        ))}
+      </Container>
+    </div>
   );
 }

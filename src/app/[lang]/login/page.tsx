@@ -1,5 +1,6 @@
-// /login: a simple centered card with the login form.
+// /login: the login form next to the brand panel (shared AuthLayout).
 import type { Metadata } from "next";
+import { AuthLayout } from "@/components/auth/AuthLayout";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { LoginForm } from "./LoginForm";
 
@@ -9,14 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LoginPage() {
   const { t } = await getI18n();
-
   return (
-    <main className="flex flex-1 items-center justify-center px-6 py-16">
-      <div className="w-full max-w-md rounded-2xl bg-surface p-8 shadow-sm sm:p-10">
-        <h1 className="text-3xl font-bold text-primary">{t.login.title}</h1>
-        <p className="mt-2 mb-8 text-muted">{t.login.subtitle}</p>
-        <LoginForm />
-      </div>
-    </main>
+    <AuthLayout title={t.login.title} subtitle={t.login.subtitle}>
+      <LoginForm />
+    </AuthLayout>
   );
 }

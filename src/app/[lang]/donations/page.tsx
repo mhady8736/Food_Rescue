@@ -4,7 +4,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { List, Map as MapIcon, SearchX, ShoppingBasket } from "lucide-react";
 import { DonationCard } from "@/components/DonationCard";
+import { button } from "@/components/ui/button";
+import { Container } from "@/components/ui/Container";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { DonationsMapLazy } from "@/components/map/MapLoaders";
 import type { DonationMarker } from "@/components/map/DonationsMap";
 import { plural, translateError } from "@/i18n/core";
@@ -22,19 +27,20 @@ export default async function DonationsPage({ searchParams }: PageProps<"/[lang]
   const { t } = await getI18n();
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.browse.title}</h1>
-      <p className="mt-2 text-muted">{t.browse.subtitle}</p>
+    <main className="flex-1 pb-16">
+      <PageHeader title={t.browse.title} subtitle={t.browse.subtitle}>
+        <div className="mt-6">
+          <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl bg-white/70" />}>
+            <DonationFilters />
+          </Suspense>
+        </div>
+      </PageHeader>
 
-      <div className="mt-6">
-        <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl bg-surface" />}>
-          <DonationFilters />
+      <Container>
+        <Suspense fallback={<ResultsSkeleton />}>
+          <Results searchParams={searchParams} />
         </Suspense>
-      </div>
-
-      <Suspense fallback={<ResultsSkeleton />}>
-        <Results searchParams={searchParams} />
-      </Suspense>
+      </Container>
     </main>
   );
 }
@@ -57,7 +63,7 @@ async function Results({
   const parsed = listDonationsQuery.safeParse(query);
   if (!parsed.success) {
     return (
-      <p className="mt-8 rounded-lg bg-danger/5 px-4 py-3 text-danger">
+      <p className="mt-8 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-danger">
         {translateError(t, parsed.error.issues[0].message)}{" "}
         <Link href="/donations" className="underline">{t.browse.resetFilters}</Link>
       </p>
@@ -71,35 +77,31 @@ async function Results({
   if (donations.length === 0) {
     const filtered = Object.keys(query).length > 0;
     return (
-      <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-ink/15 px-6 py-16 text-center">
-        <span className="text-5xl" aria-hidden>🥕</span>
-        <h2 className="mt-4 text-xl font-semibold text-primary">
-          {filtered ? t.browse.emptyFilteredTitle : t.browse.emptyTitle}
-        </h2>
-        <p className="mt-2 max-w-sm text-muted">
-          {filtered ? t.browse.emptyFilteredText : t.browse.emptyText}
-        </p>
-        {filtered && (
-          <Link
-            href="/donations"
-            className="mt-6 rounded-lg bg-primary px-5 py-2.5 font-semibold text-cream hover:bg-forest"
-          >
-            {t.browse.clearFilters}
-          </Link>
-        )}
-      </div>
+      <EmptyState
+        className="mt-8"
+        icon={filtered ? SearchX : ShoppingBasket}
+        title={filtered ? t.browse.emptyFilteredTitle : t.browse.emptyTitle}
+        text={filtered ? t.browse.emptyFilteredText : t.browse.emptyText}
+        action={
+          filtered && (
+            <Link href="/donations" className={button("primary", "md")}>
+              {t.browse.clearFilters}
+            </Link>
+          )
+        }
+      />
     );
   }
 
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">{plural(locale, t.browse.count, donations.length)}</p>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-medium text-muted">{plural(locale, t.browse.count, donations.length)}</p>
         <ViewToggle query={query} showMap={showMap} labels={t.browse} />
       </div>
       {showMap && <ResultsMap donations={donations} query={parsed.data} now={now} />}
       {!showMap && (
-        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {donations.map((donation) => (
             <DonationCard key={donation.id} donation={donation} now={now} />
           ))}
@@ -126,13 +128,17 @@ function ViewToggle({
     return qs ? `/donations?${qs}` : "/donations";
   };
   const item = (active: boolean) =>
-    `px-4 py-1.5 text-sm font-semibold ${active ? "bg-primary text-cream" : "text-forest hover:bg-surface"}`;
+    `inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+      active ? "bg-primary text-cream shadow-sm" : "text-muted hover:bg-surface hover:text-primary"
+    }`;
   return (
-    <nav aria-label={labels.viewLabel} className="inline-flex overflow-hidden rounded-lg border border-forest/30">
+    <nav aria-label={labels.viewLabel} className="inline-flex rounded-xl border border-line bg-white p-1 shadow-sm">
       <Link href={href(false)} aria-current={!showMap ? "page" : undefined} className={item(!showMap)}>
+        <List className="h-4 w-4" aria-hidden />
         {labels.viewList}
       </Link>
       <Link href={href(true)} aria-current={showMap ? "page" : undefined} className={item(showMap)}>
+        <MapIcon className="h-4 w-4" aria-hidden />
         {labels.viewMap}
       </Link>
     </nav>
@@ -163,7 +169,7 @@ async function ResultsMap({
   }));
   const user = query.lat !== undefined && query.lng !== undefined ? { lat: query.lat, lng: query.lng } : null;
   return (
-    <div className="mt-3 h-[26rem] overflow-hidden rounded-2xl border border-ink/10 sm:h-[32rem]">
+    <div className="mt-4 h-[28rem] overflow-hidden rounded-2xl border border-line shadow-card sm:h-[34rem]">
       <DonationsMapLazy markers={markers} user={user} />
     </div>
   );
@@ -171,9 +177,9 @@ async function ResultsMap({
 
 function ResultsSkeleton() {
   return (
-    <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-80 animate-pulse rounded-2xl bg-surface" />
+        <div key={i} className="h-96 animate-pulse rounded-2xl bg-surface" />
       ))}
     </div>
   );

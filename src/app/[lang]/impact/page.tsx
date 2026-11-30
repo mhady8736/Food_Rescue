@@ -2,7 +2,12 @@
 // Each chart has a title, axis labels, a short text summary, and a hidden data table
 // for screen readers. A section with no data shows an empty state instead.
 import type { Metadata } from "next";
+import { HandHeart, PackageCheck, Users } from "lucide-react";
 import { connection } from "next/server";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatCard } from "@/components/ui/StatCard";
+import { card as cardBase } from "@/components/ui/styles";
 import { Suspense } from "react";
 import { fmt, plural } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -16,18 +21,19 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ImpactPage() {
   const { t } = await getI18n();
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.impact.title}</h1>
-      <p className="mt-2 max-w-2xl text-muted">{t.impact.subtitle}</p>
-      <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-2xl bg-surface" />}>
-        <Impact />
-      </Suspense>
+    <main className="flex-1 pb-16">
+      <PageHeader title={t.impact.title} subtitle={t.impact.subtitle} />
+      <Container className="pt-8">
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
+          <Impact />
+        </Suspense>
+      </Container>
     </main>
   );
 }
 
-const card = "rounded-2xl border border-ink/10 bg-white p-5 sm:p-6";
-const empty = "mt-4 rounded-xl border border-dashed border-ink/15 px-6 py-10 text-center text-muted";
+const card = `${cardBase} p-5 sm:p-6`;
+const empty = "mt-4 rounded-xl border border-dashed border-forest/20 bg-cream px-6 py-10 text-center text-muted";
 
 async function Impact() {
   await connection(); // counted fresh on every visit
@@ -42,19 +48,18 @@ async function Impact() {
   return (
     <>
       {/* Headline numbers */}
-      <section className="mt-8">
-        <dl className="grid grid-cols-3 gap-2 sm:gap-4">
-          {[
-            [t.impact.completedPickups, data.completedPickups],
-            [t.impact.activeDonors, data.activeDonors],
-            [t.impact.activeReceivers, data.activeReceivers],
-          ].map(([label, value]) => (
-            <div key={label} className="flex flex-col-reverse justify-end rounded-2xl bg-surface p-3 sm:p-5">
-              <dt className="mt-1 text-xs text-muted sm:text-sm">{label}</dt>
-              <dd className="font-heading text-3xl font-bold text-primary sm:text-4xl">{f.number(Number(value))}</dd>
-            </div>
+      <section>
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          {(
+            [
+              [t.impact.completedPickups, data.completedPickups, PackageCheck],
+              [t.impact.activeDonors, data.activeDonors, HandHeart],
+              [t.impact.activeReceivers, data.activeReceivers, Users],
+            ] as const
+          ).map(([label, value, icon]) => (
+            <StatCard key={label} label={label} value={f.number(value)} icon={icon} />
           ))}
-        </dl>
+        </div>
         <p className="mt-2 text-xs text-muted">{t.impact.activeNote}</p>
       </section>
 
@@ -67,7 +72,7 @@ async function Impact() {
         ) : (
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {data.rescuedByUnit.map((r) => (
-              <li key={r.unit} className="rounded-xl bg-mint/40 p-4">
+              <li key={r.unit} className="rounded-xl border border-forest/10 bg-mint/40 p-4">
                 <p className="font-heading text-2xl font-bold text-primary">{f.quantity(r.quantity, r.unit)}</p>
                 <p className="mt-1 text-xs text-muted">{plural(locale, t.impact.fromPickups, r.pickups)}</p>
               </li>

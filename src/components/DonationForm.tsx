@@ -3,6 +3,7 @@
 // Add / edit donation form. Shows each server validation error (translated) under its field.
 // Photo: chosen with <PhotoPicker>. New donation = one multipart request (fields + photo).
 // Edit = PATCH the fields, then upload / remove the photo (PUT / DELETE …/photo).
+import { Camera, Clock, Crosshair, MapPin, Utensils } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/components/form-styles";
 import { LocationPickerLazy } from "@/components/map/MapLoaders";
 import { type PhotoChoice, PhotoPicker } from "@/components/PhotoPicker";
+import { card } from "@/components/ui/styles";
 import { useIsClient } from "@/components/useIsClient";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
@@ -190,8 +192,13 @@ export function DonationForm({ mode, donationId, initial }: Props) {
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       {formError && <p role="alert" className={errorBoxClass}>{formError}</p>}
 
-      <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionFood}</h2>
+      <section className={`${card} space-y-5 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <Utensils className="h-5 w-5" aria-hidden />
+          </span>
+          {t.donationForm.sectionFood}
+        </h2>
 
         <div>
           <label htmlFor="foodType" className={labelClass}>{t.donationForm.foodType}</label>
@@ -257,8 +264,13 @@ export function DonationForm({ mode, donationId, initial }: Props) {
         </div>
       </section>
 
-      <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionWhen}</h2>
+      <section className={`${card} space-y-5 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <Clock className="h-5 w-5" aria-hidden />
+          </span>
+          {t.donationForm.sectionWhen}
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="pickupStart" className={labelClass}>{t.donationForm.pickupFrom}</label>
@@ -297,8 +309,13 @@ export function DonationForm({ mode, donationId, initial }: Props) {
         </div>
       </section>
 
-      <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">{t.donationForm.sectionWhere}</h2>
+      <section className={`${card} space-y-5 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <MapPin className="h-5 w-5" aria-hidden />
+          </span>
+          {t.donationForm.sectionWhere}
+        </h2>
         <div>
           <label htmlFor="address" className={labelClass}>{t.donationForm.pickupAddress}</label>
           <input
@@ -311,14 +328,15 @@ export function DonationForm({ mode, donationId, initial }: Props) {
           <FieldError message={errors.address} />
         </div>
 
-        <div className={`rounded-lg bg-surface p-4 ${locationError ? "ring-2 ring-danger/40" : ""}`}>
+        <div className={`rounded-xl border border-line bg-cream p-4 ${locationError ? "ring-2 ring-danger/40" : ""}`}>
           <button
             type="button"
             onClick={shareMyLocation}
             disabled={locating}
             className="text-start text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
           >
-            📍 {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
+            <Crosshair className="me-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />
+            {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
           </button>
           {locationMessage && <p className="mt-1 text-xs text-muted">{locationMessage}</p>}
 
@@ -363,8 +381,11 @@ export function DonationForm({ mode, donationId, initial }: Props) {
         </div>
       </section>
 
-      <section className="space-y-5">
-        <h2 className="text-lg font-semibold text-forest">
+      <section className={`${card} space-y-5 p-5 sm:p-6`}>
+        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
+            <Camera className="h-5 w-5" aria-hidden />
+          </span>
           {t.donationForm.sectionExtras} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
         </h2>
         <PhotoPicker

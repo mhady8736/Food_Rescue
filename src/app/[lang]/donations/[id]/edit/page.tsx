@@ -5,6 +5,8 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { DonationForm } from "@/components/DonationForm";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { fmt } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
@@ -18,13 +20,13 @@ export default async function EditDonationPage({ params }: PageProps<"/[lang]/do
   const { t } = await getI18n();
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl">{t.donationForm.editTitle}</h1>
-      <div className="mt-8">
+    <main className="flex-1 pb-16">
+      <PageHeader title={t.donationForm.editTitle} />
+      <Container className="max-w-3xl pt-8">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
           <OwnerOnly params={params} />
         </Suspense>
-      </div>
+      </Container>
     </main>
   );
 }
@@ -45,7 +47,7 @@ async function OwnerOnly({ params }: { params: PageProps<"/[lang]/donations/[id]
 
   if (donation.donorId !== user.id || donation.status !== "available") {
     return (
-      <div className="rounded-2xl bg-surface p-6">
+      <div className="rounded-2xl border border-line bg-white p-6 shadow-card">
         <p className="text-muted">
           {donation.donorId !== user.id
             ? t.donationForm.onlyOwner

@@ -2,7 +2,21 @@
 
 // The notifications list. Clicking one marks it read and opens its link.
 // After a change we fire "notifications:changed" so the navbar badge updates right away.
+import {
+  Bell,
+  CalendarPlus,
+  ChevronRight,
+  CircleCheck,
+  CircleX,
+  MapPin,
+  PackageCheck,
+  ShieldAlert,
+  Star,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
+import { button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { card } from "@/components/ui/styles";
 import { useState } from "react";
 import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
 import { useI18n } from "@/i18n/client";
@@ -10,11 +24,24 @@ import { plural } from "@/i18n/core";
 
 export type NotificationItem = {
   id: number;
+  type: string;
   message: string;
   link: string | null;
   isRead: boolean;
   timeLabel: string; // "5 min ago" (computed on the server, in the page language)
   fullTime: string; // full date and time
+};
+
+/** An icon and color per notification type. */
+const KIND: Record<string, { icon: React.ComponentType<{ className?: string }>; tone: string }> = {
+  donation_nearby: { icon: MapPin, tone: "bg-mint/70 text-primary" },
+  reservation_created: { icon: CalendarPlus, tone: "bg-accent/30 text-accent-ink" },
+  reservation_confirmed: { icon: CircleCheck, tone: "bg-mint/70 text-primary" },
+  reservation_completed: { icon: PackageCheck, tone: "bg-forest text-mint" },
+  reservation_cancelled: { icon: CircleX, tone: "bg-danger/10 text-danger" },
+  review_received: { icon: Star, tone: "bg-accent/30 text-accent-ink" },
+  donation_removed: { icon: ShieldAlert, tone: "bg-danger/10 text-danger" },
+  reservation_removed: { icon: ShieldAlert, tone: "bg-danger/10 text-danger" },
 };
 
 async function markRead(body: { id: number } | { all: true }) {
@@ -54,44 +81,48 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="mt-8 rounded-2xl border border-dashed border-ink/15 px-6 py-12 text-center">
-        <span className="text-4xl" aria-hidden>🔔</span>
-        <p className="mt-3 font-medium text-primary">{t.notifications.emptyTitle}</p>
-        <p className="mt-1 text-sm text-muted">{t.notifications.emptyText}</p>
-      </div>
+      <EmptyState icon={Bell} title={t.notifications.emptyTitle} text={t.notifications.emptyText} />
     );
   }
 
   return (
     <>
-      <div className="mt-6 flex items-center justify-between gap-3">
-        <p className="text-sm text-muted">{unread > 0 ? plural(locale, t.notifications.unread, unread) : t.notifications.allCaughtUp}</p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-medium text-muted">{unread > 0 ? plural(locale, t.notifications.unread, unread) : t.notifications.allCaughtUp}</p>
         <button
           type="button"
           onClick={markAll}
           disabled={busy || unread === 0}
-          className="rounded-lg px-3 py-2 text-sm font-medium text-forest hover:bg-surface disabled:opacity-50"
+          className={button("secondary", "sm")}
         >
+          <CircleCheck className="h-4 w-4" aria-hidden />
           {t.notifications.markAll}
         </button>
       </div>
 
-      <ul className="mt-2 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+      <ul className={`mt-3 divide-y divide-line overflow-hidden ${card}`}>
         {items.map((n) => {
           const read = isRead(n);
+          const kind = KIND[n.type] ?? { icon: Bell, tone: "bg-surface text-muted" };
           return (
             <li key={n.id}>
               <button
                 type="button"
                 onClick={() => open(n)}
-                className={`flex w-full items-start gap-3 px-4 py-4 text-start transition hover:bg-surface sm:px-5 ${
-                  read ? "" : "bg-mint/30"
+                className={`relative flex w-full items-start gap-3 px-4 py-4 text-start transition-colors hover:bg-cream sm:gap-4 sm:px-5 ${
+                  read ? "" : "bg-mint/25"
                 }`}
               >
-                <span
-                  className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${read ? "bg-transparent" : "bg-accent"}`}
-                  aria-label={read ? undefined : t.notifications.unreadDot}
-                />
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${kind.tone}`}>
+                  <kind.icon className="h-5 w-5" aria-hidden />
+                </span>
+                {!read && (
+                  <span
+                    className="absolute start-12 top-3.5 h-2.5 w-2.5 rounded-full bg-accent ring-2 ring-white sm:start-13"
+                    role="img"
+                    aria-label={t.notifications.unreadDot}
+                  />
+                )}
                 <span className="flex-1">
                   <span className={`block ${read ? "text-ink" : "font-semibold text-primary"}`}>
                     {n.message}
@@ -100,7 +131,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                     {n.timeLabel}
                   </span>
                 </span>
-                {n.link && <span className="inline-block text-muted rtl:-scale-x-100" aria-hidden>›</span>}
+                {n.link && <ChevronRight className="mt-2.5 h-4 w-4 shrink-0 text-muted rtl:-scale-x-100" aria-hidden />}
               </button>
             </li>
           );
