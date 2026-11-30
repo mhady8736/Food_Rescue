@@ -4,8 +4,9 @@
 // Used on /donations/new (pickup location) and /profile (saved location), next to the
 // "use my current location" button. Browser only (loaded through MapLoaders.tsx).
 import { useEffect } from "react";
-import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
+import { Marker, useMap, useMapEvents } from "react-leaflet";
 import { useI18n } from "@/i18n/client";
+import { LeafletMap } from "./LeafletMap";
 import { BaseLayers, CAIRO, pinIcon, round5 } from "./mapShared";
 
 type Point = { lat: number; lng: number };
@@ -45,13 +46,11 @@ export default function LocationPicker({
 
   return (
     <div dir="ltr" className="h-full w-full">
-      <MapContainer
-        center={[start.lat, start.lng]}
+      <LeafletMap
+        center={start}
         zoom={value ? 15 : 11}
-        zoomControl={false}
-        attributionControl={false}
         className="h-full w-full cursor-crosshair"
-        aria-label={t.map.pickLabel}
+        ariaLabel={t.map.pickLabel}
       >
         <BaseLayers />
         <ClickToPick onPick={onChange} />
@@ -71,7 +70,7 @@ export default function LocationPicker({
             }}
           />
         )}
-      </MapContainer>
+      </LeafletMap>
     </div>
   );
 }

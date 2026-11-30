@@ -5,9 +5,11 @@
 // location, it is shown and the map starts there; otherwise it starts on Cairo.
 // Browser only: loaded through MapLoaders.tsx (dynamic import, ssr: false).
 import Link from "next/link";
-import { CircleMarker, MapContainer, Marker, Popup, Tooltip } from "react-leaflet";
+import { useEffect } from "react";
+import { CircleMarker, Marker, Popup, Tooltip, useMap } from "react-leaflet";
 import { DonationPhoto } from "@/components/DonationPhoto";
 import { useI18n } from "@/i18n/client";
+import { LeafletMap } from "./LeafletMap";
 import { BaseLayers, CAIRO, pinIcon } from "./mapShared";
 
 export type DonationMarker = {
@@ -39,16 +41,15 @@ export default function DonationsMap({
     // Leaflet positions everything itself and expects a left-to-right container;
     // the text inside popups follows the page direction again.
     <div dir="ltr" className="h-full w-full">
-      <MapContainer
-        center={[center.lat, center.lng]}
+      <LeafletMap
+        center={center}
         zoom={user ? 12 : 11}
-        zoomControl={false}
-        attributionControl={false}
-        scrollWheelZoom={false}
+        options={{ scrollWheelZoom: false }}
         className="h-full w-full"
-        aria-label={t.map.browseLabel}
+        ariaLabel={t.map.browseLabel}
       >
         <BaseLayers />
+        <FollowUser user={user} />
 
         {markers.map((m) => (
           <Marker
@@ -84,7 +85,18 @@ export default function DonationsMap({
             </Tooltip>
           </CircleMarker>
         )}
-      </MapContainer>
+      </LeafletMap>
     </div>
   );
+}
+
+/** When the shared location changes (new ?lat=&lng=), move the map there without re-creating it. */
+function FollowUser({ user }: { user: { lat: number; lng: number } | null }) {
+  const map = useMap();
+  const lat = user?.lat;
+  const lng = user?.lng;
+  useEffect(() => {
+    if (lat !== undefined && lng !== undefined) map.setView([lat, lng], Math.max(map.getZoom(), 12));
+  }, [map, lat, lng]);
+  return null;
 }
