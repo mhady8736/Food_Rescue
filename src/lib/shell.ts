@@ -26,5 +26,3 @@ export const getShellInfo = cache(async () => {
     openReservations,
   };
 });
-
-export type ShellInfo = NonNullable<Awaited<ReturnType<typeof getShellInfo>>>;

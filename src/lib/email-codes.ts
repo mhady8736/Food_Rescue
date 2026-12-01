@@ -12,10 +12,10 @@ import { codeEmail } from "@/lib/email-templates";
 import { sendMail } from "@/lib/mailer";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale, isLocale } from "@/i18n/config";
 
-export type CodePurpose = "verify" | "reset";
+type CodePurpose = "verify" | "reset";
 
-export const CODE_MINUTES = 10;
-export const MAX_ATTEMPTS = 5;
+const CODE_MINUTES = 10;
+const MAX_ATTEMPTS = 5;
 export const RESEND_SECONDS = 60;
 
 function secret(): string {

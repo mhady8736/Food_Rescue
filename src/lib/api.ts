@@ -9,7 +9,7 @@ import { type ErrorCode, isErrorCode, translateError } from "@/i18n/core";
 import en from "@/i18n/dictionaries/en";
 
 /** Field name -> error code for that field (used by forms). */
-export type FieldErrors = Record<string, ErrorCode>;
+type FieldErrors = Record<string, ErrorCode>;
 type Params = Record<string, string | number>;
 
 export class ApiError extends Error {

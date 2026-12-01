@@ -4,7 +4,7 @@ import type { Locale } from "./config";
 import type { Dictionary } from "./dictionaries/en";
 
 /** Plural forms. English uses one/other; Arabic also uses zero/two/few/many. */
-export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
 /** Marks a dictionary entry as plural forms (keeps en and ar typed the same). */
 export const p = (forms: Plural): Plural => forms;

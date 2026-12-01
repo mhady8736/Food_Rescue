@@ -33,7 +33,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 import { FOOD_TYPES, UNITS } from "@/lib/donation-rules";
 
-export type DonationFormValues = {
+type DonationFormValues = {
   foodType: string;
   description: string;
   quantity: number;

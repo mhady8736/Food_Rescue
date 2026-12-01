@@ -20,7 +20,7 @@ const PHOTO_DIR = path.join(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "
 
 /** Our file names: 32 random hex characters + a known extension. Nothing else is ever served. */
 const NAME = /^[0-9a-f]{32}\.(jpg|png|webp)$/;
-export const isPhotoName = (name: string) => NAME.test(name);
+const isPhotoName = (name: string) => NAME.test(name);
 
 const MIME: Record<PhotoType["ext"], PhotoType["mime"]> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
@@ -78,7 +78,7 @@ async function withoutMetadata(bytes: Uint8Array, type: PhotoType): Promise<Buff
  * Before parsing a multipart body: refuse clearly oversized requests early,
  * so a huge upload isn't read into memory. (The exact 5 MB check happens on the file itself.)
  */
-export function assertUploadSize(request: Request) {
+function assertUploadSize(request: Request) {
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > MAX_PHOTO_BYTES + 512 * 1024) {
     throw new ApiError(413, "photoTooBig", { mb: MAX_PHOTO_MB }, { photo: "photoTooBig" });

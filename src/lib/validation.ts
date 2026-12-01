@@ -7,7 +7,7 @@ export const ROLES = ["donor", "receiver", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
 /** Roles a person can pick when signing up. Admins are never created from the public form. */
-export const SIGNUP_ROLES = ["donor", "receiver"] as const;
+const SIGNUP_ROLES = ["donor", "receiver"] as const;
 
 const email = z
   .string({ error: "emailRequired" })

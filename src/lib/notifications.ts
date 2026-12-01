@@ -8,7 +8,7 @@ import { createFormatter } from "@/i18n/format";
 import { type NotificationParams, notificationText } from "@/i18n/notification-text";
 import type { Prisma } from "@/generated/prisma/client";
 
-export type NotificationType =
+type NotificationType =
   | "donation_nearby"
   | "reservation_created"
   | "reservation_confirmed"

@@ -28,7 +28,7 @@ const blankToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? 
 const dateTime = (code: string) => z.coerce.date({ error: code });
 
 /** The fields of a donation, without the rules that compare fields to each other. */
-export const donationFields = z.object({
+const donationFields = z.object({
   foodType: z.enum(FOOD_TYPES, { error: "foodTypeInvalid" }),
   description: z
     .string({ error: "descriptionRequired" })

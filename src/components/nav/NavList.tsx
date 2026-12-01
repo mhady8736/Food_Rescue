@@ -8,7 +8,7 @@ import { isActive, useCurrentPath } from "@/components/nav/NavLink";
 
 const pathOf = (href: string) => href.split(/[?#]/)[0];
 
-export function activeHref(current: string, items: MenuItem[]) {
+function activeHref(current: string, items: MenuItem[]) {
   // A link that claims this page explicitly wins (e.g. Dashboard on /donations/12/edit).
   const claimed = items.find((item) => item.alsoActiveOn?.test(current));
   if (claimed) return claimed.href;

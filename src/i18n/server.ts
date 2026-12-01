@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, type Locale, dirOf, isLocale } from "./config";
 import { getDictionary } from "./dictionaries";
 import { createFormatter } from "./format";
 
-export async function getLocale(): Promise<Locale> {
+async function getLocale(): Promise<Locale> {
   const value = await lang();
   return isLocale(value) ? value : DEFAULT_LOCALE;
 }

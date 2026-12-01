@@ -10,7 +10,7 @@ import type { ReservationStatus } from "@/generated/prisma/enums";
 type Actor = { id: number; role: string; name: string };
 
 export const RESERVATION_ACTIONS = ["confirm", "complete", "cancel"] as const;
-export type ReservationAction = (typeof RESERVATION_ACTIONS)[number];
+type ReservationAction = (typeof RESERVATION_ACTIONS)[number];
 
 export const ACTIVE_STATUSES = ["pending", "confirmed"] as const;
 export const PAST_STATUSES = ["completed", "cancelled"] as const;

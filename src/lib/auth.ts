@@ -34,8 +34,6 @@ async function sessionUser() {
   return db.user.findUnique({ where: { id: session.userId }, select: publicUserSelect });
 }
 
-export type PublicUser = Awaited<ReturnType<typeof sessionUser>>;
-
 /**
  * For API routes. Returns the logged-in user, or throws:
  *  401 if not logged in (or the user no longer exists),

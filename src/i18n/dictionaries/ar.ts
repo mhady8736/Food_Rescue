@@ -39,7 +39,6 @@ const ar: Dictionary = {
 
   language: {
     label: "اللغة",
-    switchTo: "EN",
     switchToName: "Switch to English",
   },
 
@@ -52,7 +51,6 @@ const ar: Dictionary = {
     logIn: "تسجيل الدخول",
     joinNow: "انضم الآن",
     addDonation: "إضافة تبرع",
-    addShort: "إضافة",
     reservations: "الحجوزات",
     notifications: "الإشعارات",
     notificationsUnread: "الإشعارات، {count} غير مقروءة",
@@ -79,7 +77,6 @@ const ar: Dictionary = {
     joinCta: "انضم إلى الحركة",
     dashboardCta: "اذهب إلى لوحة التحكم",
     browseCta: "تصفح الطعام المتاح",
-    impactLink: "شاهد أثرنا ←",
     impactCta: "شاهد أثرنا",
     statsTitle: "إنقاذ الطعام حتى الآن",
     live: "مباشر",
@@ -129,7 +126,6 @@ const ar: Dictionary = {
       "اتصل بالمتبرع بعد أن يؤكد الحجز",
     ],
     footerTagline: "نوصل فائض الطعام إلى من يحتاجه.",
-    footerLinks: "روابط أسفل الصفحة",
     heroPoints: ["مجاني للجميع", "استلام بالقرب منك", "كل رقم حقيقي"],
     howText: "من الفائض إلى طبق شخص محتاج في ثلاث خطوات بسيطة.",
     donorsCta: "ابدأ التبرع",
@@ -149,10 +145,8 @@ const ar: Dictionary = {
 
   dashboard: {
     title: "لوحة التحكم",
-    hello: "أهلًا، {name}",
     donorIntro: "هذا ما يحدث مع تبرعاتك.",
     receiverIntro: "حجوزاتك، والطعام المتاح بالقرب منك.",
-    statsLabel: "أرقامك",
     addDonation: "+ إضافة تبرع جديد",
     stats: {
       activeDonations: "تبرعات نشطة",
@@ -170,7 +164,6 @@ const ar: Dictionary = {
       other: "{count} حجز بانتظار تأكيدك",
     }),
     pendingText: "أكّدها حتى يأتي المستلمون لاستلام الطعام.",
-    pendingItem: "حجز {name} {what}",
     manageReservations: "إدارة الحجوزات ←",
     myDonations: "تبرعاتي",
     noDonationsTitle: "لم تنشر أي تبرع بعد",
@@ -180,7 +173,6 @@ const ar: Dictionary = {
     myReservations: "حجوزاتي النشطة",
     noReservationsTitle: "لا توجد حجوزات نشطة",
     noReservationsText: "احجز من الطعام المعروض بالأسفل، أو تصفح كل ما هو متاح.",
-    from: "من {name}",
     viewReservations: "عرض في الحجوزات ←",
     nearestTitle: "الأقرب إليك",
     availableTitle: "متاح الآن",
@@ -193,9 +185,6 @@ const ar: Dictionary = {
     useMyLocation: "استخدم موقعي الحالي",
     gettingLocation: "جارٍ تحديد موقعك…",
     locationFailed: "تعذّر تحديد موقعك.",
-    adminTitle: "لوحة الإدارة",
-    adminText: "أدِر المستخدمين والتبرعات، واحذف أي محتوى غير مناسب.",
-    adminOpen: "افتح لوحة الإدارة ←",
     greeting: { morning: "صباح الخير، {name}", afternoon: "مساء الخير، {name}", evening: "مساء الخير، {name}" },
     rating: "متوسط التقييم",
     ratingBasedOn: p({
@@ -309,14 +298,8 @@ const ar: Dictionary = {
   },
 
   register: {
-    eyebrow: "إنقاذ الطعام",
     heroTitle: "انضم إلى الحركة",
     heroText: "الطعام الجيد مكانه بطون الناس، لا مكبات النفايات. أنشئ حسابك وابدأ في إنقاذ الطعام في حيّك اليوم.",
-    points: [
-      "المتبرعون يشاركون فائض الطعام بضغطات قليلة.",
-      "المستلمون يحجزونه ويستلمونه من مكان قريب.",
-      "هدر أقل، وأشخاص أكثر يجدون طعامهم.",
-    ],
     title: "أنشئ حسابك",
     subtitle: "لن يستغرق الأمر أكثر من دقيقة.",
     joinAs: "أريد الانضمام بصفتي",
@@ -382,7 +365,6 @@ const ar: Dictionary = {
     signupsTitle: "الحسابات الجديدة في آخر 30 يومًا",
     seriesDonors: "متبرعون",
     seriesReceivers: "مستلمون",
-    in30: "في 30 يومًا",
     statusTitle: "التبرعات حسب الحالة",
     statusText: "كل التبرعات التي نُشرت حتى الآن.",
     topTitle: "أنشط المتبرعين",
@@ -506,7 +488,6 @@ const ar: Dictionary = {
     photoAlt: "صورة {food}",
     pickupLabel: "وقت الاستلام",
     addressLabel: "العنوان",
-    rating: "★ {rating}",
     reviews: p({
       one: "★ {rating} (تقييم واحد)",
       two: "★ {rating} (تقييمان)",
@@ -521,8 +502,6 @@ const ar: Dictionary = {
     posted: "تاريخ النشر",
     notesTitle: "ملاحظات من المتبرع",
     donatedBy: "تبرّع به",
-    openInMaps: "افتح في خرائط Google",
-    yourDonation: "هذا تبرعك.",
     edit: "تعديل",
     delete: "حذف",
     deleting: "جارٍ الحذف…",
@@ -557,9 +536,7 @@ const ar: Dictionary = {
     newTitle: "إضافة تبرع",
     newSubtitle: "أخبر المستلمين بما لديك ومتى يمكنهم استلامه.",
     editTitle: "تعديل التبرع",
-    sectionFood: "الطعام",
     foodType: "نوع الطعام",
-    chooseFoodType: "اختر نوع الطعام…",
     description: "الوصف",
     descriptionPlaceholder: "ما هو الطعام، وكيف هو مُغلَّف، وأي شيء يجب أن يعرفه المستلم؟",
     quantity: "الكمية",
@@ -580,7 +557,6 @@ const ar: Dictionary = {
     latitude: "خط العرض",
     longitude: "خط الطول",
     locationRequired: "أضف موقع الاستلام: استخدم الزر أو اكتب الإحداثيات.",
-    sectionExtras: "إضافات",
     photo: "الصورة",
     photoHint: "JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.",
     choosePhoto: "اختر صورة",
@@ -671,7 +647,6 @@ const ar: Dictionary = {
 
   reviews: {
     rateDonor: "قيّم المتبرع",
-    rateTitle: "كيف كان الاستلام من {name}؟",
     starsLabel: "التقييم",
     star: p({
       one: "نجمة واحدة",
@@ -774,7 +749,6 @@ const ar: Dictionary = {
     }),
     noUsers: "لا يوجد مستخدمون مطابقون.",
     noDonations: "لا توجد تبرعات مطابقة.",
-    joined: "انضم في {date}",
     you: "(أنت)",
     suspend: "إيقاف",
     activate: "تفعيل",
@@ -812,7 +786,6 @@ const ar: Dictionary = {
       "بعدها يظهر رقم هاتف المتبرع في صفحة الحجوزات.",
       "استلم الطعام خلال موعد الاستلام: {window}.",
     ],
-    pickupAddress: "عنوان الاستلام",
     viewReservation: "عرض الحجز",
     donationTitle: "تبرعك منشور الآن!",
     donationText: "أصبح {what} ظاهرًا للمستلمين.",
@@ -899,7 +872,6 @@ const ar: Dictionary = {
     browseLabel: "خريطة التبرعات المتاحة",
     youAreHere: "أنت هنا",
     viewDetails: "عرض التفاصيل ←",
-    noMarkers: "لا توجد تبرعات لعرضها على الخريطة.",
     pickLabel: "خريطة: اضغط لاختيار الموقع",
     pickHint: "اضغط على الخريطة لتحديد الموقع، أو اسحب الدبوس لتحريكه.",
     pin: "الموقع المختار",

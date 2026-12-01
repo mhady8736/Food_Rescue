@@ -33,7 +33,7 @@ export type MenuItem = {
 };
 
 /** /donations/12/edit: the donor's own work, reached from "My donations" on the dashboard. */
-export const EDIT_DONATION = /^\/donations\/\d+\/edit$/;
+const EDIT_DONATION = /^\/donations\/\d+\/edit$/;
 
 /** Public pages (navbar and the top of the mobile menu). */
 export function usePublicLinks(): MenuItem[] {

@@ -1,6 +1,6 @@
 // Brand mark: a leaf held in a bowl (food that is saved), plus the name.
 // `tone="light"` for dark backgrounds (footer).
-export function LogoMark({ className = "h-9 w-9", tile = "#012d1d" }: { className?: string; tile?: string }) {
+function LogoMark({ className = "h-9 w-9", tile = "#012d1d" }: { className?: string; tile?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden>
       <rect width="40" height="40" rx="11" fill={tile} />

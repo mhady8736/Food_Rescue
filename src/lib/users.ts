@@ -10,7 +10,7 @@ import { hashPassword, verifyPassword } from "@/lib/password";
  * What anyone may see about a user. Deliberately NO email, phone, address or location.
  * Suspended users have no public profile.
  */
-export const publicProfileSelect = {
+const publicProfileSelect = {
   id: true,
   name: true,
   role: true,

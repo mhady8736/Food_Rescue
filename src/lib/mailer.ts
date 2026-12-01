@@ -7,7 +7,7 @@ export type Mail = { to: string; subject: string; text: string; html: string };
 
 let transport: Transporter | null = null;
 
-export function smtpConfigured(): boolean {
+function smtpConfigured(): boolean {
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 

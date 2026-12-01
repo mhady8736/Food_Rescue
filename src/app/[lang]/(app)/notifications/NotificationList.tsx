@@ -23,7 +23,7 @@ import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
 import { useI18n } from "@/i18n/client";
 import { plural } from "@/i18n/core";
 
-export type NotificationItem = {
+type NotificationItem = {
   id: number;
   type: string;
   message: string;

@@ -2,8 +2,8 @@
 //   <Link href="/register" className={button("accent", "lg")}>…</Link>
 //   <button className={button("secondary", "sm", "w-full")}>…</button>
 // Design system: every button is a pill; "lg" is 48px+ tall for easy tapping.
-export type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "dangerSolid" | "light" | "glass";
-export type ButtonSize = "sm" | "md" | "lg";
+type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "dangerSolid" | "light" | "glass";
+type ButtonSize = "sm" | "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold " +

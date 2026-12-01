@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { expireOldDonations } from "@/lib/donations";
 import { cairoDay, lastDays } from "@/lib/impact";
 
-export const ANALYTICS_DAYS = 30;
+const ANALYTICS_DAYS = 30;
 
 const DAY = 86_400_000;
 
@@ -142,5 +142,3 @@ export async function getAdminAnalytics(now = new Date()) {
     latestDonations,
   };
 }
-
-export type AdminAnalytics = Awaited<ReturnType<typeof getAdminAnalytics>>;
