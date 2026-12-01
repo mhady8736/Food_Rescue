@@ -35,18 +35,18 @@ export function AppSidebar(props: Props) {
     <>
       <div className="flex h-20 shrink-0 items-center px-6">
         <Link href="/" aria-label={t.common.brand} className="rounded-xl">
-          <Logo name={t.common.brand} sub={t.common.brandAlt} />
+          <Logo name={t.common.brand} sub={t.common.brandAlt} tone="light" />
         </Link>
       </div>
       <nav aria-label={t.nav.mainMenu} className="flex-1 overflow-y-auto px-4 py-2">
-        <NavList items={links} />
+        <NavList items={links} tone="dark" />
       </nav>
-      <div className="flex shrink-0 flex-col gap-2 p-4">
-        <div className="flex items-center justify-between rounded-2xl bg-surface-high/70 py-1 ps-3 pe-1">
-          <span className="text-xs text-muted">{t.nav.language}</span>
-          <LanguageToggle className="bg-cream" />
+      <div className="flex shrink-0 flex-col gap-2 border-t border-white/10 p-4">
+        <div className="flex items-center justify-between rounded-2xl bg-white/10 py-1 ps-3 pe-1">
+          <span className="text-xs text-white/70">{t.nav.language}</span>
+          <LanguageToggle tone="light" />
         </div>
-        {user && <UserCard user={user} action={<LogoutIconButton />} />}
+        {user && <UserCard user={user} action={<LogoutIconButton tone="dark" />} tone="dark" />}
       </div>
     </>
   );

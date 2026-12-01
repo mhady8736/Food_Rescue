@@ -16,11 +16,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col lg:ps-72">
       {/* z-1100: above Leaflet maps (their panes and controls go up to 1000). */}
-      <aside className="fixed inset-y-0 inset-s-0 z-1100 hidden w-72 flex-col bg-surface lg:flex">
+      <aside className="fixed inset-y-0 inset-s-0 z-1100 hidden w-72 flex-col bg-primary text-white lg:flex">
         <Suspense
           fallback={
             <div className="flex h-20 items-center px-6">
-              <Logo name={t.common.brand} sub={t.common.brandAlt} />
+              <Logo name={t.common.brand} sub={t.common.brandAlt} tone="light" />
             </div>
           }
         >

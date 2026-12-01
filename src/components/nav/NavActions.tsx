@@ -140,17 +140,30 @@ export function AccountMenu({ user }: { user: NonNullable<NavUserInfo> }) {
 }
 
 /** Who is logged in, as a small card (mobile menu, sidebar). */
-export function UserCard({ user, action }: { user: NonNullable<NavUserInfo>; action?: React.ReactNode }) {
+export function UserCard({
+  user,
+  action,
+  tone = "light",
+}: {
+  user: NonNullable<NavUserInfo>;
+  action?: React.ReactNode;
+  /** "dark": on the dark green sidebar */
+  tone?: "light" | "dark";
+}) {
   const { t } = useI18n();
+  const dark = tone === "dark";
   return (
-    <div className="flex items-center justify-between gap-2 rounded-2xl bg-white p-2.5 shadow-card">
+    <div className={`flex items-center justify-between gap-2 rounded-2xl p-2.5 ${dark ? "bg-white/10" : "bg-white shadow-card"}`}>
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-mint" aria-hidden>
+        <span
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ${dark ? "bg-mint text-primary" : "bg-primary text-mint"}`}
+          aria-hidden
+        >
           {initial(user.name)}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-ink"><bdi>{user.name}</bdi></p>
-          <p className="truncate text-xs text-secondary first-letter:uppercase">{t.roles[user.role]}</p>
+          <p className={`truncate text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}><bdi>{user.name}</bdi></p>
+          <p className={`truncate text-xs first-letter:uppercase ${dark ? "text-mint" : "text-secondary"}`}>{t.roles[user.role]}</p>
         </div>
       </div>
       {action}
@@ -159,7 +172,7 @@ export function UserCard({ user, action }: { user: NonNullable<NavUserInfo>; act
 }
 
 /** Round "log out" icon button (sidebar user card). */
-export function LogoutIconButton() {
+export function LogoutIconButton({ tone = "light" }: { tone?: "light" | "dark" }) {
   const { t } = useI18n();
   const { logout, pending } = useLogout();
   return (
@@ -169,7 +182,9 @@ export function LogoutIconButton() {
       disabled={pending}
       aria-label={pending ? t.nav.loggingOut : t.nav.logOut}
       title={t.nav.logOut}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-danger/10 hover:text-danger disabled:opacity-60"
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-60 ${
+        tone === "dark" ? "text-white/70 hover:bg-white/15 hover:text-white" : "text-muted hover:bg-danger/10 hover:text-danger"
+      }`}
     >
       <LogOut className="h-4.5 w-4.5 rtl:-scale-x-100" aria-hidden />
     </button>

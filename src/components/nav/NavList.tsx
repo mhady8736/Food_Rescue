@@ -21,7 +21,17 @@ export function activeHref(current: string, items: MenuItem[]) {
   return best;
 }
 
-export function NavList({ items, onNavigate }: { items: MenuItem[]; onNavigate?: () => void }) {
+/** tone="dark": on the dark green sidebar (white text, the current page in mint). */
+export function NavList({
+  items,
+  onNavigate,
+  tone = "light",
+}: {
+  items: MenuItem[];
+  onNavigate?: () => void;
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   const current = useCurrentPath();
   const active = activeHref(current, items);
 
@@ -38,7 +48,13 @@ export function NavList({ items, onNavigate }: { items: MenuItem[]; onNavigate?:
               aria-current={on ? "page" : undefined}
               aria-label={showBadge && item.badgeLabel ? item.badgeLabel : undefined}
               className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-[15px] font-medium transition-colors ${
-                on ? "bg-primary text-white" : "text-muted hover:bg-surface-high hover:text-primary"
+                dark
+                  ? on
+                    ? "bg-mint font-semibold text-primary shadow-sm"
+                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                  : on
+                    ? "bg-primary text-white"
+                    : "text-muted hover:bg-surface-high hover:text-primary"
               }`}
             >
               <span className="flex min-w-0 items-center gap-3">
@@ -49,7 +65,17 @@ export function NavList({ items, onNavigate }: { items: MenuItem[]; onNavigate?:
                 <span
                   aria-hidden
                   className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
-                    on ? "bg-white text-primary" : item.badgeTone === "danger" ? "bg-danger/10 text-danger" : "bg-accent-soft text-accent-ink"
+                    dark
+                      ? on
+                        ? "bg-primary text-white"
+                        : item.badgeTone === "danger"
+                          ? "bg-[#ff5a5f] text-white"
+                          : "bg-accent text-primary"
+                      : on
+                        ? "bg-white text-primary"
+                        : item.badgeTone === "danger"
+                          ? "bg-danger/10 text-danger"
+                          : "bg-accent-soft text-accent-ink"
                   }`}
                 >
                   {item.badge! > 99 ? "99+" : item.badge}
