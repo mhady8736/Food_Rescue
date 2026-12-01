@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { notificationText } from "@/i18n/notification-text";
 import { db } from "@/lib/db";
@@ -20,8 +19,11 @@ export default async function NotificationsPage() {
 
   return (
     <main className="flex-1 pb-16">
-      <PageHeader title={t.notifications.title} />
-      <Container className="max-w-3xl pt-6">
+      <Container className="max-w-4xl pt-8 sm:pt-10">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.notifications.title}</h1>
+        <p className="mt-2 max-w-2xl text-muted">{t.notifications.subtitle}</p>
+      </Container>
+      <Container className="max-w-4xl pt-6">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-surface" />}>
           <Content />
         </Suspense>

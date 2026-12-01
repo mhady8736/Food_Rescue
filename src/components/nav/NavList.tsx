@@ -46,8 +46,8 @@ export function NavList({ items, onNavigate }: { items: MenuItem[]; onNavigate?:
                 <span
                   aria-hidden
                   className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
-                    item.badgeTone === "danger" ? "bg-danger/10 text-danger" : "bg-accent-soft text-accent-ink"
-                  } ${on ? "ring-1 ring-white/40" : ""}`}
+                    on ? "bg-white text-primary" : item.badgeTone === "danger" ? "bg-danger/10 text-danger" : "bg-accent-soft text-accent-ink"
+                  }`}
                 >
                   {item.badge! > 99 ? "99+" : item.badge}
                 </span>

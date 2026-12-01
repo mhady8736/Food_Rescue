@@ -553,6 +553,13 @@ const ar: Dictionary = {
     allCaughtUp: "لا يوجد جديد",
     markAll: "تعليم الكل كمقروء",
     unreadDot: "غير مقروء",
+    subtitle: "تحديثات عن الطعام القريب منك وحجوزاتك وتقييماتك.",
+    filtersLabel: "تصفية الإشعارات",
+    filters: { all: "الكل", nearby: "طعام قريب", reservations: "الحجوزات", reviews: "التقييمات" },
+    kinds: { nearby: "طعام جديد بالقرب منك", reservation: "تحديث على حجز", review: "تقييم جديد", admin: "من الإدارة" },
+    open: "عرض",
+    caughtUpText: "لا توجد إشعارات غير مقروءة. سنخبرك عند نشر طعام بالقرب منك أو تغيّر أحد الحجوزات.",
+    noneInFilter: "لا توجد إشعارات من هذا النوع بعد.",
     messages: {
       donation_nearby: "جديد بالقرب منك ({km} كم): {what} من {name}.",
       reservation_created: "حجز {name} تبرعك ({what}). من فضلك أكّد الحجز.",

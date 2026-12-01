@@ -501,6 +501,13 @@ const en = {
     allCaughtUp: "All caught up",
     markAll: "Mark all as read",
     unreadDot: "Unread",
+    subtitle: "Updates about food near you, your reservations and your ratings.",
+    filtersLabel: "Filter notifications",
+    filters: { all: "All", nearby: "Food near you", reservations: "Reservations", reviews: "Ratings" },
+    kinds: { nearby: "New food near you", reservation: "Reservation update", review: "New rating", admin: "From the admins" },
+    open: "View",
+    caughtUpText: "No unread notifications. You'll hear from us when food is posted near you or a reservation changes.",
+    noneInFilter: "No notifications of this kind yet.",
     messages: {
       donation_nearby: "New near you ({km} km): {what} from {name}.",
       reservation_created: "{name} reserved your {what}. Please confirm it.",
