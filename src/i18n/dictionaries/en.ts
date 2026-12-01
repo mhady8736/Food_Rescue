@@ -434,6 +434,12 @@ const en = {
     onlyOwner: "Only the donor who posted this donation can edit it.",
     notEditable: "This donation is {status} and can no longer be edited.",
     backToDonation: "← Back to the donation",
+    eyebrow: "Donor",
+    sectionAmount: "How much?",
+    previewTitle: "Live preview",
+    previewText: "This is how receivers will see your donation.",
+    previewDescription: "Your description appears here.",
+    cancel: "Cancel",
   },
 
   reservations: {

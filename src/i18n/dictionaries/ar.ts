@@ -474,6 +474,12 @@ const ar: Dictionary = {
     onlyOwner: "لا يعدّل هذا التبرع إلا المتبرع الذي نشره.",
     notEditable: "هذا التبرع {status} ولم يعد ممكنًا تعديله.",
     backToDonation: "→ العودة إلى التبرع",
+    eyebrow: "المتبرع",
+    sectionAmount: "ما الكمية؟",
+    previewTitle: "معاينة مباشرة",
+    previewText: "هكذا سيرى المستلمون تبرعك.",
+    previewDescription: "سيظهر وصفك هنا.",
+    cancel: "إلغاء",
   },
 
   reservations: {

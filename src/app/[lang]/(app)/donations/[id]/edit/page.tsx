@@ -6,7 +6,6 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { DonationForm } from "@/components/DonationForm";
 import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { fmt } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
@@ -21,8 +20,11 @@ export default async function EditDonationPage({ params }: PageProps<"/[lang]/do
 
   return (
     <main className="flex-1 pb-16">
-      <PageHeader title={t.donationForm.editTitle} />
-      <Container className="max-w-3xl pt-8">
+      <Container className="pt-8 sm:pt-10">
+        <header className="mb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary">{t.donationForm.eyebrow}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.donationForm.editTitle}</h1>
+        </header>
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
           <OwnerOnly params={params} />
         </Suspense>
@@ -64,6 +66,7 @@ async function OwnerOnly({ params }: { params: PageProps<"/[lang]/donations/[id]
     <DonationForm
       mode="edit"
       donationId={donation.id}
+      donorName={user.name}
       initial={{
         foodType: donation.foodType,
         description: donation.description,

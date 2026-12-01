@@ -60,14 +60,14 @@ export function PhotoPicker({
 
   return (
     <div>
-      <p className="mb-1.5 block text-sm font-medium text-ink">{t.donationForm.photo}</p>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-xl border border-ink/10 sm:w-48">
+      <p className="sr-only">{t.donationForm.photo}</p>
+      <div className="flex flex-col gap-4">
+        <div className="relative h-56 w-full overflow-hidden rounded-2xl bg-surface sm:h-64">
           {hasPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element -- a local preview (blob:) or our own route
             <img src={showing} alt={t.donationForm.photo} className="h-full w-full object-cover" />
           ) : (
-            <DonationPhoto imageFile={null} foodType={foodType || "other"} alt="" className="h-full w-full" label={t.donationForm.noPhoto} iconClass="text-4xl" fallback="icon" />
+            <DonationPhoto imageFile={null} foodType={foodType || "other"} alt="" className="h-full w-full" label={t.donationForm.noPhoto} iconClass="text-5xl" fallback="icon" />
           )}
         </div>
 
@@ -91,7 +91,7 @@ export function PhotoPicker({
                   inputRef.current?.click();
                 }
               }}
-              className="cursor-pointer rounded-lg border border-forest/30 px-4 py-2 font-semibold text-forest hover:bg-surface focus:outline-none focus:ring-2 focus:ring-mint"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/[0.04] focus:outline-none focus:ring-2 focus:ring-mint"
             >
               {hasPhoto ? t.donationForm.replacePhoto : t.donationForm.choosePhoto}
             </label>
@@ -102,7 +102,7 @@ export function PhotoPicker({
                   setError(null);
                   onChange(existing ? { kind: "remove" } : { kind: "keep" });
                 }}
-                className="rounded-lg px-4 py-2 font-medium text-danger hover:bg-danger/5"
+                className="inline-flex h-10 items-center rounded-full px-4 font-semibold text-danger hover:bg-danger/5"
               >
                 {t.donationForm.removePhoto}
               </button>
@@ -111,7 +111,7 @@ export function PhotoPicker({
               <button
                 type="button"
                 onClick={() => onChange({ kind: "keep" })}
-                className="rounded-lg px-4 py-2 font-medium text-forest hover:bg-surface"
+                className="inline-flex h-10 items-center rounded-full px-4 font-semibold text-secondary hover:bg-surface"
               >
                 {t.donationForm.keepPhoto}
               </button>

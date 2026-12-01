@@ -1,19 +1,32 @@
 "use client";
 
-// Add / edit donation form. Shows each server validation error (translated) under its field.
+// Add / edit donation form (design: food_rescue_post_surplus_donation): seven numbered
+// sections, with a live preview of the receiver's card on the side.
+// Shows each server validation error (translated) under its field.
 // Photo: chosen with <PhotoPicker>. New donation = one multipart request (fields + photo).
 // Edit = PATCH the fields, then upload / remove the photo (PUT / DELETE …/photo).
-import { Camera, Clock, Crosshair, MapPin, Utensils } from "lucide-react";
+import {
+  Check,
+  CupSoda,
+  Croissant,
+  Carrot,
+  Drumstick,
+  LocateFixed,
+  Milk,
+  Package,
+  Send,
+  Soup,
+  UtensilsCrossed,
+  Wheat,
+} from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  errorBoxClass,
-  inputClass,
-  labelClass,
-  primaryButtonClass,
-} from "@/components/form-styles";
+import { type DonationDraft, DonationPreview } from "@/components/DonationPreview";
+import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles";
 import { LocationPickerLazy } from "@/components/map/MapLoaders";
 import { type PhotoChoice, PhotoPicker } from "@/components/PhotoPicker";
+import { button } from "@/components/ui/button";
 import { card } from "@/components/ui/styles";
 import { useIsClient } from "@/components/useIsClient";
 import { useI18n } from "@/i18n/client";
@@ -35,9 +48,22 @@ export type DonationFormValues = {
   notes: string | null;
 };
 
-type Props =
+type Props = { donorName: string } & (
   | { mode: "create"; donationId?: never; initial?: never }
-  | { mode: "edit"; donationId: number; initial: DonationFormValues };
+  | { mode: "edit"; donationId: number; initial: DonationFormValues }
+);
+
+const FOOD_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  cooked_meals: Soup,
+  bakery: Croissant,
+  fruits_vegetables: Carrot,
+  dairy: Milk,
+  meat_poultry: Drumstick,
+  canned_goods: Package,
+  dry_goods: Wheat,
+  beverages: CupSoda,
+  other: UtensilsCrossed,
+};
 
 /** ISO date -> "YYYY-MM-DDTHH:mm" in the visitor's local time (what datetime-local expects). */
 function toLocalInput(iso: string | undefined): string {
@@ -59,7 +85,24 @@ function FieldError({ message }: { message?: string }) {
   return <p className="mt-1.5 text-sm text-danger">{message}</p>;
 }
 
-export function DonationForm({ mode, donationId, initial }: Props) {
+/** One numbered card of the form ("Step 01 · Food type"). */
+function Section({ n, title, aside, children }: { n: number; title: React.ReactNode; aside?: React.ReactNode; children: React.ReactNode }) {
+  const { t } = useI18n();
+  return (
+    <section className={`${card} p-5 sm:p-7`}>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary">{fmt(t.home.stepLabel, { n: `0${n}` })}</p>
+          <h2 className="mt-1 text-lg font-semibold text-ink">{title}</h2>
+        </div>
+        {aside}
+      </div>
+      <div className="space-y-5">{children}</div>
+    </section>
+  );
+}
+
+export function DonationForm({ mode, donationId, initial, donorName }: Props) {
   const router = useRouter();
   const isClient = useIsClient();
   const { t, f, errorText, fieldErrors } = useI18n();
@@ -74,6 +117,30 @@ export function DonationForm({ mode, donationId, initial }: Props) {
   const [foodType, setFoodType] = useState(initial?.foodType ?? "");
   const [locating, setLocating] = useState(false);
   const [locationMessage, setLocationMessage] = useState<string | null>(null);
+  // What the preview shows: the fields as they are typed (the form itself stays uncontrolled).
+  const [draft, setDraft] = useState<Omit<DonationDraft, "foodType">>(() => ({
+    description: initial?.description ?? "",
+    quantity: initial ? String(initial.quantity) : "",
+    unit: initial?.unit ?? "",
+    pickupStart: toLocalInput(initial?.pickupStart),
+    pickupEnd: toLocalInput(initial?.pickupEnd),
+    expiryTime: toLocalInput(initial?.expiryTime),
+    address: initial?.address ?? "",
+  }));
+
+  function readDraft(form: HTMLFormElement) {
+    const data = new FormData(form);
+    const text = (key: string) => String(data.get(key) ?? "");
+    setDraft({
+      description: text("description"),
+      quantity: text("quantity"),
+      unit: text("unit"),
+      pickupStart: text("pickupStart"),
+      pickupEnd: text("pickupEnd"),
+      expiryTime: text("expiryTime"),
+      address: text("address"),
+    });
+  }
 
   function shareMyLocation() {
     if (!("geolocation" in navigator)) {
@@ -189,233 +256,256 @@ export function DonationForm({ mode, donationId, initial }: Props) {
       : null;
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
-      {formError && <p role="alert" className={errorBoxClass}>{formError}</p>}
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <form
+        onSubmit={onSubmit}
+        onChange={(e) => readDraft(e.currentTarget)}
+        onInput={(e) => readDraft(e.currentTarget)}
+        className="space-y-6"
+        noValidate
+      >
+        {formError && <p role="alert" className={errorBoxClass}>{formError}</p>}
 
-      <section className={`${card} space-y-5 p-5 sm:p-6`}>
-        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
-            <Utensils className="h-5 w-5" aria-hidden />
-          </span>
-          {t.donationForm.sectionFood}
-        </h2>
-
-        <div>
-          <label htmlFor="foodType" className={labelClass}>{t.donationForm.foodType}</label>
-          <select
-            id="foodType"
-            name="foodType"
-            defaultValue={initial?.foodType ?? ""}
-            onChange={(e) => setFoodType(e.target.value)}
-            className={`${inputClass} ${err("foodType")}`}
-          >
-            <option value="" disabled>{t.donationForm.chooseFoodType}</option>
-            {FOOD_TYPES.map((type) => (
-              <option key={type} value={type}>{f.food(type)}</option>
-            ))}
-          </select>
+        <Section n={1} title={t.donationForm.foodType}>
+          <fieldset>
+            <legend className="sr-only">{t.donationForm.foodType}</legend>
+            <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${errors.foodType ? "rounded-2xl ring-2 ring-danger/40 ring-offset-4" : ""}`}>
+              {FOOD_TYPES.map((type) => {
+                const Icon = FOOD_ICONS[type] ?? UtensilsCrossed;
+                const on = foodType === type;
+                return (
+                  <label
+                    key={type}
+                    className={`relative flex cursor-pointer flex-col gap-3 rounded-2xl border-2 p-4 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint ${
+                      on ? "border-primary bg-mint/30" : "border-transparent bg-surface hover:bg-surface-high"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="foodType"
+                      value={type}
+                      checked={on}
+                      onChange={() => setFoodType(type)}
+                      className="sr-only"
+                    />
+                    <span className={`flex h-10 w-10 items-center justify-center rounded-full ${on ? "bg-primary text-white" : "bg-white text-secondary"}`}>
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="text-sm font-semibold leading-snug text-ink">{f.food(type)}</span>
+                    {on && (
+                      <span className="absolute end-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white" aria-hidden>
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                    )}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
           <FieldError message={errors.foodType} />
-        </div>
+        </Section>
 
-        <div>
-          <label htmlFor="description" className={labelClass}>{t.donationForm.description}</label>
-          <textarea
-            id="description"
-            dir="auto"
-            name="description"
-            rows={3}
-            defaultValue={initial?.description ?? ""}
-            placeholder={t.donationForm.descriptionPlaceholder}
-            className={`${inputClass} ${err("description")}`}
-          />
-          <FieldError message={errors.description} />
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
+        <Section n={2} title={t.donationForm.description}>
           <div>
-            <label htmlFor="quantity" className={labelClass}>{t.donationForm.quantity}</label>
-            <input
-              id="quantity"
-              name="quantity"
-              type="number"
-              inputMode="decimal"
-              min="0"
-              step="any"
-              defaultValue={initial?.quantity ?? ""}
-              className={`${inputClass} ${err("quantity")}`}
+            <label htmlFor="description" className="sr-only">{t.donationForm.description}</label>
+            <textarea
+              id="description"
+              dir="auto"
+              name="description"
+              rows={4}
+              defaultValue={initial?.description ?? ""}
+              placeholder={t.donationForm.descriptionPlaceholder}
+              className={`${inputClass} ${err("description")}`}
             />
-            <FieldError message={errors.quantity} />
+            <FieldError message={errors.description} />
           </div>
-          <div>
-            <label htmlFor="unit" className={labelClass}>{t.donationForm.unit}</label>
-            <select
-              id="unit"
-              name="unit"
-              defaultValue={initial?.unit ?? ""}
-              className={`${inputClass} ${err("unit")}`}
+        </Section>
+
+        <Section n={3} title={t.donationForm.sectionAmount}>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="quantity" className={labelClass}>{t.donationForm.quantity}</label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="any"
+                defaultValue={initial?.quantity ?? ""}
+                className={`${inputClass} ${err("quantity")}`}
+              />
+              <FieldError message={errors.quantity} />
+            </div>
+            <div>
+              <label htmlFor="unit" className={labelClass}>{t.donationForm.unit}</label>
+              <select
+                id="unit"
+                name="unit"
+                defaultValue={initial?.unit ?? ""}
+                className={`${inputClass} ${err("unit")}`}
+              >
+                <option value="" disabled>{t.donationForm.chooseUnit}</option>
+                {UNITS.map((unit) => (
+                  <option key={unit} value={unit}>{f.unitName(unit)}</option>
+                ))}
+              </select>
+              <FieldError message={errors.unit} />
+            </div>
+          </div>
+        </Section>
+
+        <Section n={4} title={<>{t.donationForm.photo} <span className="text-sm font-normal text-muted">{t.common.optional}</span></>}>
+          <PhotoPicker
+            existing={initial?.imageFile ?? null}
+            foodType={foodType}
+            value={photo}
+            onChange={(choice) => {
+              setPhoto(choice);
+              setErrors((e) => ({ ...e, photo: "" }));
+            }}
+            serverError={errors.photo || undefined}
+          />
+        </Section>
+
+        <Section n={5} title={t.donationForm.sectionWhen}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="pickupStart" className={labelClass}>{t.donationForm.pickupFrom}</label>
+              <input
+                id="pickupStart"
+                name="pickupStart"
+                type="datetime-local"
+                defaultValue={toLocalInput(initial?.pickupStart)}
+                className={`${inputClass} ${err("pickupStart")}`}
+              />
+              <FieldError message={errors.pickupStart} />
+            </div>
+            <div>
+              <label htmlFor="pickupEnd" className={labelClass}>{t.donationForm.pickupUntil}</label>
+              <input
+                id="pickupEnd"
+                name="pickupEnd"
+                type="datetime-local"
+                defaultValue={toLocalInput(initial?.pickupEnd)}
+                className={`${inputClass} ${err("pickupEnd")}`}
+              />
+              <FieldError message={errors.pickupEnd} />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="expiryTime" className={labelClass}>{t.donationForm.expiresAt}</label>
+              <input
+                id="expiryTime"
+                name="expiryTime"
+                type="datetime-local"
+                defaultValue={toLocalInput(initial?.expiryTime)}
+                className={`${inputClass} ${err("expiryTime")}`}
+              />
+              <FieldError message={errors.expiryTime} />
+            </div>
+          </div>
+          <p className="text-xs text-muted">{t.donationForm.timeHint}</p>
+        </Section>
+
+        <Section
+          n={6}
+          title={t.donationForm.sectionWhere}
+          aside={
+            <button
+              type="button"
+              onClick={shareMyLocation}
+              disabled={locating}
+              className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-secondary hover:bg-surface-high hover:text-primary disabled:opacity-60"
             >
-              <option value="" disabled>{t.donationForm.chooseUnit}</option>
-              {UNITS.map((unit) => (
-                <option key={unit} value={unit}>{f.unitName(unit)}</option>
-              ))}
-            </select>
-            <FieldError message={errors.unit} />
-          </div>
-        </div>
-      </section>
-
-      <section className={`${card} space-y-5 p-5 sm:p-6`}>
-        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
-            <Clock className="h-5 w-5" aria-hidden />
-          </span>
-          {t.donationForm.sectionWhen}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+              <LocateFixed className="h-4 w-4" aria-hidden />
+              {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
+            </button>
+          }
+        >
           <div>
-            <label htmlFor="pickupStart" className={labelClass}>{t.donationForm.pickupFrom}</label>
+            <label htmlFor="address" className={labelClass}>{t.donationForm.pickupAddress}</label>
             <input
-              id="pickupStart"
-              name="pickupStart"
-              type="datetime-local"
-              defaultValue={toLocalInput(initial?.pickupStart)}
-              className={`${inputClass} ${err("pickupStart")}`}
+              id="address"
+              name="address"
+              autoComplete="street-address"
+              defaultValue={initial?.address ?? ""}
+              className={`${inputClass} ${err("address")}`}
             />
-            <FieldError message={errors.pickupStart} />
+            <FieldError message={errors.address} />
           </div>
+          {locationMessage && <p role="status" className="text-xs text-muted">{locationMessage}</p>}
+
+          <div className={locationError ? "rounded-2xl ring-2 ring-danger/40 ring-offset-4" : ""}>
+            <p className="mb-2 text-xs text-muted">{t.map.pickHint}</p>
+            <div className="h-64 overflow-hidden rounded-2xl sm:h-80">
+              <LocationPickerLazy
+                value={pin}
+                onChange={(p) => {
+                  setCoords({ lat: String(p.lat), lng: String(p.lng) });
+                  setLocationMessage(null);
+                }}
+              />
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="lat" className="mb-1 block text-xs text-muted">{t.donationForm.latitude}</label>
+                <input
+                  id="lat"
+                  dir="ltr"
+                  inputMode="decimal"
+                  value={coords.lat}
+                  onChange={(e) => setCoords((c) => ({ ...c, lat: e.target.value }))}
+                  placeholder="30.0444"
+                  className={`${inputClass} min-h-11 py-2 text-sm`}
+                />
+              </div>
+              <div>
+                <label htmlFor="lng" className="mb-1 block text-xs text-muted">{t.donationForm.longitude}</label>
+                <input
+                  id="lng"
+                  dir="ltr"
+                  inputMode="decimal"
+                  value={coords.lng}
+                  onChange={(e) => setCoords((c) => ({ ...c, lng: e.target.value }))}
+                  placeholder="31.2357"
+                  className={`${inputClass} min-h-11 py-2 text-sm`}
+                />
+              </div>
+            </div>
+            {locationError && <FieldError message={t.donationForm.locationRequired} />}
+          </div>
+        </Section>
+
+        <Section n={7} title={<>{t.donationForm.notes} <span className="text-sm font-normal text-muted">{t.common.optional}</span></>}>
           <div>
-            <label htmlFor="pickupEnd" className={labelClass}>{t.donationForm.pickupUntil}</label>
-            <input
-              id="pickupEnd"
-              name="pickupEnd"
-              type="datetime-local"
-              defaultValue={toLocalInput(initial?.pickupEnd)}
-              className={`${inputClass} ${err("pickupEnd")}`}
+            <label htmlFor="notes" className="sr-only">{t.donationForm.notes}</label>
+            <textarea
+              id="notes"
+              dir="auto"
+              name="notes"
+              rows={2}
+              defaultValue={initial?.notes ?? ""}
+              placeholder={t.donationForm.notesPlaceholder}
+              className={`${inputClass} ${err("notes")}`}
             />
-            <FieldError message={errors.pickupEnd} />
+            <FieldError message={errors.notes} />
           </div>
-        </div>
-        <div>
-          <label htmlFor="expiryTime" className={labelClass}>{t.donationForm.expiresAt}</label>
-          <input
-            id="expiryTime"
-            name="expiryTime"
-            type="datetime-local"
-            defaultValue={toLocalInput(initial?.expiryTime)}
-            className={`${inputClass} ${err("expiryTime")}`}
-          />
-          <p className="mt-1.5 text-xs text-muted">{t.donationForm.timeHint}</p>
-          <FieldError message={errors.expiryTime} />
-        </div>
-      </section>
+        </Section>
 
-      <section className={`${card} space-y-5 p-5 sm:p-6`}>
-        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
-            <MapPin className="h-5 w-5" aria-hidden />
-          </span>
-          {t.donationForm.sectionWhere}
-        </h2>
-        <div>
-          <label htmlFor="address" className={labelClass}>{t.donationForm.pickupAddress}</label>
-          <input
-            id="address"
-            name="address"
-            autoComplete="street-address"
-            defaultValue={initial?.address ?? ""}
-            className={`${inputClass} ${err("address")}`}
-          />
-          <FieldError message={errors.address} />
-        </div>
-
-        <div className={`rounded-xl border border-line bg-cream p-4 ${locationError ? "ring-2 ring-danger/40" : ""}`}>
-          <button
-            type="button"
-            onClick={shareMyLocation}
-            disabled={locating}
-            className="text-start text-sm font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
-          >
-            <Crosshair className="me-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />
-            {locating ? t.donationForm.gettingLocation : t.donationForm.useLocation}
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
+          <Link href={mode === "create" ? "/dashboard" : `/donations/${donationId}`} className={button("ghost", "lg")}>
+            {t.donationForm.cancel}
+          </Link>
+          <button type="submit" disabled={pending} className={button("primary", "lg", "sm:min-w-60")}>
+            <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+            {pending ? t.donationForm.saving : mode === "create" ? t.donationForm.publish : t.donationForm.save}
           </button>
-          {locationMessage && <p className="mt-1 text-xs text-muted">{locationMessage}</p>}
-
-          <p className="mt-3 text-xs text-muted">{t.map.pickHint}</p>
-          <div className="mt-2 h-60 overflow-hidden rounded-lg border border-ink/10 sm:h-72">
-            <LocationPickerLazy
-              value={pin}
-              onChange={(p) => {
-                setCoords({ lat: String(p.lat), lng: String(p.lng) });
-                setLocationMessage(null);
-              }}
-            />
-          </div>
-
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="lat" className="mb-1 block text-xs text-muted">{t.donationForm.latitude}</label>
-              <input
-                id="lat"
-                dir="ltr"
-                inputMode="decimal"
-                value={coords.lat}
-                onChange={(e) => setCoords((c) => ({ ...c, lat: e.target.value }))}
-                placeholder="30.0444"
-                className={`${inputClass} py-2 text-sm`}
-              />
-            </div>
-            <div>
-              <label htmlFor="lng" className="mb-1 block text-xs text-muted">{t.donationForm.longitude}</label>
-              <input
-                id="lng"
-                dir="ltr"
-                inputMode="decimal"
-                value={coords.lng}
-                onChange={(e) => setCoords((c) => ({ ...c, lng: e.target.value }))}
-                placeholder="31.2357"
-                className={`${inputClass} py-2 text-sm`}
-              />
-            </div>
-          </div>
-          {locationError && <FieldError message={t.donationForm.locationRequired} />}
         </div>
-      </section>
+      </form>
 
-      <section className={`${card} space-y-5 p-5 sm:p-6`}>
-        <h2 className="flex items-center gap-3 text-lg font-semibold text-primary">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint/60 text-primary">
-            <Camera className="h-5 w-5" aria-hidden />
-          </span>
-          {t.donationForm.sectionExtras} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
-        </h2>
-        <PhotoPicker
-          existing={initial?.imageFile ?? null}
-          foodType={foodType}
-          value={photo}
-          onChange={(choice) => {
-            setPhoto(choice);
-            setErrors((e) => ({ ...e, photo: "" }));
-          }}
-          serverError={errors.photo || undefined}
-        />
-        <div>
-          <label htmlFor="notes" className={labelClass}>{t.donationForm.notes}</label>
-          <textarea
-            id="notes"
-            dir="auto"
-            name="notes"
-            rows={2}
-            defaultValue={initial?.notes ?? ""}
-            placeholder={t.donationForm.notesPlaceholder}
-            className={`${inputClass} ${err("notes")}`}
-          />
-          <FieldError message={errors.notes} />
-        </div>
-      </section>
-
-      <button type="submit" disabled={pending} className={primaryButtonClass}>
-        {pending ? t.donationForm.saving : mode === "create" ? t.donationForm.publish : t.donationForm.save}
-      </button>
-    </form>
+      <aside className="max-lg:order-first max-lg:hidden">
+        <DonationPreview draft={{ ...draft, foodType }} photo={photo} existingPhoto={initial?.imageFile ?? null} donorName={donorName} />
+      </aside>
+    </div>
   );
 }

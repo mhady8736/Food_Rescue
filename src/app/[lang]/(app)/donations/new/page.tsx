@@ -6,7 +6,6 @@ import Link from "next/link";
 import { button } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { PageHeader } from "@/components/ui/PageHeader";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DonationForm } from "@/components/DonationForm";
@@ -23,8 +22,12 @@ export default async function NewDonationPage() {
 
   return (
     <main className="flex-1 pb-16">
-      <PageHeader title={t.donationForm.newTitle} subtitle={t.donationForm.newSubtitle} />
-      <Container className="max-w-3xl pt-8">
+      <Container className="pt-8 sm:pt-10">
+        <header className="mb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary">{t.donationForm.eyebrow}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.donationForm.newTitle}</h1>
+          <p className="mt-2 max-w-2xl text-muted">{t.donationForm.newSubtitle}</p>
+        </header>
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
           <DonorOnly />
         </Suspense>
@@ -52,5 +55,5 @@ async function DonorOnly() {
     );
   }
 
-  return <DonationForm mode="create" />;
+  return <DonationForm mode="create" donorName={user.name} />;
 }
