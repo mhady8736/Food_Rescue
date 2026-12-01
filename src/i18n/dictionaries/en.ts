@@ -622,6 +622,12 @@ const en = {
     saving: "Saving…",
     forbiddenTitle: "Admins only",
     forbiddenText: "You don't have access to this page.",
+    eyebrow: "Moderation",
+    suspendTitle: "Suspend this account?",
+    removeTitle: "Take down this donation?",
+    deleteTitle: "Delete this donation?",
+    cancel: "Cancel",
+    columns: { user: "User", email: "Email", role: "Role", status: "Status", joined: "Joined", actions: "Actions" },
   },
 
   success: {

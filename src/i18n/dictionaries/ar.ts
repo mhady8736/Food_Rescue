@@ -691,6 +691,12 @@ const ar: Dictionary = {
     saving: "جارٍ الحفظ…",
     forbiddenTitle: "للمديرين فقط",
     forbiddenText: "ليس لديك صلاحية لفتح هذه الصفحة.",
+    eyebrow: "الإشراف",
+    suspendTitle: "إيقاف هذا الحساب؟",
+    removeTitle: "إخفاء هذا التبرع؟",
+    deleteTitle: "حذف هذا التبرع؟",
+    cancel: "إلغاء",
+    columns: { user: "المستخدم", email: "البريد الإلكتروني", role: "الدور", status: "الحالة", joined: "تاريخ الانضمام", actions: "الإجراءات" },
   },
 
   success: {

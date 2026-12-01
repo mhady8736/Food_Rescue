@@ -42,7 +42,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </Suspense>
       </header>
 
-      <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+      <div id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
         {children}
       </div>
     </div>
