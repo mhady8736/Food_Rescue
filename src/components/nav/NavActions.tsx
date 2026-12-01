@@ -201,9 +201,9 @@ function PublicMobileMenu({ user }: { user: NavUserInfo }) {
     <Drawer
       footer={() => (
         <div className="flex items-center justify-between gap-2">
-          <LanguageToggle />
+          <LanguageToggle tone="light" />
           {user && (
-            <button type="button" onClick={logout} disabled={pending} className={button("danger", "sm")}>
+            <button type="button" onClick={logout} disabled={pending} className={button("light", "sm")}>
               <LogOut className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
               {pending ? t.nav.loggingOut : t.nav.logOut}
             </button>
@@ -214,14 +214,14 @@ function PublicMobileMenu({ user }: { user: NavUserInfo }) {
       {(close) => (
         <>
           {user ? (
-            <div className="mb-4"><UserCard user={user} /></div>
+            <div className="mb-4"><UserCard user={user} tone="dark" /></div>
           ) : (
             <div className="mb-4 grid grid-cols-2 gap-2">
-              <Link href="/login" onClick={close} className={button("secondary", "md")}>
+              <Link href="/login" onClick={close} className={button("light", "md")}>
                 <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
                 {t.nav.logIn}
               </Link>
-              <Link href="/register" onClick={close} className={button("primary", "md")}>
+              <Link href="/register" onClick={close} className={button("accent", "md")}>
                 <UserPlus className="h-4 w-4" aria-hidden />
                 {t.nav.joinNow}
               </Link>
@@ -233,11 +233,11 @@ function PublicMobileMenu({ user }: { user: NavUserInfo }) {
               {t.nav.addDonation}
             </Link>
           )}
-          <NavList items={links} onNavigate={close} />
+          <NavList items={links} onNavigate={close} tone="dark" />
           {account.length > 0 && (
             <>
-              <hr className="my-3 border-line" />
-              <NavList items={account} onNavigate={close} />
+              <hr className="my-3 border-white/10" />
+              <NavList items={account} onNavigate={close} tone="dark" />
             </>
           )}
         </>

@@ -90,18 +90,20 @@ export function AppTopBar(props: Props) {
 }
 
 /** Searches the available food (goes to /donations?q=…). */
-function SearchBox({ className = "", onSubmit }: { className?: string; onSubmit?: () => void }) {
+function SearchBox({ className = "", onSubmit, dark = false }: { className?: string; onSubmit?: () => void; dark?: boolean }) {
   const { t } = useI18n();
   return (
     <Form action="/donations" role="search" onSubmit={onSubmit} className={className}>
       <label className="relative block">
         <span className="sr-only">{t.nav.search}</span>
-        <Search className="pointer-events-none absolute inset-s-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
+        <Search className={`pointer-events-none absolute inset-s-3.5 top-1/2 h-5 w-5 -translate-y-1/2 ${dark ? "text-white/60" : "text-muted"}`} aria-hidden />
         <input
           type="search"
           name="q"
           placeholder={t.nav.searchPlaceholder}
-          className="h-11 w-full rounded-2xl bg-surface ps-11 pe-4 text-sm text-ink transition-shadow placeholder:text-subtle focus:outline-none focus:ring-2 focus:ring-mint"
+          className={`h-11 w-full rounded-2xl ps-11 pe-4 text-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-mint ${
+            dark ? "bg-white/10 text-white placeholder:text-white/50" : "bg-surface text-ink placeholder:text-subtle"
+          }`}
         />
       </label>
     </Form>
@@ -118,9 +120,9 @@ function AppMobileMenu(props: Props) {
     <Drawer
       footer={() => (
         <div className="flex items-center justify-between gap-2">
-          <LanguageToggle />
+          <LanguageToggle tone="light" />
           {user && (
-            <button type="button" onClick={logout} disabled={pending} className={button("danger", "sm")}>
+            <button type="button" onClick={logout} disabled={pending} className={button("light", "sm")}>
               <LogOut className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
               {pending ? t.nav.loggingOut : t.nav.logOut}
             </button>
@@ -130,9 +132,9 @@ function AppMobileMenu(props: Props) {
     >
       {(close) => (
         <>
-          {user && <div className="mb-4"><UserCard user={user} /></div>}
-          <SearchBox className="mb-4" onSubmit={close} />
-          <NavList items={links} onNavigate={close} />
+          {user && <div className="mb-4"><UserCard user={user} tone="dark" /></div>}
+          <SearchBox className="mb-4" onSubmit={close} dark />
+          <NavList items={links} onNavigate={close} tone="dark" />
         </>
       )}
     </Drawer>

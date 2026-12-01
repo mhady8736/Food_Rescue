@@ -2,7 +2,7 @@
 
 // Phones and tablets: a menu button that opens a side panel. A modal <dialog> gives focus
 // trapping, Escape to close and an inert page behind it for free. The panel sits on the
-// end side (right in English, left in Arabic).
+// end side (right in English, left in Arabic). Dark green, like the app sidebar.
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -41,24 +41,24 @@ export function Drawer({
         aria-label={t.nav.mainMenu}
         // Click on the dimmed backdrop (outside the panel) closes it.
         onClick={(e) => e.target === dialog && close()}
-        className="fixed inset-y-0 inset-e-0 start-auto m-0 h-dvh max-h-none w-88 max-w-[88vw] bg-cream p-0 shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+        className="fixed inset-y-0 inset-e-0 inset-s-auto m-0 h-dvh max-h-none w-88 max-w-[88vw] bg-primary p-0 text-white shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
       >
-        <div className="flex h-20 shrink-0 items-center justify-between border-b border-line px-5">
+        <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-5">
           <Link href="/" onClick={close} aria-label={t.common.brand}>
-            <Logo name={t.common.brand} sub={t.common.brandAlt} />
+            <Logo name={t.common.brand} sub={t.common.brandAlt} tone="light" />
           </Link>
           <button
             type="button"
             onClick={close}
             autoFocus // the dialog focuses this first (not the logo link)
             aria-label={t.nav.closeMenu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-primary hover:bg-surface"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10"
           >
             <X className="h-6 w-6" aria-hidden />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-4">{children(close)}</div>
-        {footer && <div className="shrink-0 border-t border-line px-4 py-3">{footer(close)}</div>}
+        {footer && <div className="shrink-0 border-t border-white/10 px-4 py-3">{footer(close)}</div>}
       </dialog>
     </>
   );
