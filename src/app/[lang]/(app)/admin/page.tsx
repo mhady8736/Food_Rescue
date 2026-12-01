@@ -79,8 +79,18 @@ async function Admin({ searchParams }: { searchParams: SearchParams }) {
           className="mt-8"
           label={t.admin.tabsLabel}
           tabs={[
-            { href: "/admin?tab=users", label: t.admin.users, active: tab === "users", count: f.number(sum(counters.users)) },
-            { href: "/admin?tab=donations", label: t.admin.donations, active: tab === "donations", count: f.number(sum(counters.donations)) },
+            {
+              href: "/admin?tab=users",
+              label: t.admin.users,
+              active: tab === "users",
+              count: f.number(sum(counters.users)),
+            },
+            {
+              href: "/admin?tab=donations",
+              label: t.admin.donations,
+              active: tab === "donations",
+              count: f.number(sum(counters.donations)),
+            },
           ]}
         />
         {tab === "users" ? <UsersTab adminId={user.id} query={query} /> : <DonationsTab query={query} />}
@@ -98,9 +108,24 @@ async function Counters({ counters: c }: { counters: Awaited<ReturnType<typeof g
   const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
 
   const groups = [
-    { title: t.admin.users, icon: Users, total: sum(c.users), rows: Object.entries(c.users).map(([k, n]) => [t.roles[k as keyof typeof t.roles], n] as const) },
-    { title: t.admin.donations, icon: Package, total: sum(c.donations), rows: Object.entries(c.donations).map(([k, n]) => [f.status(k), n] as const) },
-    { title: t.admin.reservations, icon: CalendarCheck, total: sum(c.reservations), rows: Object.entries(c.reservations).map(([k, n]) => [f.status(k), n] as const) },
+    {
+      title: t.admin.users,
+      icon: Users,
+      total: sum(c.users),
+      rows: Object.entries(c.users).map(([k, n]) => [t.roles[k as keyof typeof t.roles], n] as const),
+    },
+    {
+      title: t.admin.donations,
+      icon: Package,
+      total: sum(c.donations),
+      rows: Object.entries(c.donations).map(([k, n]) => [f.status(k), n] as const),
+    },
+    {
+      title: t.admin.reservations,
+      icon: CalendarCheck,
+      total: sum(c.reservations),
+      rows: Object.entries(c.reservations).map(([k, n]) => [f.status(k), n] as const),
+    },
   ];
 
   return (
@@ -109,11 +134,14 @@ async function Counters({ counters: c }: { counters: Awaited<ReturnType<typeof g
         <div key={g.title} className={`${card} p-6`}>
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{g.title}</h2>
+              <h2 className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">{g.title}</h2>
               <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-ink">{f.number(g.total)}</p>
               <p className="sr-only">{fmt(t.admin.total, { count: f.number(g.total) })}</p>
             </div>
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-primary" aria-hidden>
+            <span
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-primary"
+              aria-hidden
+            >
               <g.icon className="h-5 w-5" />
             </span>
           </div>
@@ -157,7 +185,9 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
         <select name="role" defaultValue={filters.role ?? ""} aria-label={t.profile.role} className={inputClass}>
           <option value="">{t.admin.allRoles}</option>
           {ROLES.map((r) => (
-            <option key={r} value={r}>{t.roles[r]}</option>
+            <option key={r} value={r}>
+              {t.roles[r]}
+            </option>
           ))}
         </select>
         <button type="submit" className={button("primary", "md")}>
@@ -169,18 +199,32 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
       <p className="mt-4 text-sm text-muted">{plural(locale, t.admin.results, users.length)}</p>
 
       {users.length === 0 ? (
-        <p className="mt-3 rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">{t.admin.noUsers}</p>
+        <p className="mt-3 rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">
+          {t.admin.noUsers}
+        </p>
       ) : (
         <div className={`relative mt-3 overflow-x-auto ${card}`}>
           <table className="w-full min-w-176 text-sm">
             <thead>
-              <tr className="border-b border-line text-start text-[11px] uppercase tracking-[0.08em] text-muted">
-                <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.user}</th>
-                <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.email}</th>
-                <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.role}</th>
-                <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.status}</th>
-                <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.joined}</th>
-                <th scope="col" className="px-5 py-3 text-end font-semibold"><span className="sr-only">{t.admin.columns.actions}</span></th>
+              <tr className="border-b border-line text-start text-[11px] tracking-[0.08em] text-muted uppercase">
+                <th scope="col" className="px-5 py-3 text-start font-semibold">
+                  {t.admin.columns.user}
+                </th>
+                <th scope="col" className="px-5 py-3 text-start font-semibold">
+                  {t.admin.columns.email}
+                </th>
+                <th scope="col" className="px-5 py-3 text-start font-semibold">
+                  {t.admin.columns.role}
+                </th>
+                <th scope="col" className="px-5 py-3 text-start font-semibold">
+                  {t.admin.columns.status}
+                </th>
+                <th scope="col" className="px-5 py-3 text-start font-semibold">
+                  {t.admin.columns.joined}
+                </th>
+                <th scope="col" className="px-5 py-3 text-end font-semibold">
+                  <span className="sr-only">{t.admin.columns.actions}</span>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -191,7 +235,11 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
                       <span
                         aria-hidden
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ${
-                          u.role === "admin" ? "bg-ink text-white" : u.role === "donor" ? "bg-primary text-mint" : "bg-accent-soft text-accent-ink"
+                          u.role === "admin"
+                            ? "bg-ink text-white"
+                            : u.role === "donor"
+                              ? "bg-primary text-mint"
+                              : "bg-accent-soft text-accent-ink"
                         }`}
                       >
                         {u.name.trim().charAt(0).toUpperCase()}
@@ -204,12 +252,18 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
                       </span>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 text-muted"><bdi dir="ltr">{u.email}</bdi></td>
-                  <td className="px-5 py-3.5">
-                    <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-muted first-letter:uppercase">{t.roles[u.role]}</span>
+                  <td className="px-5 py-3.5 text-muted">
+                    <bdi dir="ltr">{u.email}</bdi>
                   </td>
-                  <td className="px-5 py-3.5"><StatusBadge status={u.status} /></td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-muted">{f.date(u.createdAt)}</td>
+                  <td className="px-5 py-3.5">
+                    <span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-muted first-letter:uppercase">
+                      {t.roles[u.role]}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3.5">
+                    <StatusBadge status={u.status} />
+                  </td>
+                  <td className="px-5 py-3.5 whitespace-nowrap text-muted">{f.date(u.createdAt)}</td>
                   <td className="px-5 py-3.5 text-end">
                     {u.id !== adminId && <AdminUserActions userId={u.id} name={u.name} status={u.status} />}
                   </td>
@@ -244,10 +298,17 @@ async function DonationsTab({ query }: { query: Query }) {
           aria-label={t.admin.searchDonations}
           className={inputClass}
         />
-        <select name="status" defaultValue={filters.status ?? ""} aria-label={t.admin.allStatuses} className={inputClass}>
+        <select
+          name="status"
+          defaultValue={filters.status ?? ""}
+          aria-label={t.admin.allStatuses}
+          className={inputClass}
+        >
           <option value="">{t.admin.allStatuses}</option>
           {DONATION_STATUSES.map((s) => (
-            <option key={s} value={s}>{f.status(s)}</option>
+            <option key={s} value={s}>
+              {f.status(s)}
+            </option>
           ))}
         </select>
         <button type="submit" className={button("primary", "md")}>
@@ -259,32 +320,39 @@ async function DonationsTab({ query }: { query: Query }) {
       <p className="mt-4 text-sm text-muted">{plural(locale, t.admin.results, donations.length)}</p>
 
       {donations.length === 0 ? (
-        <p className="mt-3 rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">{t.admin.noDonations}</p>
+        <p className="mt-3 rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">
+          {t.admin.noDonations}
+        </p>
       ) : (
         <ul className={`mt-3 divide-y divide-line overflow-hidden ${card}`}>
           {donations.map((d) => (
             <li key={d.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-1 gap-3">
-              <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-16 w-16 shrink-0 rounded-xl" iconClass="text-2xl" size="thumb" />
-              <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-2">
-                  <Link href={`/donations/${d.id}`} className="font-semibold text-primary hover:underline">
-                    {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
-                  </Link>
-                  <StatusBadge status={d.status} />
-                </p>
-                {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right ltr:text-left still lines it up with an Arabic page */}
-          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right ltr:text-left">{d.description}</p>
-                <p className="mt-0.5 text-xs text-muted">
-                  {fmt(t.admin.donor, { name: d.donor.name })} · {f.timeAgo(d.createdAt, now)}
-                </p>
+                <DonationPhoto
+                  imageFile={d.imageFile}
+                  foodType={d.foodType}
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-xl"
+                  iconClass="text-2xl"
+                  size="thumb"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-2">
+                    <Link href={`/donations/${d.id}`} className="font-semibold text-primary hover:underline">
+                      {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
+                    </Link>
+                    <StatusBadge status={d.status} />
+                  </p>
+                  {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right ltr:text-left still lines it up with an Arabic page */}
+                  <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted ltr:text-left rtl:text-right">
+                    {d.description}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    {fmt(t.admin.donor, { name: d.donor.name })} · {f.timeAgo(d.createdAt, now)}
+                  </p>
+                </div>
               </div>
-              </div>
-              <AdminDonationActions
-                donationId={d.id}
-                status={d.status}
-                hasActiveReservation={d.hasActiveReservation}
-              />
+              <AdminDonationActions donationId={d.id} status={d.status} hasActiveReservation={d.hasActiveReservation} />
             </li>
           ))}
         </ul>

@@ -14,7 +14,10 @@ type Ctx = RouteContext<"/api/donations/[id]/photo">;
 async function loadEditable(ctx: Ctx) {
   const id = parseId((await ctx.params).id);
   const user = await requireUser();
-  const donation = await db.donation.findUnique({ where: { id }, select: { id: true, donorId: true, status: true, imageFile: true } });
+  const donation = await db.donation.findUnique({
+    where: { id },
+    select: { id: true, donorId: true, status: true, imageFile: true },
+  });
   if (!donation) throw new ApiError(404, "donationNotFound");
   if (donation.donorId !== user.id) throw new ApiError(403, "notOwner");
   if (donation.status !== "available") throw new ApiError(409, "donationNotEditable", { status: donation.status });
@@ -43,7 +46,10 @@ export const PUT = handle(async (request: Request, ctx: Ctx) => {
     throw new ApiError(409, "donationChanged");
   }
   await deletePhoto(donation.imageFile); // the replaced photo
-  const updated = await db.donation.findUnique({ where: { id: donation.id }, include: { donor: { select: donorPublicSelect } } });
+  const updated = await db.donation.findUnique({
+    where: { id: donation.id },
+    include: { donor: { select: donorPublicSelect } },
+  });
   return NextResponse.json({ donation: updated });
 });
 

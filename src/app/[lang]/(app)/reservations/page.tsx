@@ -30,12 +30,7 @@ import { fmt } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
-import {
-  ACTIVE_STATUSES,
-  PAST_STATUSES,
-  type MyReservation,
-  listMyReservations,
-} from "@/lib/reservations";
+import { ACTIVE_STATUSES, PAST_STATUSES, type MyReservation, listMyReservations } from "@/lib/reservations";
 import { RateDonor } from "./RateDonor";
 import { ReservationActions } from "./ReservationActions";
 
@@ -77,9 +72,19 @@ async function Content({ searchParams }: { searchParams: PageProps<"/[lang]/rese
   const count = (status: string) => all.filter((r) => r.status === status).length;
   const numbers = [
     { label: t.reservations.stats.active, value: active.length, icon: CalendarCheck, tone: "bg-mint text-mint-ink" },
-    { label: t.reservations.stats.waiting, value: count("pending"), icon: BellRing, tone: "bg-accent-soft text-accent-ink" },
+    {
+      label: t.reservations.stats.waiting,
+      value: count("pending"),
+      icon: BellRing,
+      tone: "bg-accent-soft text-accent-ink",
+    },
     { label: t.reservations.stats.ready, value: count("confirmed"), icon: Clock, tone: "bg-mint text-mint-ink" },
-    { label: t.reservations.stats.completed, value: count("completed"), icon: PackageCheck, tone: "bg-surface-high text-primary" },
+    {
+      label: t.reservations.stats.completed,
+      value: count("completed"),
+      icon: PackageCheck,
+      tone: "bg-surface-high text-primary",
+    },
   ];
 
   return (
@@ -148,7 +153,9 @@ function EmptyReceiverHint({ text, link }: { text: string; link: string }) {
   return (
     <>
       {before}
-      <Link href="/donations" className="font-medium text-forest underline">{link}</Link>
+      <Link href="/donations" className="font-medium text-forest underline">
+        {link}
+      </Link>
       {after}
     </>
   );
@@ -166,13 +173,26 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
   const reached = r.status === "completed" ? 3 : r.status === "confirmed" ? 2 : 1;
 
   return (
-    <article className={`grid gap-5 p-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:p-5 lg:grid-cols-[16rem_minmax(0,1fr)] ${card}`}>
-      <Link href={`/donations/${d.id}`} className="relative block aspect-16/10 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:min-h-52">
-        <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full sm:absolute sm:inset-0" iconClass="text-4xl" />
-        <span className="absolute inset-s-3 top-3 rounded-full bg-white/95"><StatusBadge status={r.status} /></span>
+    <article
+      className={`grid gap-5 p-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:p-5 lg:grid-cols-[16rem_minmax(0,1fr)] ${card}`}
+    >
+      <Link
+        href={`/donations/${d.id}`}
+        className="relative block aspect-16/10 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:min-h-52"
+      >
+        <DonationPhoto
+          imageFile={d.imageFile}
+          foodType={d.foodType}
+          alt=""
+          className="h-full w-full sm:absolute sm:inset-0"
+          iconClass="text-4xl"
+        />
+        <span className="absolute inset-s-3 top-3 rounded-full bg-white/95">
+          <StatusBadge status={r.status} />
+        </span>
         {open && (
           <span
-            className={`absolute bottom-3 inset-s-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
+            className={`absolute inset-s-3 bottom-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
               expiresSoon(d.expiryTime, now) ? "bg-[#ffdad6] text-danger" : "bg-accent-soft text-accent-ink"
             }`}
           >
@@ -184,15 +204,22 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
 
       <div className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full bg-mint/60 px-3 py-0.5 text-xs font-semibold text-mint-ink">{f.food(d.foodType)}</span>
+          <span className="rounded-full bg-mint/60 px-3 py-0.5 text-xs font-semibold text-mint-ink">
+            {f.food(d.foodType)}
+          </span>
           <span className="text-xs text-muted">{fmt(t.reservations.refLabel, { id: r.id })}</span>
         </div>
         <div>
-          <Link href={`/donations/${d.id}`} className="font-heading text-xl font-semibold text-ink hover:text-secondary">
+          <Link
+            href={`/donations/${d.id}`}
+            className="font-heading text-xl font-semibold text-ink hover:text-secondary"
+          >
             {f.quantityOf(d.quantity, d.unit, d.foodType)}
           </Link>
           {/* dir="auto": the text keeps its own direction (so "…" lands at its end); the page direction sets the alignment */}
-          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right ltr:text-left">{d.description}</p>
+          <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted ltr:text-left rtl:text-right">
+            {d.description}
+          </p>
         </div>
 
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
@@ -207,15 +234,21 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
             <div className="min-w-0">
               <dt className="text-xs text-muted">{t.donation.address}</dt>
-              <dd><bdi>{d.address}</bdi></dd>
+              <dd>
+                <bdi>{d.address}</bdi>
+              </dd>
             </div>
           </div>
           <div className="flex items-start gap-2">
             <User className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
             <div className="min-w-0">
-              <dt className="text-xs text-muted">{other.role === "donor" ? t.reservations.donor : t.reservations.receiver}</dt>
+              <dt className="text-xs text-muted">
+                {other.role === "donor" ? t.reservations.donor : t.reservations.receiver}
+              </dt>
               <dd className="font-medium text-ink">
-                <Link href={`/users/${other.id}`} className="hover:underline"><bdi>{other.name}</bdi></Link>
+                <Link href={`/users/${other.id}`} className="hover:underline">
+                  <bdi>{other.name}</bdi>
+                </Link>
               </dd>
             </div>
           </div>
@@ -238,7 +271,9 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
               ) : r.status === "cancelled" ? (
                 <span className="text-muted">{t.reservations.phoneNotShared}</span>
               ) : (
-                <span className="rounded-full bg-accent-soft/60 px-2.5 py-0.5 text-xs font-medium text-accent-ink">{t.reservations.phoneAfterConfirm}</span>
+                <span className="rounded-full bg-accent-soft/60 px-2.5 py-0.5 text-xs font-medium text-accent-ink">
+                  {t.reservations.phoneAfterConfirm}
+                </span>
               )}
             </dd>
           </div>
@@ -258,8 +293,12 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
               <ol aria-hidden className="mt-2 grid grid-cols-3 gap-2">
                 {steps.map((label, i) => (
                   <li key={label}>
-                    <span className={`block h-1.5 rounded-full ${i < reached ? "bg-secondary" : i === reached ? "bg-accent" : "bg-surface-high"}`} />
-                    <span className={`mt-1.5 flex items-center gap-1 text-xs ${i < reached ? "font-medium text-secondary" : "text-muted"}`}>
+                    <span
+                      className={`block h-1.5 rounded-full ${i < reached ? "bg-secondary" : i === reached ? "bg-accent" : "bg-surface-high"}`}
+                    />
+                    <span
+                      className={`mt-1.5 flex items-center gap-1 text-xs ${i < reached ? "font-medium text-secondary" : "text-muted"}`}
+                    >
                       {i < reached && <Check className="h-3 w-3" strokeWidth={3} />}
                       {label}
                     </span>

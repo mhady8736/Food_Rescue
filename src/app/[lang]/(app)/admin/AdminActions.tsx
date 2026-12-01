@@ -33,8 +33,6 @@ function useAdminRequest() {
   return { pending, error, run };
 }
 
-
-
 export function AdminUserActions({ userId, name, status }: { userId: number; name: string; status: string }) {
   const { t } = useI18n();
   const { pending, error, run } = useAdminRequest();
@@ -46,7 +44,12 @@ export function AdminUserActions({ userId, name, status }: { userId: number; nam
   return (
     <div className="sm:text-end">
       {suspended ? (
-        <button type="button" onClick={() => setStatus("active")} disabled={pending !== null} className={button("primary", "sm")}>
+        <button
+          type="button"
+          onClick={() => setStatus("active")}
+          disabled={pending !== null}
+          className={button("primary", "sm")}
+        >
           <ShieldCheck className="h-4 w-4" aria-hidden />
           {pending ? t.admin.saving : t.admin.activate}
         </button>
@@ -64,7 +67,11 @@ export function AdminUserActions({ userId, name, status }: { userId: number; nam
           {pending ? t.admin.saving : t.admin.suspend}
         </ConfirmButton>
       )}
-      {error && <p role="alert" className="mt-1 text-xs text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-1 text-xs text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -94,7 +101,10 @@ export function AdminDonationActions({
             confirmLabel={t.admin.remove}
             cancelLabel={t.admin.cancel}
             onConfirm={() =>
-              run("remove", `/api/admin/donations/${donationId}`, { method: "PATCH", body: JSON.stringify({ action: "remove" }) })
+              run("remove", `/api/admin/donations/${donationId}`, {
+                method: "PATCH",
+                body: JSON.stringify({ action: "remove" }),
+              })
             }
           >
             <EyeOff className="h-4 w-4" aria-hidden />
@@ -117,7 +127,11 @@ export function AdminDonationActions({
         )}
       </div>
       {!canDelete && <p className="text-xs text-muted">{t.admin.deleteBlocked}</p>}
-      {error && <p role="alert" className="text-xs text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

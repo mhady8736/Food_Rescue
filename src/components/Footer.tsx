@@ -38,7 +38,7 @@ export async function Footer() {
             <Logo name={t.common.brand} sub={t.common.brandAlt} tone="light" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{t.home.footerTagline}</p>
-          <LanguageToggle tone="light" className="mt-5 -ms-3" />
+          <LanguageToggle tone="light" className="-ms-3 mt-5" />
         </div>
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>

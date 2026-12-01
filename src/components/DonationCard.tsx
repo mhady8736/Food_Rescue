@@ -36,7 +36,10 @@ export async function DonationCard({
 
   if (layout === "row") {
     return (
-      <Link href={`/donations/${d.id}`} className={`group flex flex-col gap-4 p-3 sm:flex-row sm:p-4 ${card} ${cardHover}`}>
+      <Link
+        href={`/donations/${d.id}`}
+        className={`group flex flex-col gap-4 p-3 sm:flex-row sm:p-4 ${card} ${cardHover}`}
+      >
         <div className="relative aspect-16/10 shrink-0 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:h-auto sm:w-48 lg:w-52">
           <DonationPhoto
             imageFile={d.imageFile}
@@ -50,7 +53,7 @@ export async function DonationCard({
             </span>
           )}
           {d.status === "available" && (
-            <span className={`absolute bottom-2.5 inset-s-2.5 ${expiryPill}`}>
+            <span className={`absolute inset-s-2.5 bottom-2.5 ${expiryPill}`}>
               <Timer className="h-3.5 w-3.5" aria-hidden />
               {f.expiresIn(d.expiryTime, now)}
             </span>
@@ -59,17 +62,22 @@ export async function DonationCard({
 
         <div className="flex min-w-0 flex-1 flex-col gap-2 py-1 sm:pe-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">{f.food(d.foodType)}</p>
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">{f.food(d.foodType)}</p>
             {showStatus && d.status !== "available" && <StatusBadge status={d.status} />}
           </div>
-          <h3 dir="auto" className="line-clamp-2 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-secondary rtl:text-right ltr:text-left">
+          <h3
+            dir="auto"
+            className="line-clamp-2 text-lg leading-snug font-semibold text-ink transition-colors group-hover:text-secondary ltr:text-left rtl:text-right"
+          >
             {d.description}
           </h3>
           <dl className="space-y-1.5 text-sm text-muted">
             <div className="flex items-center gap-2">
               <dt className="sr-only">{t.donation.donorLabel}</dt>
               <Store className="h-4 w-4 shrink-0" aria-hidden />
-              <dd className="min-w-0 truncate"><bdi>{d.donor.name}</bdi></dd>
+              <dd className="min-w-0 truncate">
+                <bdi>{d.donor.name}</bdi>
+              </dd>
               {d.donor.ratingCount > 0 && (
                 <dd className="inline-flex shrink-0 items-center gap-1 text-xs">
                   <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
@@ -90,7 +98,9 @@ export async function DonationCard({
             <div className="flex items-start gap-2">
               <dt className="sr-only">{t.donation.addressLabel}</dt>
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-subtle" aria-hidden />
-              <dd className="line-clamp-1"><bdi>{d.address}</bdi></dd>
+              <dd className="line-clamp-1">
+                <bdi>{d.address}</bdi>
+              </dd>
             </div>
           </dl>
           <div className="mt-auto pt-2">
@@ -124,7 +134,11 @@ export async function DonationCard({
               {f.expiresIn(d.expiryTime, now)}
             </span>
           ) : (
-            showStatus && <span className="rounded-full bg-white"><StatusBadge status={d.status} /></span>
+            showStatus && (
+              <span className="rounded-full bg-white">
+                <StatusBadge status={d.status} />
+              </span>
+            )
           )}
         </div>
       </div>
@@ -132,7 +146,9 @@ export async function DonationCard({
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2 text-xs text-muted">
           <span className="sr-only">{t.donation.donorLabel}: </span>
-          <span className="min-w-0 truncate font-medium"><bdi>{d.donor.name}</bdi></span>
+          <span className="min-w-0 truncate font-medium">
+            <bdi>{d.donor.name}</bdi>
+          </span>
           {d.donor.ratingCount > 0 && (
             <span className="inline-flex shrink-0 items-center gap-1 font-medium text-ink">
               <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
@@ -142,7 +158,10 @@ export async function DonationCard({
         </div>
 
         {/* dir="auto": the text keeps its own direction (so "…" lands at its end); rtl:text-right ltr:text-left still lines it up with an Arabic page */}
-        <h3 dir="auto" className="line-clamp-2 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-secondary rtl:text-right ltr:text-left">
+        <h3
+          dir="auto"
+          className="line-clamp-2 text-lg leading-snug font-semibold text-ink transition-colors group-hover:text-secondary ltr:text-left rtl:text-right"
+        >
           {d.description}
         </h3>
 

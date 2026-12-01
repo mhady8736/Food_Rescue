@@ -76,7 +76,10 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
           </span>
           <div className="min-w-48 flex-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 dir="auto" className="text-3xl font-semibold tracking-tight text-ink rtl:text-right ltr:text-left sm:text-4xl">
+              <h1
+                dir="auto"
+                className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl ltr:text-left rtl:text-right"
+              >
                 {user.name}
               </h1>
               <span className="rounded-full border border-mint bg-mint/40 px-3 py-0.5 text-xs font-semibold text-mint-ink first-letter:uppercase">
@@ -107,10 +110,15 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
           )}
         </header>
 
-        <div className={`mt-10 grid gap-8 ${user.role === "donor" ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]" : ""}`}>
+        <div
+          className={`mt-10 grid gap-8 ${user.role === "donor" ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]" : ""}`}
+        >
           {user.role === "donor" && (
             <section aria-labelledby="available-title">
-              <h2 id="available-title" className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink">
+              <h2
+                id="available-title"
+                className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink"
+              >
                 <span className="h-2.5 w-2.5 rounded-full bg-mint-ink/60" aria-hidden />
                 {t.publicProfile.availableTitle}
               </h2>
@@ -127,7 +135,9 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
           )}
 
           <section aria-labelledby="reviews-title">
-            <h2 id="reviews-title" className="text-2xl font-semibold tracking-tight text-ink">{t.publicProfile.reviewsTitle}</h2>
+            <h2 id="reviews-title" className="text-2xl font-semibold tracking-tight text-ink">
+              {t.publicProfile.reviewsTitle}
+            </h2>
             {reviews.length === 0 ? (
               <EmptyState className="mt-4" icon={MessageSquareQuote} title={t.publicProfile.noReviews} />
             ) : (
@@ -136,7 +146,10 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
                   <li key={r.id} className={`${card} p-5`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint font-semibold text-mint-ink" aria-hidden>
+                        <span
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint font-semibold text-mint-ink"
+                          aria-hidden
+                        >
                           {r.reviewer.name.trim().charAt(0).toUpperCase()}
                         </span>
                         <bdi className="truncate font-semibold text-ink">{r.reviewer.name}</bdi>
@@ -147,7 +160,7 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
                       <Stars value={r.rating} label={fmt(t.reviews.outOf5, { rating: r.rating })} />
                     </p>
                     {r.comment && (
-                      <p dir="auto" className="mt-2 whitespace-pre-line text-ink/85 rtl:text-right ltr:text-left">
+                      <p dir="auto" className="mt-2 whitespace-pre-line text-ink/85 ltr:text-left rtl:text-right">
                         “{r.comment}”
                       </p>
                     )}

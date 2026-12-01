@@ -35,7 +35,10 @@ async function Content() {
 
   return (
     <div className={`w-full max-w-lg p-6 text-center sm:p-10 ${card} shadow-lift`}>
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mint text-mint-ink" aria-hidden>
+      <span
+        className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mint text-mint-ink"
+        aria-hidden
+      >
         {user.emailVerifiedAt ? <ShieldCheck className="h-8 w-8" /> : <MailCheck className="h-8 w-8" />}
       </span>
       {user.emailVerifiedAt ? (
@@ -49,7 +52,7 @@ async function Content() {
         </>
       ) : (
         <>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-secondary">{t.verify.eyebrow}</p>
+          <p className="mt-5 text-xs font-semibold tracking-widest text-secondary uppercase">{t.verify.eyebrow}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">{t.verify.title}</h1>
           <p className="mt-3 text-muted">
             <WithEmail text={t.verify.text} email={user.email} />

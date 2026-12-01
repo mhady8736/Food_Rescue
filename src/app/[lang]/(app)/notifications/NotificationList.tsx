@@ -85,9 +85,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
   }
 
   if (items.length === 0) {
-    return (
-      <EmptyState icon={Bell} title={t.notifications.emptyTitle} text={t.notifications.emptyText} />
-    );
+    return <EmptyState icon={Bell} title={t.notifications.emptyTitle} text={t.notifications.emptyText} />;
   }
 
   const groupOf = (n: NotificationItem) => (KIND[n.type] ?? FALLBACK).group;
@@ -105,7 +103,11 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label={t.notifications.filtersLabel} className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1">
+        <div
+          role="group"
+          aria-label={t.notifications.filtersLabel}
+          className="flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface p-1"
+        >
           {filters.map(({ key, count }) => {
             const on = key === filter;
             return (
@@ -114,12 +116,14 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(key)}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                   on ? "bg-primary text-white shadow-sm" : "text-muted hover:text-primary"
                 }`}
               >
                 {t.notifications.filters[key]}
-                <span className={`rounded-full px-2 py-0.5 text-xs ${on ? "bg-white/15" : "bg-white/70"}`}>{count}</span>
+                <span className={`rounded-full px-2 py-0.5 text-xs ${on ? "bg-white/15" : "bg-white/70"}`}>
+                  {count}
+                </span>
               </button>
             );
           })}
@@ -129,7 +133,12 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
             {unread > 0 && <span className="h-2 w-2 rounded-full bg-secondary" aria-hidden />}
             {unread > 0 ? plural(locale, t.notifications.unread, unread) : t.notifications.allCaughtUp}
           </p>
-          <button type="button" onClick={markAll} disabled={busy || unread === 0} className={button("ghost", "sm", "bg-surface")}>
+          <button
+            type="button"
+            onClick={markAll}
+            disabled={busy || unread === 0}
+            className={button("ghost", "sm", "bg-surface")}
+          >
             <CircleCheck className="h-4 w-4" aria-hidden />
             {t.notifications.markAll}
           </button>
@@ -137,7 +146,9 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
       </div>
 
       {shown.length === 0 ? (
-        <p className="mt-5 rounded-[20px] bg-surface px-6 py-10 text-center text-sm text-muted">{t.notifications.noneInFilter}</p>
+        <p className="mt-5 rounded-[20px] bg-surface px-6 py-10 text-center text-sm text-muted">
+          {t.notifications.noneInFilter}
+        </p>
       ) : (
         <ul className="mt-5 flex flex-col gap-3">
           {shown.map((n) => {
@@ -150,7 +161,9 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                   onClick={() => open(n)}
                   data-unread={read ? undefined : "true"}
                   className={`group flex w-full items-start gap-4 rounded-[20px] border-s-4 p-5 text-start transition-colors ${
-                    read ? "border-transparent bg-surface/70 hover:bg-surface" : "border-mint bg-white shadow-card hover:shadow-lift"
+                    read
+                      ? "border-transparent bg-surface/70 hover:bg-surface"
+                      : "border-mint bg-white shadow-card hover:shadow-lift"
                   }`}
                 >
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${kind.tone}`}>
@@ -158,13 +171,23 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">
-                        {!read && <span className="h-1.5 w-1.5 rounded-full bg-secondary" role="img" aria-label={t.notifications.unreadDot} />}
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">
+                        {!read && (
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-secondary"
+                            role="img"
+                            aria-label={t.notifications.unreadDot}
+                          />
+                        )}
                         {kindLabel[kind.group]}
                       </span>
-                      <span className="text-xs text-muted" title={n.fullTime}>{n.timeLabel}</span>
+                      <span className="text-xs text-muted" title={n.fullTime}>
+                        {n.timeLabel}
+                      </span>
                     </span>
-                    <span className={`mt-1.5 block leading-relaxed ${read ? "text-muted" : "font-semibold text-ink"}`}>{n.message}</span>
+                    <span className={`mt-1.5 block leading-relaxed ${read ? "text-muted" : "font-semibold text-ink"}`}>
+                      {n.message}
+                    </span>
                     {n.link && (
                       <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-secondary group-hover:text-primary">
                         {t.notifications.open}

@@ -4,15 +4,7 @@
 // RTL: the time axis runs right-to-left and the value axis sits on the right, like the page.
 // The page hides the charts from screen readers and gives them a data table + summary instead,
 // so the charts' own keyboard layer is turned off (nothing focusable inside aria-hidden).
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "@/i18n/client";
 
 const INK_MUTED = "#5b6b61";
@@ -40,7 +32,11 @@ export function PickupsPerDayChart({ data }: { data: { date: string; label: stri
     // The RTL layout is done explicitly (reversed axis, value axis on the right).
     <div dir="ltr">
       <ResponsiveContainer width="100%" height={300}>
-        <BarChart accessibilityLayer={false} data={data} margin={{ top: 8, right: rtl ? 8 : 16, left: rtl ? 16 : 8, bottom: 28 }}>
+        <BarChart
+          accessibilityLayer={false}
+          data={data}
+          margin={{ top: 8, right: rtl ? 8 : 16, left: rtl ? 16 : 8, bottom: 28 }}
+        >
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis
             dataKey="label"
@@ -71,7 +67,14 @@ export function PickupsPerDayChart({ data }: { data: { date: string; label: stri
             cursor={{ fill: "rgba(26,67,49,0.06)" }}
             formatter={(value) => [f.number(Number(value)), t.impact.perDayY]}
           />
-          <Bar isAnimationActive={false} dataKey="count" name={t.impact.perDayY} fill={FOREST} radius={[4, 4, 0, 0]} maxBarSize={28} />
+          <Bar
+            isAnimationActive={false}
+            dataKey="count"
+            name={t.impact.perDayY}
+            fill={FOREST}
+            radius={[4, 4, 0, 0]}
+            maxBarSize={28}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>

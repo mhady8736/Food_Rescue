@@ -64,11 +64,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
   const donationId = Number(id);
   if (!Number.isInteger(donationId) || donationId <= 0) notFound();
 
-  const [{ t, f, locale }, donation, user] = await Promise.all([
-    getI18n(),
-    getDonation(donationId),
-    getCurrentUser(),
-  ]);
+  const [{ t, f, locale }, donation, user] = await Promise.all([getI18n(), getDonation(donationId), getCurrentUser()]);
   if (!donation) notFound();
   // Removed by an admin, or the donor is suspended: only the donor and admins can still open it.
   if (isHiddenFrom(donation, user)) notFound();
@@ -84,14 +80,24 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
       <nav aria-label={t.donation.breadcrumb}>
         <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <li>
-            <Link href="/donations" className="hover:text-primary hover:underline">{t.nav.browseFood}</Link>
+            <Link href="/donations" className="hover:text-primary hover:underline">
+              {t.nav.browseFood}
+            </Link>
           </li>
-          <li aria-hidden><ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" /></li>
+          <li aria-hidden>
+            <ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+          </li>
           <li>
-            <Link href={`/donations?foodType=${d.foodType}`} className="hover:text-primary hover:underline">{f.food(d.foodType)}</Link>
+            <Link href={`/donations?foodType=${d.foodType}`} className="hover:text-primary hover:underline">
+              {f.food(d.foodType)}
+            </Link>
           </li>
-          <li aria-hidden><ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" /></li>
-          <li aria-current="page" className="font-medium text-ink">{fmt(t.donation.idLabel, { id: d.id })}</li>
+          <li aria-hidden>
+            <ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+          </li>
+          <li aria-current="page" className="font-medium text-ink">
+            {fmt(t.donation.idLabel, { id: d.id })}
+          </li>
         </ol>
       </nav>
 
@@ -109,8 +115,12 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
               priority
             />
             <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
-              <span className="rounded-full bg-white/95"><StatusBadge status={d.status} /></span>
-              <span className="glass rounded-full px-3 py-0.5 text-xs font-semibold text-primary">{f.food(d.foodType)}</span>
+              <span className="rounded-full bg-white/95">
+                <StatusBadge status={d.status} />
+              </span>
+              <span className="glass rounded-full px-3 py-0.5 text-xs font-semibold text-primary">
+                {f.food(d.foodType)}
+              </span>
             </div>
           </div>
 
@@ -123,8 +133,13 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
           </dl>
 
           <section aria-labelledby="about-title" className={`${card} p-6 max-lg:order-5 sm:p-8`}>
-            <h2 id="about-title" className="text-xl font-semibold text-ink">{t.donation.aboutTitle}</h2>
-            <p dir="auto" className="mt-3 whitespace-pre-line text-lg leading-relaxed text-ink/85 rtl:text-right ltr:text-left">
+            <h2 id="about-title" className="text-xl font-semibold text-ink">
+              {t.donation.aboutTitle}
+            </h2>
+            <p
+              dir="auto"
+              className="mt-3 text-lg leading-relaxed whitespace-pre-line text-ink/85 ltr:text-left rtl:text-right"
+            >
               {d.description}
             </p>
             {d.notes && (
@@ -132,7 +147,9 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
                 <StickyNote className="mt-0.5 h-5 w-5 shrink-0 text-accent-ink" aria-hidden />
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-ink">{t.donation.notesTitle}</h3>
-                  <p dir="auto" className="mt-1 whitespace-pre-line text-muted rtl:text-right ltr:text-left">{d.notes}</p>
+                  <p dir="auto" className="mt-1 whitespace-pre-line text-muted ltr:text-left rtl:text-right">
+                    {d.notes}
+                  </p>
                 </div>
               </div>
             )}
@@ -143,7 +160,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
         <aside className="flex flex-col gap-5 max-lg:contents">
           <div className={`${card} p-6 max-lg:order-2`}>
             <div className="flex items-center justify-between gap-2 text-xs text-muted">
-              <span className="font-semibold uppercase tracking-[0.08em]">{fmt(t.donation.idLabel, { id: d.id })}</span>
+              <span className="font-semibold tracking-[0.08em] uppercase">{fmt(t.donation.idLabel, { id: d.id })}</span>
               <span>{fmt(t.donation.postedAgo, { ago: f.timeAgo(d.createdAt, now) })}</span>
             </div>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">{title}</h1>
@@ -172,11 +189,19 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
           <div className={`${card} p-5 max-lg:order-6`}>
             <p className={eyebrow}>{t.donation.donatedBy}</p>
             <div className="mt-3 flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-lg font-bold text-mint" aria-hidden>
+              <span
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-lg font-bold text-mint"
+                aria-hidden
+              >
                 {d.donor.name.trim().charAt(0).toUpperCase()}
               </span>
               <div className="min-w-0">
-                <p dir="auto" className="truncate font-heading text-lg font-semibold text-ink rtl:text-right ltr:text-left">{d.donor.name}</p>
+                <p
+                  dir="auto"
+                  className="truncate font-heading text-lg font-semibold text-ink ltr:text-left rtl:text-right"
+                >
+                  {d.donor.name}
+                </p>
                 <p className="flex items-center gap-1 text-sm text-muted">
                   {d.donor.ratingCount > 0 ? (
                     <>
@@ -251,7 +276,7 @@ function Fact({
 }) {
   return (
     <div className="bg-white p-5">
-      <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+      <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
         <Icon className="h-4 w-4" aria-hidden />
         {label}
       </dt>
@@ -275,19 +300,28 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
       // design: the dark "owner controls" card
       <div className="space-y-4 rounded-[20px] bg-primary p-5 text-white shadow-lift">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-mint">{t.donation.ownerControls}</p>
-          <span className="rounded-full bg-white/95"><StatusBadge status={donation.status} /></span>
+          <p className="text-xs font-semibold tracking-[0.08em] text-mint uppercase">{t.donation.ownerControls}</p>
+          <span className="rounded-full bg-white/95">
+            <StatusBadge status={donation.status} />
+          </span>
         </div>
         {active && (
           <div className="rounded-2xl bg-white/10 p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/70">{t.donation.reservedBy}</p>
-              <span className="rounded-full bg-white/95"><StatusBadge status={active.status} /></span>
+              <p className="text-xs font-semibold tracking-wider text-white/70 uppercase">{t.donation.reservedBy}</p>
+              <span className="rounded-full bg-white/95">
+                <StatusBadge status={active.status} />
+              </span>
             </div>
-            <p dir="auto" className="mt-2 font-heading text-lg font-semibold rtl:text-right ltr:text-left">{active.receiver.name}</p>
+            <p dir="auto" className="mt-2 font-heading text-lg font-semibold ltr:text-left rtl:text-right">
+              {active.receiver.name}
+            </p>
             <p className="mt-1 text-sm">
               {canSeePhone(active.status) && active.receiver.phone ? (
-                <a href={`tel:${active.receiver.phone}`} className="inline-flex items-center gap-1.5 font-medium text-mint hover:underline">
+                <a
+                  href={`tel:${active.receiver.phone}`}
+                  className="inline-flex items-center gap-1.5 font-medium text-mint hover:underline"
+                >
                   <Phone className="h-4 w-4" aria-hidden />
                   <span dir="ltr">{active.receiver.phone}</span>
                 </a>
@@ -302,7 +336,10 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
           </div>
         )}
         {canEdit && !active && (
-          <Link href={`/donations/${donation.id}/edit`} className={button("primary", "md", "w-full bg-white! text-primary! hover:bg-mint!")}>
+          <Link
+            href={`/donations/${donation.id}/edit`}
+            className={button("primary", "md", "w-full bg-white! text-primary! hover:bg-mint!")}
+          >
             <Pencil className="h-4 w-4" aria-hidden />
             {t.donation.edit}
           </Link>
@@ -387,7 +424,9 @@ function ReserveCard({ title, free, children }: { title: string; free: string; c
     <div className={`${card} p-5`}>
       <div className="mb-4 flex items-center justify-between gap-2">
         <p className="font-semibold text-ink">{title}</p>
-        <span className="rounded-full border border-mint bg-mint/40 px-2.5 py-0.5 text-xs font-semibold text-mint-ink">{free}</span>
+        <span className="rounded-full border border-mint bg-mint/40 px-2.5 py-0.5 text-xs font-semibold text-mint-ink">
+          {free}
+        </span>
       </div>
       {children}
     </div>

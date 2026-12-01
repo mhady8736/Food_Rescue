@@ -5,7 +5,9 @@ import { inputClass } from "@/components/form-styles";
 export function CodeInput({ id, label, describedBy }: { id: string; label: string; describedBy?: string }) {
   return (
     <>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-ink">
+        {label}
+      </label>
       <input
         id={id}
         name="code"

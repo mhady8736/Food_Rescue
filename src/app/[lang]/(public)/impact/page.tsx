@@ -35,11 +35,21 @@ export default async function ImpactPage() {
   return (
     <main className="flex-1 pb-16">
       {/* dark header over a faint photo */}
-      <section className="relative isolate overflow-hidden bg-primary pb-24 pt-14 sm:pt-16">
-        <Image src="/images/receivers-kitchen.webp" alt="" fill sizes="100vw" preload className="-z-20 object-cover opacity-25" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l" />
+      <section className="relative isolate overflow-hidden bg-primary pt-14 pb-24 sm:pt-16">
+        <Image
+          src="/images/receivers-kitchen.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          preload
+          className="-z-20 object-cover opacity-25"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l"
+        />
         <Container>
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
+          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-widest text-mint uppercase">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint motion-reduce:animate-none" aria-hidden />
             {t.impact.eyebrow}
           </p>
@@ -85,7 +95,12 @@ async function Impact() {
   const totalDonations = byFood.reduce((sum, d) => sum + d.count, 0);
 
   const kpis = [
-    { label: t.impact.completedPickups, value: data.completedPickups, icon: PackageCheck, text: t.impact.completedText },
+    {
+      label: t.impact.completedPickups,
+      value: data.completedPickups,
+      icon: PackageCheck,
+      text: t.impact.completedText,
+    },
     { label: t.impact.activeDonors, value: data.activeDonors, icon: HandHeart, text: t.impact.donorsText },
     { label: t.impact.activeReceivers, value: data.activeReceivers, icon: Users, text: t.impact.receiversText },
   ];
@@ -100,10 +115,15 @@ async function Impact() {
               <div className="flex items-start justify-between gap-3">
                 {/* dt then dd, side by side in the HTML (screen readers read "label: number") */}
                 <dl className="flex flex-col-reverse">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{label}</dt>
-                  <dd className="mb-1 font-heading text-5xl font-semibold tracking-tight text-ink">{f.number(value)}</dd>
+                  <dt className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">{label}</dt>
+                  <dd className="mb-1 font-heading text-5xl font-semibold tracking-tight text-ink">
+                    {f.number(value)}
+                  </dd>
                 </dl>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint/60 text-mint-ink" aria-hidden>
+                <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint/60 text-mint-ink"
+                  aria-hidden
+                >
                   <Icon className="h-5 w-5" />
                 </span>
               </div>
@@ -116,11 +136,13 @@ async function Impact() {
 
       {/* Quantity rescued, one card per unit */}
       <section className="mt-12" aria-labelledby="rescued-title">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-high/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-secondary">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-high/70 px-3 py-1 text-xs font-semibold tracking-[0.08em] text-secondary uppercase">
           <Scale className="h-3.5 w-3.5" aria-hidden />
           {t.impact.unitsEyebrow}
         </p>
-        <h2 id="rescued-title" className="mt-3 text-3xl font-semibold tracking-tight text-ink">{t.impact.rescuedTitle}</h2>
+        <h2 id="rescued-title" className="mt-3 text-3xl font-semibold tracking-tight text-ink">
+          {t.impact.rescuedTitle}
+        </h2>
         <p className="mt-2 max-w-2xl text-muted">{t.impact.rescuedText}</p>
         {data.rescuedByUnit.length === 0 ? (
           <p className={empty}>{t.impact.rescuedEmpty}</p>
@@ -131,10 +153,15 @@ async function Impact() {
               return (
                 <li key={r.unit} className={`${cardBase} p-5`}>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary" aria-hidden>
+                    <span
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-primary"
+                      aria-hidden
+                    >
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="rounded-full bg-mint/50 px-2.5 py-0.5 text-[11px] font-semibold text-mint-ink">{f.unitName(r.unit)}</span>
+                    <span className="rounded-full bg-mint/50 px-2.5 py-0.5 text-[11px] font-semibold text-mint-ink">
+                      {f.unitName(r.unit)}
+                    </span>
                   </div>
                   <p className="mt-4 font-heading text-2xl font-semibold text-ink">{f.quantity(r.quantity, r.unit)}</p>
                   <p className="mt-1 text-xs text-muted">{plural(locale, t.impact.fromPickups, r.pickups)}</p>
@@ -150,8 +177,12 @@ async function Impact() {
         {/* Donations by food type */}
         <figure className={`lg:col-span-7 ${card}`} aria-labelledby="by-food-title">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h2 id="by-food-title" className="text-xl font-semibold text-ink">{t.impact.byFoodTitle}</h2>
-            <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted">{t.impact.allTime}</span>
+            <h2 id="by-food-title" className="text-xl font-semibold text-ink">
+              {t.impact.byFoodTitle}
+            </h2>
+            <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted">
+              {t.impact.allTime}
+            </span>
           </div>
           {byFood.length === 0 ? (
             <p className={empty}>{t.impact.byFoodEmpty}</p>
@@ -167,11 +198,17 @@ async function Impact() {
               <table className="sr-only">
                 <caption>{t.impact.byFoodTitle}</caption>
                 <thead>
-                  <tr><th scope="col">{t.impact.tableFood}</th><th scope="col">{t.impact.tableCount}</th></tr>
+                  <tr>
+                    <th scope="col">{t.impact.tableFood}</th>
+                    <th scope="col">{t.impact.tableCount}</th>
+                  </tr>
                 </thead>
                 <tbody>
                   {byFood.map((d) => (
-                    <tr key={d.foodType}><td>{d.label}</td><td>{f.number(d.count)}</td></tr>
+                    <tr key={d.foodType}>
+                      <td>{d.label}</td>
+                      <td>{f.number(d.count)}</td>
+                    </tr>
                   ))}
                 </tbody>
               </table>
@@ -182,8 +219,12 @@ async function Impact() {
         {/* Pickups per day */}
         <figure className={`lg:col-span-5 ${card}`} aria-labelledby="per-day-title">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h2 id="per-day-title" className="text-xl font-semibold text-ink">{t.impact.perDayTitle}</h2>
-            <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted">{t.impact.last30}</span>
+            <h2 id="per-day-title" className="text-xl font-semibold text-ink">
+              {t.impact.perDayTitle}
+            </h2>
+            <span className="rounded-full bg-surface px-3 py-1 text-xs font-semibold text-muted">
+              {t.impact.last30}
+            </span>
           </div>
           {last30 === 0 ? (
             <p className={empty}>{t.impact.perDayEmpty}</p>
@@ -199,11 +240,17 @@ async function Impact() {
               <table className="sr-only">
                 <caption>{t.impact.perDayTitle}</caption>
                 <thead>
-                  <tr><th scope="col">{t.impact.tableDay}</th><th scope="col">{t.impact.tableCount}</th></tr>
+                  <tr>
+                    <th scope="col">{t.impact.tableDay}</th>
+                    <th scope="col">{t.impact.tableCount}</th>
+                  </tr>
                 </thead>
                 <tbody>
                   {perDay.map((d) => (
-                    <tr key={d.date}><td>{f.day(d.date, "long")}</td><td>{f.number(d.count)}</td></tr>
+                    <tr key={d.date}>
+                      <td>{f.day(d.date, "long")}</td>
+                      <td>{f.number(d.count)}</td>
+                    </tr>
                   ))}
                 </tbody>
               </table>
@@ -211,7 +258,6 @@ async function Impact() {
           )}
         </figure>
       </div>
-
     </>
   );
 }

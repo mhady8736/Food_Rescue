@@ -25,9 +25,14 @@ export function Logo({ name, sub, tone = "dark" }: { name: string; sub?: string;
       {/* on the dark footer the tile is a lighter green so it doesn't disappear */}
       <LogoMark tile={light ? "#1a4331" : "#012d1d"} className="h-10 w-10" />
       <span className="flex flex-col leading-tight">
-        <span className={`font-heading text-lg font-semibold tracking-tight ${light ? "text-white" : "text-primary"}`}>{name}</span>
+        <span className={`font-heading text-lg font-semibold tracking-tight ${light ? "text-white" : "text-primary"}`}>
+          {name}
+        </span>
         {sub && (
-          <span lang={/[؀-ۿ]/.test(sub) ? "ar" : "en"} className={`text-[11px] font-medium ${light ? "text-white/60" : "text-muted"}`}>
+          <span
+            lang={/[؀-ۿ]/.test(sub) ? "ar" : "en"}
+            className={`text-[11px] font-medium ${light ? "text-white/60" : "text-muted"}`}
+          >
             {sub}
           </span>
         )}

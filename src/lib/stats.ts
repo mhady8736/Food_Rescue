@@ -70,10 +70,7 @@ export async function getDonorDashboard(donor: Actor, now = new Date()) {
  * With a location: "near me" = available within NEARBY_KM, and the 6 nearest donations.
  * Without: all available donations, and the 6 that expire first (no distance).
  */
-export async function getReceiverDashboard(
-  receiver: Actor,
-  location: { lat: number; lng: number } | null,
-) {
+export async function getReceiverDashboard(receiver: Actor, location: { lat: number; lng: number } | null) {
   const [active, completedPickups, available] = await Promise.all([
     listMyReservations(receiver, ACTIVE_STATUSES),
     db.reservation.count({ where: { receiverId: receiver.id, status: "completed" } }),

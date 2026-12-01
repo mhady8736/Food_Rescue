@@ -40,10 +40,7 @@ export function validate<T extends z.ZodType>(schema: T, value: unknown): z.infe
 }
 
 /** Parse a JSON request body with a zod schema. Throws a 400 ApiError if invalid. */
-export async function parseBody<T extends z.ZodType>(
-  request: Request,
-  schema: T,
-): Promise<z.infer<T>> {
+export async function parseBody<T extends z.ZodType>(request: Request, schema: T): Promise<z.infer<T>> {
   let body: unknown;
   try {
     body = await request.json();
@@ -73,9 +70,7 @@ export function parseId(raw: string): number {
  * Wrap a route handler so any ApiError becomes a JSON error response,
  * and any unexpected error becomes a generic 500 (details only in the server log).
  */
-export function handle<Args extends unknown[]>(
-  fn: (...args: Args) => Promise<Response>,
-) {
+export function handle<Args extends unknown[]>(fn: (...args: Args) => Promise<Response>) {
   return async (...args: Args): Promise<Response> => {
     try {
       return await fn(...args);

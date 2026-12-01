@@ -82,19 +82,30 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   if (!user) redirect("/login");
 
   const intro =
-    user.role === "donor" ? t.dashboard.donorIntro : user.role === "receiver" ? t.dashboard.receiverIntro : t.adminDash.intro;
+    user.role === "donor"
+      ? t.dashboard.donorIntro
+      : user.role === "receiver"
+        ? t.dashboard.receiverIntro
+        : t.adminDash.intro;
   const { f } = await getI18n();
   const now = new Date();
   // Greeting by the hour in Cairo (the app's time zone).
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: APP_TIME_ZONE }).format(now));
-  const greeting = hour >= 5 && hour < 12 ? t.dashboard.greeting.morning : hour >= 12 && hour < 17 ? t.dashboard.greeting.afternoon : t.dashboard.greeting.evening;
+  const hour = Number(
+    new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: APP_TIME_ZONE }).format(now),
+  );
+  const greeting =
+    hour >= 5 && hour < 12
+      ? t.dashboard.greeting.morning
+      : hour >= 12 && hour < 17
+        ? t.dashboard.greeting.afternoon
+        : t.dashboard.greeting.evening;
 
   return (
     <>
       <Container className="pt-8 sm:pt-10">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-muted uppercase">
               <CalendarDays className="h-4 w-4" aria-hidden />
               {f.day(cairoDay(now), "long")} · {t.dashboard.title}
             </p>
@@ -126,9 +137,14 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
 function SectionHead({ title, link, id }: { title: string; link?: { href: string; label: string }; id?: string }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id={id} className={sectionTitle}>{title}</h2>
+      <h2 id={id} className={sectionTitle}>
+        {title}
+      </h2>
       {link && (
-        <Link href={link.href} className="inline-flex items-center gap-1 text-sm font-semibold text-forest hover:underline">
+        <Link
+          href={link.href}
+          className="inline-flex items-center gap-1 text-sm font-semibold text-forest hover:underline"
+        >
           {noArrow(link.label)}
           <Forward />
         </Link>
@@ -165,14 +181,20 @@ function DashStat({
       <span
         aria-hidden
         className={`absolute -inset-e-6 -top-6 flex h-24 w-24 items-end justify-start rounded-full p-6 ${
-          dark ? "bg-white/10 text-mint" : tone === "amber" ? "bg-accent-soft/60 text-accent-ink" : "bg-mint/50 text-mint-ink"
+          dark
+            ? "bg-white/10 text-mint"
+            : tone === "amber"
+              ? "bg-accent-soft/60 text-accent-ink"
+              : "bg-mint/50 text-mint-ink"
         }`}
       >
         <Icon className="h-5 w-5" />
       </span>
       <dl className="flex flex-col">
         <dt className={`pe-16 text-sm ${dark ? "text-white/70" : "text-muted"}`}>{label}</dt>
-        <dd className={`mt-6 font-heading text-4xl font-semibold tracking-tight ${dark ? "text-white" : "text-ink"}`}>{value}</dd>
+        <dd className={`mt-6 font-heading text-4xl font-semibold tracking-tight ${dark ? "text-white" : "text-ink"}`}>
+          {value}
+        </dd>
         {note && <dd className="mt-1.5 text-xs">{note}</dd>}
       </dl>
     </div>
@@ -196,25 +218,33 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
           label={t.dashboard.stats.activeDonations}
           value={f.number(data.activeDonations)}
           icon={Store}
-          note={expiringSoon > 0 && (
-            <span className="inline-flex items-center gap-1 font-medium text-danger">
-              <span className="h-1.5 w-1.5 rounded-full bg-danger" aria-hidden />
-              {plural(locale, t.dashboard.expiringSoon, expiringSoon)}
-            </span>
-          )}
+          note={
+            expiringSoon > 0 && (
+              <span className="inline-flex items-center gap-1 font-medium text-danger">
+                <span className="h-1.5 w-1.5 rounded-full bg-danger" aria-hidden />
+                {plural(locale, t.dashboard.expiringSoon, expiringSoon)}
+              </span>
+            )
+          }
         />
-        <DashStat label={t.dashboard.stats.completedPickups} value={f.number(data.completedPickups)} icon={PackageCheck} />
+        <DashStat
+          label={t.dashboard.stats.completedPickups}
+          value={f.number(data.completedPickups)}
+          icon={PackageCheck}
+        />
         <DashStat
           label={t.dashboard.stats.waitingConfirm}
           value={f.number(data.waitingConfirm)}
           icon={BellRing}
           tone="amber"
           highlight={data.waitingConfirm > 0}
-          note={data.waitingConfirm > 0 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent-ink">
-              {t.dashboard.needsAction}
-            </span>
-          )}
+          note={
+            data.waitingConfirm > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-accent-ink">
+                {t.dashboard.needsAction}
+              </span>
+            )
+          }
         />
         <DashStat
           label={t.dashboard.rating}
@@ -232,7 +262,9 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
           }
           note={
             <span className="text-muted">
-              {user.ratingCount > 0 ? plural(locale, t.dashboard.ratingBasedOn, user.ratingCount) : t.dashboard.noRatingYet}
+              {user.ratingCount > 0
+                ? plural(locale, t.dashboard.ratingBasedOn, user.ratingCount)
+                : t.dashboard.noRatingYet}
             </span>
           }
         />
@@ -246,7 +278,10 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
               <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
               {plural(locale, t.dashboard.pendingTitle, data.pending.length)}
             </h2>
-            <Link href="/reservations" className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary">
+            <Link
+              href="/reservations"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary"
+            >
               {noArrow(t.dashboard.manageReservations)}
               <Forward />
             </Link>
@@ -261,7 +296,10 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
                   </p>
                   <span className="shrink-0 text-xs text-muted">{f.timeAgo(r.reservedAt, now)}</span>
                 </div>
-                <Link href={`/donations/${r.donation.id}`} className="text-sm text-muted hover:text-primary hover:underline">
+                <Link
+                  href={`/donations/${r.donation.id}`}
+                  className="text-sm text-muted hover:text-primary hover:underline"
+                >
                   {f.quantityOf(r.donation.quantity, r.donation.unit, r.donation.foodType)}
                 </Link>
                 <p className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm">
@@ -279,10 +317,14 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         {/* pickups per day */}
         <section aria-labelledby="chart-title" className={`p-5 sm:p-6 ${card}`}>
-          <h2 id="chart-title" className="text-lg font-semibold text-ink">{t.dashboard.chartTitle}</h2>
+          <h2 id="chart-title" className="text-lg font-semibold text-ink">
+            {t.dashboard.chartTitle}
+          </h2>
           <p className="text-sm text-muted">{t.dashboard.chartText}</p>
           {last30 === 0 ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-forest/20 bg-cream px-6 py-12 text-center text-sm text-muted">{t.impact.perDayEmpty}</p>
+            <p className="mt-4 rounded-2xl border border-dashed border-forest/20 bg-cream px-6 py-12 text-center text-sm text-muted">
+              {t.impact.perDayEmpty}
+            </p>
           ) : (
             <>
               <p className="mt-4 inline-flex rounded-2xl bg-surface px-4 py-2 text-sm">
@@ -296,21 +338,33 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
           <table className="sr-only">
             <caption>{t.dashboard.chartTitle}</caption>
             <thead>
-              <tr><th scope="col">{t.impact.tableDay}</th><th scope="col">{t.impact.tableCount}</th></tr>
+              <tr>
+                <th scope="col">{t.impact.tableDay}</th>
+                <th scope="col">{t.impact.tableCount}</th>
+              </tr>
             </thead>
             <tbody>
               {data.pickupsPerDay.map((d) => (
-                <tr key={d.date}><td>{f.day(d.date, "long")}</td><td>{f.number(d.count)}</td></tr>
+                <tr key={d.date}>
+                  <td>{f.day(d.date, "long")}</td>
+                  <td>{f.number(d.count)}</td>
+                </tr>
               ))}
             </tbody>
           </table>
         </section>
 
         {/* rescued so far, one line per unit */}
-        <section aria-labelledby="impact-title" className="relative overflow-hidden rounded-[20px] bg-primary p-6 text-white shadow-lift">
+        <section
+          aria-labelledby="impact-title"
+          className="relative overflow-hidden rounded-[20px] bg-primary p-6 text-white shadow-lift"
+        >
           <div aria-hidden className="absolute -inset-e-16 -top-16 h-48 w-48 rounded-full bg-forest" />
           <div className="relative">
-            <h2 id="impact-title" className="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-mint">
+            <h2
+              id="impact-title"
+              className="flex items-center justify-between text-xs font-semibold tracking-widest text-mint uppercase"
+            >
               {t.dashboard.impactTitle}
               <Leaf className="h-5 w-5" aria-hidden />
             </h2>
@@ -336,7 +390,9 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
       {/* my donations, with status tabs */}
       <section aria-labelledby="mine-title" className={`mt-8 p-5 sm:p-6 ${card}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="mine-title" className="text-lg font-semibold text-ink">{t.dashboard.myDonations}</h2>
+          <h2 id="mine-title" className="text-lg font-semibold text-ink">
+            {t.dashboard.myDonations}
+          </h2>
           {data.donations.length > 0 && (
             <nav aria-label={t.dashboard.tabsLabel} className="-mx-1 overflow-x-auto px-1">
               <ul className="flex gap-1 rounded-full bg-surface p-1">
@@ -349,7 +405,7 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
                         href={key ? `/dashboard?tab=${key}` : "/dashboard"}
                         scroll={false}
                         aria-current={on ? "page" : undefined}
-                        className={`inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "bg-white text-primary shadow-sm" : "text-muted hover:text-primary"}`}
+                        className={`inline-flex rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${on ? "bg-white text-primary shadow-sm" : "text-muted hover:text-primary"}`}
                       >
                         {key ? f.status(key) : t.dashboard.tabAll} ({f.number(n)})
                       </Link>
@@ -375,25 +431,44 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
             }
           />
         ) : shown.length === 0 ? (
-          <p className="mt-6 rounded-2xl bg-surface px-4 py-8 text-center text-sm text-muted">{t.dashboard.noneInTab}</p>
+          <p className="mt-6 rounded-2xl bg-surface px-4 py-8 text-center text-sm text-muted">
+            {t.dashboard.noneInTab}
+          </p>
         ) : (
           <ul className="mt-5 flex flex-col gap-3">
             {shown.map((d) => (
-              <li key={d.id} className="relative flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-3 transition-colors hover:bg-surface-high sm:flex-nowrap">
-                <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-16 w-16 shrink-0 rounded-xl" iconClass="text-2xl" size="thumb" />
+              <li
+                key={d.id}
+                className="relative flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-3 transition-colors hover:bg-surface-high sm:flex-nowrap"
+              >
+                <DonationPhoto
+                  imageFile={d.imageFile}
+                  foodType={d.foodType}
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-xl"
+                  iconClass="text-2xl"
+                  size="thumb"
+                />
                 <div className="min-w-0 flex-1">
                   {/* the title link covers the whole row (after:absolute); the edit button sits above it */}
-                  <Link href={`/donations/${d.id}`} className="font-semibold text-ink after:absolute after:inset-0 after:rounded-2xl hover:text-secondary">
+                  <Link
+                    href={`/donations/${d.id}`}
+                    className="font-semibold text-ink after:absolute after:inset-0 after:rounded-2xl hover:text-secondary"
+                  >
                     {f.quantity(d.quantity, d.unit)} · {f.food(d.foodType)}
                   </Link>
-                  <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted rtl:text-right ltr:text-left">{d.description}</p>
+                  <p dir="auto" className="mt-0.5 line-clamp-1 text-sm text-muted ltr:text-left rtl:text-right">
+                    {d.description}
+                  </p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
                       {f.pickupWindow(d.pickupStart, d.pickupEnd)}
                     </span>
                     {d.status === "available" && (
-                      <span className={`inline-flex items-center gap-1 ${expiresSoon(d.expiryTime, now) ? "font-semibold text-danger" : ""}`}>
+                      <span
+                        className={`inline-flex items-center gap-1 ${expiresSoon(d.expiryTime, now) ? "font-semibold text-danger" : ""}`}
+                      >
                         <Timer className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         {f.expiresIn(d.expiryTime, now)}
                       </span>
@@ -474,7 +549,11 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
             )
           }
         />
-        <DashStat label={t.dashboard.stats.completedPickups} value={f.number(data.completedPickups)} icon={PackageCheck} />
+        <DashStat
+          label={t.dashboard.stats.completedPickups}
+          value={f.number(data.completedPickups)}
+          icon={PackageCheck}
+        />
         <DashStat
           label={location ? fmt(t.dashboard.stats.nearYou, { km: NEARBY_KM }) : t.dashboard.stats.availableNow}
           value={f.number(data.nearbyCount)}
@@ -491,26 +570,47 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
           link={data.active.length > 0 ? { href: "/reservations", label: t.dashboard.viewReservations } : undefined}
         />
         {data.active.length === 0 ? (
-          <EmptyState className="mt-4" icon={CalendarCheck} title={t.dashboard.noReservationsTitle} text={t.dashboard.noReservationsText} />
+          <EmptyState
+            className="mt-4"
+            icon={CalendarCheck}
+            title={t.dashboard.noReservationsTitle}
+            text={t.dashboard.noReservationsText}
+          />
         ) : (
           <ul className="mt-4 grid gap-4 lg:grid-cols-2">
             {data.active.map((r) => {
-              const steps = [t.dashboard.progress.reserved, t.dashboard.progress.confirmed, t.dashboard.progress.pickedUp];
+              const steps = [
+                t.dashboard.progress.reserved,
+                t.dashboard.progress.confirmed,
+                t.dashboard.progress.pickedUp,
+              ];
               const reached = r.status === "confirmed" ? 2 : 1; // completed ones are not "active"
               return (
                 <li key={r.id} className={`flex flex-col gap-4 p-5 ${card}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint font-heading font-bold text-mint-ink" aria-hidden>
+                      <span
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mint font-heading font-bold text-mint-ink"
+                        aria-hidden
+                      >
                         {r.otherPerson.name.trim().charAt(0).toUpperCase()}
                       </span>
-                      <p className="min-w-0 truncate font-semibold text-ink"><bdi>{r.otherPerson.name}</bdi></p>
+                      <p className="min-w-0 truncate font-semibold text-ink">
+                        <bdi>{r.otherPerson.name}</bdi>
+                      </p>
                     </div>
                     <StatusBadge status={r.status} />
                   </div>
 
                   <Link href={`/donations/${r.donation.id}`} className="group flex gap-3 rounded-2xl bg-surface p-3">
-                    <DonationPhoto imageFile={r.donation.imageFile} foodType={r.donation.foodType} alt="" className="h-14 w-14 shrink-0 rounded-xl" iconClass="text-2xl" size="thumb" />
+                    <DonationPhoto
+                      imageFile={r.donation.imageFile}
+                      foodType={r.donation.foodType}
+                      alt=""
+                      className="h-14 w-14 shrink-0 rounded-xl"
+                      iconClass="text-2xl"
+                      size="thumb"
+                    />
                     <div className="min-w-0">
                       <p className="font-semibold text-ink group-hover:text-secondary">
                         {f.quantityOf(r.donation.quantity, r.donation.unit, r.donation.foodType)}
@@ -524,12 +624,18 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
 
                   {/* progress: reserved -> confirmed -> picked up */}
                   <div>
-                    <p className="sr-only">{t.dashboard.progressLabel}: {steps[reached - 1]}</p>
+                    <p className="sr-only">
+                      {t.dashboard.progressLabel}: {steps[reached - 1]}
+                    </p>
                     <ol aria-hidden className="grid grid-cols-3 gap-2">
                       {steps.map((label, i) => (
                         <li key={label}>
-                          <span className={`block h-1.5 rounded-full ${i < reached ? "bg-secondary" : i === reached ? "bg-accent" : "bg-surface-high"}`} />
-                          <span className={`mt-1.5 flex items-center gap-1 text-xs ${i < reached ? "font-medium text-secondary" : "text-muted"}`}>
+                          <span
+                            className={`block h-1.5 rounded-full ${i < reached ? "bg-secondary" : i === reached ? "bg-accent" : "bg-surface-high"}`}
+                          />
+                          <span
+                            className={`mt-1.5 flex items-center gap-1 text-xs ${i < reached ? "font-medium text-secondary" : "text-muted"}`}
+                          >
                             {i < reached && <Check className="h-3 w-3" strokeWidth={3} />}
                             {label}
                           </span>
@@ -637,7 +743,9 @@ async function WeekTrend({ week, dark = false }: { week: Week; dark?: boolean })
   }
   return (
     <span className="flex flex-col gap-0.5">
-      <span className={dark ? "text-white/80" : "text-ink"}>{fmt(t.adminDash.lastWeek, { count: f.number(current) })}</span>
+      <span className={dark ? "text-white/80" : "text-ink"}>
+        {fmt(t.adminDash.lastWeek, { count: f.number(current) })}
+      </span>
       <span className={`inline-flex items-center gap-1 font-semibold ${tone}`}>
         <Icon className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" aria-hidden />
         {text}
@@ -676,16 +784,29 @@ async function AdminView() {
   const statusMax = Math.max(1, ...STATUS_ORDER.map((s) => a.donations.byStatus[s] ?? 0));
 
   const attention = [
-    { label: t.adminDash.pendingRes, value: a.reservations.byStatus.pending ?? 0, icon: Hourglass, href: "/admin?tab=donations&status=reserved" },
+    {
+      label: t.adminDash.pendingRes,
+      value: a.reservations.byStatus.pending ?? 0,
+      icon: Hourglass,
+      href: "/admin?tab=donations&status=reserved",
+    },
     { label: t.adminDash.unverified, value: a.users.unverified, icon: MailWarning, href: "/admin?tab=users" },
     { label: t.adminDash.suspended, value: a.users.suspended, icon: UserX, href: "/admin?tab=users" },
-    { label: t.adminDash.removed, value: a.donations.byStatus.removed ?? 0, icon: EyeOff, href: "/admin?tab=donations&status=removed" },
+    {
+      label: t.adminDash.removed,
+      value: a.donations.byStatus.removed ?? 0,
+      icon: EyeOff,
+      href: "/admin?tab=donations&status=removed",
+    },
   ];
 
   return (
     <div className="flex flex-col gap-8">
       {/* headline numbers */}
-      <section aria-label={t.adminDash.eyebrow} className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <section
+        aria-label={t.adminDash.eyebrow}
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
+      >
         <DashStat
           label={t.adminDash.kpi.users}
           value={f.number(a.users.total)}
@@ -704,8 +825,18 @@ async function AdminView() {
             </span>
           }
         />
-        <DashStat label={t.adminDash.kpi.donations} value={f.number(a.donations.total)} icon={Package} note={<WeekTrend week={a.donations.week} />} />
-        <DashStat label={t.adminDash.kpi.pickups} value={f.number(a.pickups.total)} icon={PackageCheck} note={<WeekTrend week={a.pickups.week} />} />
+        <DashStat
+          label={t.adminDash.kpi.donations}
+          value={f.number(a.donations.total)}
+          icon={Package}
+          note={<WeekTrend week={a.donations.week} />}
+        />
+        <DashStat
+          label={t.adminDash.kpi.pickups}
+          value={f.number(a.pickups.total)}
+          icon={PackageCheck}
+          note={<WeekTrend week={a.pickups.week} />}
+        />
         <DashStat
           label={t.adminDash.kpi.rate}
           value={rate === null ? "—" : `${f.number(Math.round(rate * 100))}%`}
@@ -715,13 +846,19 @@ async function AdminView() {
             <span className="flex flex-col gap-2">
               {rate !== null && (
                 <span aria-hidden className="block h-1.5 overflow-hidden rounded-full bg-surface-high">
-                  <span className="block h-full rounded-full bg-forest" style={{ width: `${Math.round(rate * 100)}%` }} />
+                  <span
+                    className="block h-full rounded-full bg-forest"
+                    style={{ width: `${Math.round(rate * 100)}%` }}
+                  />
                 </span>
               )}
               <span className="text-muted">
                 {rate === null
                   ? t.adminDash.rateNone
-                  : fmt(t.adminDash.rateNote, { completed: f.number(a.pickups.total), finished: f.number(a.reservations.finished) })}
+                  : fmt(t.adminDash.rateNote, {
+                      completed: f.number(a.pickups.total),
+                      finished: f.number(a.reservations.finished),
+                    })}
               </span>
             </span>
           }
@@ -730,7 +867,7 @@ async function AdminView() {
 
       {/* what needs a look */}
       <section aria-labelledby="attention-title">
-        <h2 id="attention-title" className="text-xs font-semibold uppercase tracking-widest text-muted">
+        <h2 id="attention-title" className="text-xs font-semibold tracking-widest text-muted uppercase">
           {t.adminDash.attentionTitle}
         </h2>
         <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -746,7 +883,9 @@ async function AdminView() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1 text-sm text-muted">{label}</span>
-                <span className={`font-heading text-2xl font-semibold ${value > 0 ? "text-accent-ink" : "text-ink"}`}>{f.number(value)}</span>
+                <span className={`font-heading text-2xl font-semibold ${value > 0 ? "text-accent-ink" : "text-ink"}`}>
+                  {f.number(value)}
+                </span>
               </Link>
             </li>
           ))}
@@ -758,7 +897,9 @@ async function AdminView() {
         <section aria-labelledby="activity-title" className={`${card} p-5 sm:p-6`}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="activity-title" className={sectionTitle}>{t.adminDash.activityTitle}</h2>
+              <h2 id="activity-title" className={sectionTitle}>
+                {t.adminDash.activityTitle}
+              </h2>
               <p className="mt-1 text-sm text-muted">{t.adminDash.activityText}</p>
             </div>
             <SeriesLegend
@@ -771,29 +912,33 @@ async function AdminView() {
           <div className="mt-5" aria-hidden>
             <TwoLinesChart data={activity} names={[t.adminDash.seriesDonations, t.adminDash.seriesPickups]} />
           </div>
-          <div className="sr-only"><table>
-            <caption>{t.adminDash.activityTitle}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t.adminDash.tableDay}</th>
-                <th scope="col">{t.adminDash.seriesDonations}</th>
-                <th scope="col">{t.adminDash.seriesPickups}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {a.perDay.map((d) => (
-                <tr key={d.date}>
-                  <td>{f.day(d.date, "long")}</td>
-                  <td>{f.number(d.donations)}</td>
-                  <td>{f.number(d.pickups)}</td>
+          <div className="sr-only">
+            <table>
+              <caption>{t.adminDash.activityTitle}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t.adminDash.tableDay}</th>
+                  <th scope="col">{t.adminDash.seriesDonations}</th>
+                  <th scope="col">{t.adminDash.seriesPickups}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table></div>
+              </thead>
+              <tbody>
+                {a.perDay.map((d) => (
+                  <tr key={d.date}>
+                    <td>{f.day(d.date, "long")}</td>
+                    <td>{f.number(d.donations)}</td>
+                    <td>{f.number(d.pickups)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section aria-labelledby="status-title" className={`${card} p-5 sm:p-6`}>
-          <h2 id="status-title" className={sectionTitle}>{t.adminDash.statusTitle}</h2>
+          <h2 id="status-title" className={sectionTitle}>
+            {t.adminDash.statusTitle}
+          </h2>
           <p className="mt-1 text-sm text-muted">{t.adminDash.statusText}</p>
           <ul className="mt-5 flex flex-col gap-4">
             {STATUS_ORDER.map((s) => {
@@ -820,7 +965,9 @@ async function AdminView() {
       {/* new accounts + most active donors */}
       <div className="grid gap-5 xl:grid-cols-2">
         <section aria-labelledby="signups-title" className={`${card} p-5 sm:p-6`}>
-          <h2 id="signups-title" className={sectionTitle}>{t.adminDash.signupsTitle}</h2>
+          <h2 id="signups-title" className={sectionTitle}>
+            {t.adminDash.signupsTitle}
+          </h2>
           <div className="mt-3">
             <SeriesLegend
               items={[
@@ -832,39 +979,49 @@ async function AdminView() {
           <div className="mt-5" aria-hidden>
             <StackedBarsChart data={signups} names={[t.adminDash.seriesDonors, t.adminDash.seriesReceivers]} />
           </div>
-          <div className="sr-only"><table>
-            <caption>{t.adminDash.signupsTitle}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t.adminDash.tableDay}</th>
-                <th scope="col">{t.adminDash.seriesDonors}</th>
-                <th scope="col">{t.adminDash.seriesReceivers}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {a.perDay.map((d) => (
-                <tr key={d.date}>
-                  <td>{f.day(d.date, "long")}</td>
-                  <td>{f.number(d.donors)}</td>
-                  <td>{f.number(d.receivers)}</td>
+          <div className="sr-only">
+            <table>
+              <caption>{t.adminDash.signupsTitle}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t.adminDash.tableDay}</th>
+                  <th scope="col">{t.adminDash.seriesDonors}</th>
+                  <th scope="col">{t.adminDash.seriesReceivers}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table></div>
+              </thead>
+              <tbody>
+                {a.perDay.map((d) => (
+                  <tr key={d.date}>
+                    <td>{f.day(d.date, "long")}</td>
+                    <td>{f.number(d.donors)}</td>
+                    <td>{f.number(d.receivers)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <section aria-labelledby="top-title" className={`${card} p-5 sm:p-6`}>
-          <h2 id="top-title" className={sectionTitle}>{t.adminDash.topTitle}</h2>
+          <h2 id="top-title" className={sectionTitle}>
+            {t.adminDash.topTitle}
+          </h2>
           <p className="mt-1 text-sm text-muted">{t.adminDash.topText}</p>
           {a.topDonors.length === 0 ? (
             <p className="mt-6 text-sm text-muted">{t.adminDash.topEmpty}</p>
           ) : (
             <table className="mt-4 w-full text-sm">
               <thead>
-                <tr className="border-b border-line text-xs uppercase tracking-wider text-muted">
-                  <th scope="col" className="py-2 text-start font-semibold">{t.adminDash.donorCol}</th>
-                  <th scope="col" className="py-2 text-end font-semibold">{t.adminDash.pickupsCol}</th>
-                  <th scope="col" className="py-2 text-end font-semibold">{t.adminDash.ratingCol}</th>
+                <tr className="border-b border-line text-xs tracking-wider text-muted uppercase">
+                  <th scope="col" className="py-2 text-start font-semibold">
+                    {t.adminDash.donorCol}
+                  </th>
+                  <th scope="col" className="py-2 text-end font-semibold">
+                    {t.adminDash.pickupsCol}
+                  </th>
+                  <th scope="col" className="py-2 text-end font-semibold">
+                    {t.adminDash.ratingCol}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -905,15 +1062,24 @@ async function AdminView() {
       {/* latest accounts + latest donations */}
       <div className="grid gap-5 xl:grid-cols-2">
         <section aria-labelledby="latest-users-title" className={`${card} p-5 sm:p-6`}>
-          <SectionHead id="latest-users-title" title={t.adminDash.latestUsersTitle} link={{ href: "/admin?tab=users", label: t.adminDash.viewAll }} />
+          <SectionHead
+            id="latest-users-title"
+            title={t.adminDash.latestUsersTitle}
+            link={{ href: "/admin?tab=users", label: t.adminDash.viewAll }}
+          />
           <ul className="mt-3 divide-y divide-line/60">
             {a.latestUsers.map((u) => (
               <li key={u.id} className="flex items-center gap-3 py-3">
-                <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-mint">
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-mint"
+                >
                   {[...u.name.trim()][0]?.toUpperCase() ?? "?"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-ink"><bdi>{u.name}</bdi></p>
+                  <p className="truncate text-sm font-medium text-ink">
+                    <bdi>{u.name}</bdi>
+                  </p>
                   <p className="truncate text-xs text-muted">
                     {t.roles[u.role as keyof typeof t.roles]} · {f.timeAgo(u.createdAt, now)}
                   </p>
@@ -941,7 +1107,10 @@ async function AdminView() {
             {a.latestDonations.map((d) => (
               <li key={d.id} className="flex items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
-                  <Link href={`/donations/${d.id}`} className="block truncate text-sm font-medium text-ink hover:text-forest hover:underline">
+                  <Link
+                    href={`/donations/${d.id}`}
+                    className="block truncate text-sm font-medium text-ink hover:text-forest hover:underline"
+                  >
                     {f.quantityOf(d.quantity, d.unit, d.foodType)}
                   </Link>
                   <p className="truncate text-xs text-muted">

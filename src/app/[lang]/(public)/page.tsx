@@ -45,26 +45,27 @@ export default async function Home() {
   return (
     <main className="flex-1">
       {/* ---------- Hero: full-width photo under a dark green veil */}
-      <section className="relative isolate flex min-h-150 items-center overflow-hidden pb-28 pt-20 sm:min-h-160 sm:pb-32">
-        <Image
-          src="/images/hero-bakery.webp"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
+      <section className="relative isolate flex min-h-150 items-center overflow-hidden pt-20 pb-28 sm:min-h-160 sm:pb-32">
+        <Image src="/images/hero-bakery.webp" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-primary via-primary/75 to-primary/50" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary/90 via-primary/60 to-transparent rtl:bg-linear-to-l" />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-linear-to-r from-primary/90 via-primary/60 to-transparent rtl:bg-linear-to-l"
+        />
 
         <Container className="flex flex-col items-start gap-6">
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-soft">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-accent-soft motion-reduce:animate-none" aria-hidden />
+          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.12em] text-accent-soft uppercase">
+            <span
+              className="h-2 w-2 animate-pulse rounded-full bg-accent-soft motion-reduce:animate-none"
+              aria-hidden
+            />
             {t.home.heroEyebrow}
           </p>
-          <h1 className="max-w-3xl text-[44px] font-bold leading-[1.08] tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl text-[44px] leading-[1.08] font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
             {titleLines.map((line, i) => (
-              <span key={i} className="block">{line}</span>
+              <span key={i} className="block">
+                {line}
+              </span>
             ))}
           </h1>
           <p className="max-w-2xl text-lg leading-relaxed text-white/80">{t.home.heroText}</p>
@@ -78,7 +79,10 @@ export default async function Home() {
           </div>
           <ul className="flex flex-wrap gap-2 pt-3">
             {t.home.heroPoints.map((point) => (
-              <li key={point} className="glass-dark inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-sm text-white">
+              <li
+                key={point}
+                className="glass-dark inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-sm text-white"
+              >
                 <CircleCheck className="h-4 w-4 text-accent-soft" aria-hidden />
                 {point}
               </li>
@@ -96,7 +100,7 @@ export default async function Home() {
       <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 py-20 sm:py-24">
         <Container>
           <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-high/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-secondary">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-surface-high/70 px-4 py-1.5 text-xs font-semibold tracking-[0.08em] text-secondary uppercase">
               <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden />
               {t.home.howEyebrow}
             </p>
@@ -116,7 +120,7 @@ export default async function Home() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover"
                   />
-                  <span className="glass absolute inset-s-3 top-3 rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <span className="glass absolute inset-s-3 top-3 rounded-full px-3 py-0.5 text-xs font-semibold tracking-wider text-primary uppercase">
                     {fmt(t.home.stepLabel, { n: `0${i + 1}` })}
                   </span>
                 </div>
@@ -143,7 +147,12 @@ export default async function Home() {
             points={t.home.donorsPoints}
             icons={[Timer, UserCheck, LayoutDashboard]}
             tone="mint"
-            cta={<Link href="/register" className={button("primary", "lg")}>{t.home.donorsCta}<Forward /></Link>}
+            cta={
+              <Link href="/register" className={button("primary", "lg")}>
+                {t.home.donorsCta}
+                <Forward />
+              </Link>
+            }
           />
           <Audience
             reverse
@@ -156,7 +165,12 @@ export default async function Home() {
             points={t.home.receiversPoints}
             icons={[Navigation, BellRing, Phone]}
             tone="amber"
-            cta={<Link href="/donations?view=map" className={button("accent", "lg")}>{t.home.receiversCta}<Forward /></Link>}
+            cta={
+              <Link href="/donations?view=map" className={button("accent", "lg")}>
+                {t.home.receiversCta}
+                <Forward />
+              </Link>
+            }
           />
         </Container>
       </section>
@@ -171,12 +185,17 @@ export default async function Home() {
         <Container>
           <div className="relative isolate overflow-hidden rounded-[28px] bg-primary px-6 py-14 text-center shadow-modal sm:px-12 sm:py-20">
             <div aria-hidden className="absolute -inset-e-24 -top-24 -z-10 h-80 w-80 rounded-full bg-forest blur-3xl" />
-            <div aria-hidden className="absolute -bottom-28 -inset-s-16 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
-            <p className="glass-dark mx-auto inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mint">
+            <div
+              aria-hidden
+              className="absolute -inset-s-16 -bottom-28 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+            />
+            <p className="glass-dark mx-auto inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.08em] text-mint uppercase">
               <Handshake className="h-3.5 w-3.5" aria-hidden />
               {t.home.heroEyebrow}
             </p>
-            <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">{t.home.ctaTitle}</h2>
+            <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              {t.home.ctaTitle}
+            </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">{t.home.ctaText}</p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/donations/new" className={button("accent", "lg")}>
@@ -246,11 +265,17 @@ async function LiveStats() {
             <h2 id="stats-title" className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
               {t.home.statsTitle}
               <span className="inline-flex items-center gap-1 rounded-full bg-mint/60 px-2 py-0.5 text-[11px] font-semibold text-mint-ink">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-ink motion-reduce:animate-none" aria-hidden />
+                <span
+                  className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint-ink motion-reduce:animate-none"
+                  aria-hidden
+                />
                 {t.home.live}
               </span>
             </h2>
-            <Link href="/impact" className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary">
+            <Link
+              href="/impact"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary"
+            >
               {t.home.impactCta}
               <Forward />
             </Link>
@@ -258,8 +283,12 @@ async function LiveStats() {
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-line lg:rtl:divide-x-reverse">
             {items.map(({ key, value }) => (
               <div key={key} className="flex flex-col gap-1 lg:px-6 lg:first:ps-0">
-                <dt className="order-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{t.home.stats[key]}</dt>
-                <dd className="order-2 font-heading text-3xl font-bold tracking-tight text-primary sm:text-4xl">{f.number(value)}</dd>
+                <dt className="order-1 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
+                  {t.home.stats[key]}
+                </dt>
+                <dd className="order-2 font-heading text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+                  {f.number(value)}
+                </dd>
                 <dd className="order-3 text-sm text-muted">{t.home.statsHints[key]}</dd>
               </div>
             ))}
@@ -299,8 +328,11 @@ async function AvailableNow() {
       <Container>
         <div className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-mint/50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-secondary">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-secondary motion-reduce:animate-none" aria-hidden />
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-mint/50 px-3 py-1 text-xs font-semibold tracking-[0.08em] text-secondary uppercase">
+              <span
+                className="h-2 w-2 animate-pulse rounded-full bg-secondary motion-reduce:animate-none"
+                aria-hidden
+              />
               {t.home.availableEyebrow}
             </p>
             <h2 id="available-title" className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -308,7 +340,10 @@ async function AvailableNow() {
             </h2>
           </div>
           {available.length > 0 && (
-            <Link href="/donations" className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary">
+            <Link
+              href="/donations"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary"
+            >
               {plural(locale, t.home.availableAll, available.length)}
               <Forward />
             </Link>
@@ -317,7 +352,9 @@ async function AvailableNow() {
         {available.length === 0 ? (
           <div className="rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-12 text-center">
             <p className="mx-auto max-w-md text-muted">{t.home.availableEmpty}</p>
-            <Link href="/donations/new" className={button("primary", "md", "mt-6")}>{t.home.donorsCta}</Link>
+            <Link href="/donations/new" className={button("primary", "md", "mt-6")}>
+              {t.home.donorsCta}
+            </Link>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -42,9 +42,12 @@ export function DonationPreview({
   // the chosen file as a temporary browser URL (released when it changes)
   const file = photo.kind === "file" ? photo.file : null;
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => {
-    if (preview) URL.revokeObjectURL(preview);
-  }, [preview]);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
 
   const src =
     preview ??
@@ -72,7 +75,9 @@ export function DonationPreview({
           <img src={src} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-x-3 top-3 flex flex-wrap justify-between gap-2">
             {draft.foodType && (
-              <span className="rounded-full bg-mint px-3 py-1 text-xs font-semibold text-mint-ink shadow-sm">{f.food(draft.foodType)}</span>
+              <span className="rounded-full bg-mint px-3 py-1 text-xs font-semibold text-mint-ink shadow-sm">
+                {f.food(draft.foodType)}
+              </span>
             )}
             {expiry && (
               <span
@@ -87,10 +92,12 @@ export function DonationPreview({
           </div>
         </div>
         <div className="space-y-3 p-5">
-          <p className="truncate text-xs font-medium text-muted"><bdi>{donorName}</bdi></p>
+          <p className="truncate text-xs font-medium text-muted">
+            <bdi>{donorName}</bdi>
+          </p>
           <p
             dir="auto"
-            className={`line-clamp-2 text-lg font-semibold leading-snug rtl:text-right ltr:text-left ${
+            className={`line-clamp-2 text-lg leading-snug font-semibold ltr:text-left rtl:text-right ${
               draft.description.trim() ? "text-ink" : missing
             }`}
           >
@@ -107,7 +114,11 @@ export function DonationPreview({
             </li>
             <li className="flex items-start gap-2">
               <Clock className="mt-0.5 h-4 w-4 shrink-0" />
-              {start && end ? <span>{f.pickupWindow(start, end)}</span> : <span className={missing}>{t.donation.pickupWindow}</span>}
+              {start && end ? (
+                <span>{f.pickupWindow(start, end)}</span>
+              ) : (
+                <span className={missing}>{t.donation.pickupWindow}</span>
+              )}
             </li>
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />

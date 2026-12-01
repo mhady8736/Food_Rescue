@@ -42,7 +42,10 @@ export function ConfirmButton({
       >
         <div className="p-6 sm:p-7">
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger" aria-hidden>
+            <span
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger"
+              aria-hidden
+            >
               <TriangleAlert className="h-6 w-6" />
             </span>
             <div className="min-w-0">

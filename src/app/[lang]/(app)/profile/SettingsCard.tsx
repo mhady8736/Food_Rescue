@@ -19,7 +19,10 @@ export function SettingsCard({
     <section className={`${card} p-5 sm:p-7`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-mint" aria-hidden>
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-mint"
+            aria-hidden
+          >
             <Icon className="h-5 w-5" />
           </span>
           <div>

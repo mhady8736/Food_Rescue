@@ -11,5 +11,4 @@ export const inputClass =
 
 export const primaryButtonClass = button("primary", "lg", "w-full");
 
-export const errorBoxClass =
-  "rounded-2xl border border-danger/25 bg-danger/6 px-4 py-3 text-sm text-danger";
+export const errorBoxClass = "rounded-2xl border border-danger/25 bg-danger/6 px-4 py-3 text-sm text-danger";

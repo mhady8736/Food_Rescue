@@ -93,7 +93,10 @@ export function DonationFilters() {
     >
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute inset-s-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
+          <Search
+            className="pointer-events-none absolute inset-s-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
+            aria-hidden
+          />
           <input
             name="q"
             type="search"
@@ -110,11 +113,13 @@ export function DonationFilters() {
             aria-label={t.browse.maxDistanceLabel}
             disabled={!hasLocation}
             title={hasLocation ? undefined : t.browse.useLocationFirst}
-            className={`${field} w-auto min-w-40 flex-1 px-4 sm:flex-none lg:w-44 disabled:cursor-not-allowed disabled:opacity-60`}
+            className={`${field} w-auto min-w-40 flex-1 px-4 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none lg:w-44`}
           >
             <option value="">{t.browse.anyDistance}</option>
             {DISTANCES.map((km) => (
-              <option key={km} value={km}>{fmt(t.browse.withinKm, { km })}</option>
+              <option key={km} value={km}>
+                {fmt(t.browse.withinKm, { km })}
+              </option>
             ))}
           </select>
           {hasLocation ? (
@@ -148,7 +153,11 @@ export function DonationFilters() {
           </button>
         </div>
       </div>
-      {locationError && <p role="alert" className="mt-2 px-2 text-sm text-danger">{locationError}</p>}
+      {locationError && (
+        <p role="alert" className="mt-2 px-2 text-sm text-danger">
+          {locationError}
+        </p>
+      )}
     </form>
   );
 }

@@ -5,7 +5,9 @@ export function WithEmail({ text, email }: { text: string; email: string }) {
   return (
     <>
       {before}
-      <bdi dir="ltr" className="inline-block max-w-full break-all align-bottom font-semibold text-ink">{email}</bdi>
+      <bdi dir="ltr" className="inline-block max-w-full align-bottom font-semibold break-all text-ink">
+        {email}
+      </bdi>
       {after}
     </>
   );

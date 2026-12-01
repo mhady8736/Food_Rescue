@@ -5,12 +5,7 @@ import { ArrowRight, Check, LocateFixed, Store, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  errorBoxClass,
-  inputClass,
-  labelClass,
-  primaryButtonClass,
-} from "@/components/form-styles";
+import { errorBoxClass, inputClass, labelClass, primaryButtonClass } from "@/components/form-styles";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { eyebrow } from "@/components/ui/styles";
 import { useI18n } from "@/i18n/client";
@@ -109,7 +104,7 @@ export function RegisterForm() {
             return (
               <label
                 key={option.value}
-                className="group relative cursor-pointer rounded-2xl border-2 border-transparent bg-surface p-4 transition hover:bg-surface-high has-[:checked]:border-primary has-[:checked]:bg-mint/30 has-focus-visible:ring-4 has-focus-visible:ring-mint"
+                className="group relative cursor-pointer rounded-2xl border-2 border-transparent bg-surface p-4 transition hover:bg-surface-high has-focus-visible:ring-4 has-focus-visible:ring-mint has-[:checked]:border-primary has-[:checked]:bg-mint/30"
               >
                 {/* filled check when chosen, empty circle when not */}
                 <span
@@ -138,21 +133,37 @@ export function RegisterForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className={labelClass}>{t.register.fullName}</label>
+          <label htmlFor="name" className={labelClass}>
+            {t.register.fullName}
+          </label>
           <input id="name" name="name" required autoComplete="name" className={inputClass} />
           {fieldError("name")}
         </div>
         <div>
-          <label htmlFor="email" className={labelClass}>{t.register.email}</label>
-          <input id="email" name="email" type="email" dir="ltr" required autoComplete="email" className={`${inputClass} rtl:text-right`} />
+          <label htmlFor="email" className={labelClass}>
+            {t.register.email}
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            dir="ltr"
+            required
+            autoComplete="email"
+            className={`${inputClass} rtl:text-right`}
+          />
           {fieldError("email")}
         </div>
       </div>
 
       <div>
         <div className="mb-1.5 flex items-baseline justify-between gap-2">
-          <label htmlFor="password" className="text-sm font-medium text-ink">{t.register.password}</label>
-          <span id="password-hint" className="text-xs text-muted">{t.register.passwordHint}</span>
+          <label htmlFor="password" className="text-sm font-medium text-ink">
+            {t.register.password}
+          </label>
+          <span id="password-hint" className="text-xs text-muted">
+            {t.register.passwordHint}
+          </span>
         </div>
         <PasswordInput id="password" name="password" autoComplete="new-password" meter describedBy="password-hint" />
         {fieldError("password")}
@@ -163,7 +174,14 @@ export function RegisterForm() {
           <label htmlFor="phone" className={labelClass}>
             {t.register.phone} <span className="font-normal text-muted">{t.common.optional}</span>
           </label>
-          <input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" className={`${inputClass} rtl:text-right`} />
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            dir="ltr"
+            autoComplete="tel"
+            className={`${inputClass} rtl:text-right`}
+          />
           {fieldError("phone")}
         </div>
         <div>
@@ -195,7 +213,11 @@ export function RegisterForm() {
         </div>
       </div>
 
-      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
+      {error && (
+        <p role="alert" className={errorBoxClass}>
+          {error}
+        </p>
+      )}
 
       <button type="submit" disabled={pending} className={primaryButtonClass}>
         {pending ? t.register.submitting : t.register.submit}

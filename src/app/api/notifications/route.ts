@@ -25,10 +25,7 @@ export const GET = handle(async (request: Request) => {
 });
 
 const markSchema = z.union(
-  [
-    z.object({ id: z.number().int().positive() }).strict(),
-    z.object({ all: z.literal(true) }).strict(),
-  ],
+  [z.object({ id: z.number().int().positive() }).strict(), z.object({ all: z.literal(true) }).strict()],
   { error: "markInvalid" },
 );
 

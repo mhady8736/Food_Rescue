@@ -63,7 +63,5 @@ export function translateError(
 
 /** Field name -> translated message, for showing errors under form fields. */
 export function translateFields(dict: Dictionary, fields: Record<string, string> = {}) {
-  return Object.fromEntries(
-    Object.entries(fields).map(([field, code]) => [field, translateError(dict, code)]),
-  );
+  return Object.fromEntries(Object.entries(fields).map(([field, code]) => [field, translateError(dict, code)]));
 }

@@ -26,7 +26,9 @@ export function StatusBadge({ status }: { status: string }) {
   const { f } = useI18n();
   const s = styles[status] ?? DONE;
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${s.pill}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${s.pill}`}
+    >
       <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden />
       {f.status(status)}
     </span>

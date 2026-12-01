@@ -34,13 +34,7 @@ function KeepInView({ value }: { value: Point | null }) {
   return null;
 }
 
-export default function LocationPicker({
-  value,
-  onChange,
-}: {
-  value: Point | null;
-  onChange: (p: Point) => void;
-}) {
+export default function LocationPicker({ value, onChange }: { value: Point | null; onChange: (p: Point) => void }) {
   const { t } = useI18n();
   const start = value ?? CAIRO;
 

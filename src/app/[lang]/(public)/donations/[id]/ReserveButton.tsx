@@ -38,19 +38,16 @@ export function ReserveButton({ donationId }: { donationId: number }) {
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={reserve}
-        disabled={pending}
-        className={button("primary", "lg", "w-full")}
-      >
+      <button type="button" onClick={reserve} disabled={pending} className={button("primary", "lg", "w-full")}>
         <HandHeart className="h-5 w-5" aria-hidden />
         {pending ? t.donation.reserving : t.donation.reserveNow}
       </button>
-      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
-      <p className="mt-3 text-center text-xs leading-relaxed text-muted">
-        {t.donation.reserveHint}
-      </p>
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-danger">
+          {error}
+        </p>
+      )}
+      <p className="mt-3 text-center text-xs leading-relaxed text-muted">{t.donation.reserveHint}</p>
     </div>
   );
 }

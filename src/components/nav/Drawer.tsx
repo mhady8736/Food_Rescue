@@ -41,7 +41,7 @@ export function Drawer({
         aria-label={t.nav.mainMenu}
         // Click on the dimmed backdrop (outside the panel) closes it.
         onClick={(e) => e.target === dialog && close()}
-        className="fixed inset-y-0 inset-e-0 inset-s-auto m-0 h-dvh max-h-none w-88 max-w-[88vw] bg-primary p-0 text-white shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+        className="fixed inset-y-0 inset-s-auto inset-e-0 m-0 h-dvh max-h-none w-88 max-w-[88vw] bg-primary p-0 text-white shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
       >
         <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-5">
           <Link href="/" onClick={close} aria-label={t.common.brand}>

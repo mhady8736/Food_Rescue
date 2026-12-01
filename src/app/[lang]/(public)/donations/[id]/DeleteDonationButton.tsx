@@ -35,16 +35,15 @@ export function DeleteDonationButton({ donationId }: { donationId: number }) {
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={onDelete}
-        disabled={pending}
-        className={button("danger", "md", "w-full")}
-      >
+      <button type="button" onClick={onDelete} disabled={pending} className={button("danger", "md", "w-full")}>
         <Trash2 className="h-4 w-4" aria-hidden />
         {pending ? t.donation.deleting : t.donation.delete}
       </button>
-      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

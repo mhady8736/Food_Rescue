@@ -99,7 +99,7 @@ export function RateDonor({
         <form onSubmit={submit} className="space-y-6 p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 rounded-full bg-mint/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-mint-ink">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-mint/60 px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-mint-ink uppercase">
                 <Star className="h-3.5 w-3.5" aria-hidden />
                 {t.reviews.eyebrow}
               </p>
@@ -120,11 +120,16 @@ export function RateDonor({
 
           {/* the donor and what was picked up */}
           <div className="flex items-center gap-4 rounded-2xl bg-surface p-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary font-heading text-lg font-bold text-mint" aria-hidden>
+            <span
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary font-heading text-lg font-bold text-mint"
+              aria-hidden
+            >
               {donorName.trim().charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="truncate font-semibold"><bdi>{donorName}</bdi></p>
+              <p className="truncate font-semibold">
+                <bdi>{donorName}</bdi>
+              </p>
               <p className="text-sm text-muted">{fmt(t.reviews.pickedUpLine, { what, date: pickedUp })}</p>
             </div>
           </div>
@@ -132,10 +137,17 @@ export function RateDonor({
           {/* stars */}
           <fieldset className="rounded-2xl bg-surface px-4 py-5 text-center">
             <legend className="sr-only">{t.reviews.starsLabel}</legend>
-            <p className="text-sm font-medium" aria-hidden>{t.reviews.question}</p>
+            <p className="text-sm font-medium" aria-hidden>
+              {t.reviews.question}
+            </p>
             <div className="mt-3 flex justify-center gap-2" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((n) => (
-                <label key={n} className="cursor-pointer" title={t.reviews.levels[n - 1]} onMouseEnter={() => setHover(n)}>
+                <label
+                  key={n}
+                  className="cursor-pointer"
+                  title={t.reviews.levels[n - 1]}
+                  onMouseEnter={() => setHover(n)}
+                >
                   <input
                     type="radio"
                     name={`rating-${reservationId}`}
@@ -160,7 +172,10 @@ export function RateDonor({
                 </label>
               ))}
             </div>
-            <p className="mt-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-sm font-semibold text-accent-ink" aria-live="polite">
+            <p
+              className="mt-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-sm font-semibold text-accent-ink"
+              aria-live="polite"
+            >
               {shown > 0 ? `${"★".repeat(shown)} ${t.reviews.levels[shown - 1]}` : ""}
             </p>
           </fieldset>
@@ -191,7 +206,11 @@ export function RateDonor({
             </p>
           )}
 
-          {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+          {error && (
+            <p role="alert" className="text-sm text-danger">
+              {error}
+            </p>
+          )}
 
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button type="button" onClick={close} className={button("ghost", "lg")}>

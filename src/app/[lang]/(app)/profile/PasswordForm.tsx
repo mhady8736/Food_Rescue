@@ -54,31 +54,45 @@ export function PasswordForm() {
 
   return (
     <SettingsCard icon={ShieldCheck} title={t.profile.passwordTitle} text={t.profile.securityText}>
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="currentPassword" className={labelClass}>{t.profile.currentPassword}</label>
-          <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" />
-          {fieldError("currentPassword")}
+      <form onSubmit={onSubmit} className="space-y-5" noValidate>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="currentPassword" className={labelClass}>
+              {t.profile.currentPassword}
+            </label>
+            <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" />
+            {fieldError("currentPassword")}
+          </div>
+          <div>
+            <label htmlFor="newPassword" className={labelClass}>
+              {t.profile.newPassword}
+            </label>
+            <PasswordInput
+              id="newPassword"
+              name="newPassword"
+              autoComplete="new-password"
+              placeholder={t.profile.newPasswordHint}
+              meter
+            />
+            {fieldError("newPassword")}
+          </div>
         </div>
-        <div>
-          <label htmlFor="newPassword" className={labelClass}>{t.profile.newPassword}</label>
-          <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" placeholder={t.profile.newPasswordHint} meter />
-          {fieldError("newPassword")}
-        </div>
-      </div>
 
-      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
-      {done && <p role="status" className="rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink">{t.profile.passwordChanged}</p>}
+        {error && (
+          <p role="alert" className={errorBoxClass}>
+            {error}
+          </p>
+        )}
+        {done && (
+          <p role="status" className="rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink">
+            {t.profile.passwordChanged}
+          </p>
+        )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className={button("secondary", "md")}
-      >
-        {pending ? t.profile.changing : t.profile.changePassword}
-      </button>
-    </form>
+        <button type="submit" disabled={pending} className={button("secondary", "md")}>
+          {pending ? t.profile.changing : t.profile.changePassword}
+        </button>
+      </form>
     </SettingsCard>
   );
 }

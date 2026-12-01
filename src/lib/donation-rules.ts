@@ -50,10 +50,7 @@ export const donationFields = z.object({
     .max(300, { error: "addressMax" }),
   lat: z.number({ error: "latInvalid" }).min(-90, { error: "latInvalid" }).max(90, { error: "latInvalid" }),
   lng: z.number({ error: "lngInvalid" }).min(-180, { error: "lngInvalid" }).max(180, { error: "lngInvalid" }),
-  notes: z.preprocess(
-    blankToNull,
-    z.string().trim().max(500, { error: "notesMax" }).nullable().optional(),
-  ),
+  notes: z.preprocess(blankToNull, z.string().trim().max(500, { error: "notesMax" }).nullable().optional()),
 });
 
 type DonationTimes = { expiryTime: Date; pickupStart: Date; pickupEnd: Date };
@@ -99,8 +96,16 @@ export const listDonationsQuery = z
   .object({
     foodType: z.enum(FOOD_TYPES, { error: "foodTypeInvalid" }).optional(),
     q: z.string().trim().max(100, { error: "searchMax" }).optional(),
-    lat: z.coerce.number({ error: "latInvalid" }).min(-90, { error: "latInvalid" }).max(90, { error: "latInvalid" }).optional(),
-    lng: z.coerce.number({ error: "lngInvalid" }).min(-180, { error: "lngInvalid" }).max(180, { error: "lngInvalid" }).optional(),
+    lat: z.coerce
+      .number({ error: "latInvalid" })
+      .min(-90, { error: "latInvalid" })
+      .max(90, { error: "latInvalid" })
+      .optional(),
+    lng: z.coerce
+      .number({ error: "lngInvalid" })
+      .min(-180, { error: "lngInvalid" })
+      .max(180, { error: "lngInvalid" })
+      .optional(),
     maxKm: z.coerce
       .number({ error: "maxKmInvalid" })
       .gt(0, { error: "maxKmInvalid" })

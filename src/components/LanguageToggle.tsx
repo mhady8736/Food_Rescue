@@ -30,9 +30,13 @@ export function LanguageToggle({ className = "", tone = "dark" }: { className?: 
       <Globe className="h-4 w-4" aria-hidden />
       {/* LTR so "EN / عربي" keeps the same order on both pages */}
       <span dir="ltr" className="inline-flex items-center gap-1" aria-hidden>
-        <span lang="en" className={locale === "en" ? "font-semibold" : dim}>EN</span>
+        <span lang="en" className={locale === "en" ? "font-semibold" : dim}>
+          EN
+        </span>
         <span className={dim}>/</span>
-        <span lang="ar" className={locale === "ar" ? "font-semibold" : dim}>عربي</span>
+        <span lang="ar" className={locale === "ar" ? "font-semibold" : dim}>
+          عربي
+        </span>
       </span>
     </button>
   );

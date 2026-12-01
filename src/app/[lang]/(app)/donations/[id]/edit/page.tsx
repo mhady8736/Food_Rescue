@@ -22,8 +22,10 @@ export default async function EditDonationPage({ params }: PageProps<"/[lang]/do
     <main className="flex-1 pb-16">
       <Container className="pt-8 sm:pt-10">
         <header className="mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-secondary">{t.donationForm.eyebrow}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.donationForm.editTitle}</h1>
+          <p className="text-[11px] font-semibold tracking-widest text-secondary uppercase">{t.donationForm.eyebrow}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {t.donationForm.editTitle}
+          </h1>
         </header>
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
           <OwnerOnly params={params} />

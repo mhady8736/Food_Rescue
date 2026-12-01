@@ -29,9 +29,17 @@ export async function Navbar() {
         <nav aria-label={t.nav.mainMenu} className="hidden items-center gap-1 lg:flex">
           {/* The current-page highlight reads the URL (runtime data), so it streams in behind
               <Suspense>; until then the same links show without the highlight. */}
-          <Suspense fallback={links.map((l) => <NavLinkView key={l.href} href={l.href}>{l.label}</NavLinkView>)}>
+          <Suspense
+            fallback={links.map((l) => (
+              <NavLinkView key={l.href} href={l.href}>
+                {l.label}
+              </NavLinkView>
+            ))}
+          >
             {links.map((l) => (
-              <NavLink key={l.href} href={l.href}>{l.label}</NavLink>
+              <NavLink key={l.href} href={l.href}>
+                {l.label}
+              </NavLink>
             ))}
           </Suspense>
         </nav>

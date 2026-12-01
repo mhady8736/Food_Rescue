@@ -11,9 +11,13 @@ export const createReviewSchema = z.object({
   reservationId: z.number({ error: "reservationIdInvalid" }).int({ error: "reservationIdInvalid" }).positive({
     error: "reservationIdInvalid",
   }),
-  rating: z.number({ error: "ratingInvalid" }).int({ error: "ratingInvalid" }).min(1, { error: "ratingInvalid" }).max(5, {
-    error: "ratingInvalid",
-  }),
+  rating: z
+    .number({ error: "ratingInvalid" })
+    .int({ error: "ratingInvalid" })
+    .min(1, { error: "ratingInvalid" })
+    .max(5, {
+      error: "ratingInvalid",
+    }),
   // Empty comment = no comment.
   comment: z
     .string()

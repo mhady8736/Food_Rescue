@@ -19,10 +19,22 @@ export function isActive(current: string, href: string) {
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   const current = useCurrentPath();
   const active = !href.includes("#") && isActive(current, href);
-  return <NavLinkView href={href} active={active}>{children}</NavLinkView>;
+  return (
+    <NavLinkView href={href} active={active}>
+      {children}
+    </NavLinkView>
+  );
 }
 
-export function NavLinkView({ href, active = false, children }: { href: string; active?: boolean; children: React.ReactNode }) {
+export function NavLinkView({
+  href,
+  active = false,
+  children,
+}: {
+  href: string;
+  active?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       href={href}

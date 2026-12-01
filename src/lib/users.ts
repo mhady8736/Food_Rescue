@@ -51,7 +51,12 @@ const coordinate = (min: number, max: number, code: "latInvalid" | "lngInvalid")
 /** PATCH /api/profile. Email and role are not accepted here (they can't be changed). */
 export const updateProfileSchema = z
   .object({
-    name: z.string({ error: "nameRequired" }).trim().min(2, { error: "nameMin" }).max(100, { error: "nameMax" }).optional(),
+    name: z
+      .string({ error: "nameRequired" })
+      .trim()
+      .min(2, { error: "nameMin" })
+      .max(100, { error: "nameMax" })
+      .optional(),
     phone: optionalText(30, "phoneMax"),
     address: optionalText(300, "addressMax"),
     lat: coordinate(-90, 90, "latInvalid"),

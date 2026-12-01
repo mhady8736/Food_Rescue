@@ -55,10 +55,14 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
 async function SidebarPart() {
   const info = await getShellInfo();
-  return <AppSidebar user={info?.user ?? null} unread={info?.unread ?? 0} openReservations={info?.openReservations ?? 0} />;
+  return (
+    <AppSidebar user={info?.user ?? null} unread={info?.unread ?? 0} openReservations={info?.openReservations ?? 0} />
+  );
 }
 
 async function TopBarPart() {
   const info = await getShellInfo();
-  return <AppTopBar user={info?.user ?? null} unread={info?.unread ?? 0} openReservations={info?.openReservations ?? 0} />;
+  return (
+    <AppTopBar user={info?.user ?? null} unread={info?.unread ?? 0} openReservations={info?.openReservations ?? 0} />
+  );
 }

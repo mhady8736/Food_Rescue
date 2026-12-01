@@ -16,28 +16,24 @@ const email = z
   .pipe(z.email({ error: "emailInvalid" }));
 
 export const registerSchema = z.object({
-  name: z
-    .string({ error: "nameRequired" })
-    .trim()
-    .min(2, { error: "nameMin" })
-    .max(100, { error: "nameMax" }),
+  name: z.string({ error: "nameRequired" }).trim().min(2, { error: "nameMin" }).max(100, { error: "nameMax" }),
   email,
-  password: z
-    .string({ error: "passwordRequired" })
-    .min(8, { error: "passwordMin" })
-    .max(200, { error: "passwordMax" }),
+  password: z.string({ error: "passwordRequired" }).min(8, { error: "passwordMin" }).max(200, { error: "passwordMax" }),
   role: z.enum(SIGNUP_ROLES, { error: "roleInvalid" }),
   phone: z.string().trim().max(30, { error: "phoneMax" }).optional(),
   address: z.string().trim().max(300, { error: "addressMax" }).optional(),
   lat: z.number({ error: "latInvalid" }).min(-90, { error: "latInvalid" }).max(90, { error: "latInvalid" }).optional(),
-  lng: z.number({ error: "lngInvalid" }).min(-180, { error: "lngInvalid" }).max(180, { error: "lngInvalid" }).optional(),
+  lng: z
+    .number({ error: "lngInvalid" })
+    .min(-180, { error: "lngInvalid" })
+    .max(180, { error: "lngInvalid" })
+    .optional(),
 });
 
 export const loginSchema = z.object({
   email,
   password: z.string({ error: "passwordRequired" }).min(1, { error: "passwordRequired" }),
 });
-
 
 /** A 6-digit email code (spaces are ignored, so "123 456" works when pasted). */
 const code = z

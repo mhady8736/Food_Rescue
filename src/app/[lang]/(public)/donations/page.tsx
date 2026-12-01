@@ -32,11 +32,21 @@ export default async function DonationsPage({ searchParams }: PageProps<"/[lang]
   return (
     <main className="flex-1 pb-16">
       {/* dark header over a faint photo */}
-      <section className="relative isolate overflow-hidden bg-primary pb-20 pt-12 sm:pt-14">
-        <Image src="/images/hero-bakery.webp" alt="" fill sizes="100vw" preload className="-z-20 object-cover opacity-25" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l" />
+      <section className="relative isolate overflow-hidden bg-primary pt-12 pb-20 sm:pt-14">
+        <Image
+          src="/images/hero-bakery.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          preload
+          className="-z-20 object-cover opacity-25"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l"
+        />
         <Container>
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
+          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-widest text-mint uppercase">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint motion-reduce:animate-none" aria-hidden />
             {t.browse.eyebrow}
           </p>
@@ -60,11 +70,7 @@ export default async function DonationsPage({ searchParams }: PageProps<"/[lang]
   );
 }
 
-async function Results({
-  searchParams,
-}: {
-  searchParams: PageProps<"/[lang]/donations">["searchParams"];
-}) {
+async function Results({ searchParams }: { searchParams: PageProps<"/[lang]/donations">["searchParams"] }) {
   const raw = await searchParams;
   await connection();
   const { t, locale } = await getI18n();
@@ -80,7 +86,9 @@ async function Results({
     return (
       <p className="mt-8 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-danger">
         {translateError(t, parsed.error.issues[0].message)}{" "}
-        <Link href="/donations" className="underline">{t.browse.resetFilters}</Link>
+        <Link href="/donations" className="underline">
+          {t.browse.resetFilters}
+        </Link>
       </p>
     );
   }
@@ -280,7 +288,11 @@ async function TypePills({
         </li>
         {types.map((type) => (
           <li key={type}>
-            <Link href={href(type)} aria-current={active === type ? "page" : undefined} className={pill(active === type)}>
+            <Link
+              href={href(type)}
+              aria-current={active === type ? "page" : undefined}
+              className={pill(active === type)}
+            >
               {f.food(type)} {count(counts.get(type) ?? 0, active === type)}
             </Link>
           </li>

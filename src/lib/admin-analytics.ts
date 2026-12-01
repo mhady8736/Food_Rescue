@@ -23,30 +23,53 @@ export async function getAdminAnalytics(now = new Date()) {
   const weekAgo = new Date(now.getTime() - 7 * DAY);
   const twoWeeksAgo = new Date(now.getTime() - 14 * DAY);
 
-  const [usersByRole, usersByStatus, unverified, donationsByStatus, reservationsByStatus, recentUsers, recentDonations, completed, latestUsers, latestDonations, completedByDonor] =
-    await Promise.all([
-      db.user.groupBy({ by: ["role"], _count: { _all: true } }),
-      db.user.groupBy({ by: ["status"], _count: { _all: true } }),
-      db.user.count({ where: { emailVerifiedAt: null } }),
-      db.donation.groupBy({ by: ["status"], _count: { _all: true } }),
-      db.reservation.groupBy({ by: ["status"], _count: { _all: true } }),
-      db.user.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true, role: true } }),
-      db.donation.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true } }),
-      db.reservation.findMany({ where: { status: "completed", completedAt: { gte: since } }, select: { completedAt: true } }),
-      db.user.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 6,
-        select: { id: true, name: true, role: true, status: true, createdAt: true, emailVerifiedAt: true },
-      }),
-      db.donation.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 6,
-        select: { id: true, quantity: true, unit: true, foodType: true, status: true, createdAt: true, donor: { select: { name: true } } },
-      }),
-      db.reservation.findMany({ where: { status: "completed" }, select: { donation: { select: { donorId: true } } } }),
-    ]);
+  const [
+    usersByRole,
+    usersByStatus,
+    unverified,
+    donationsByStatus,
+    reservationsByStatus,
+    recentUsers,
+    recentDonations,
+    completed,
+    latestUsers,
+    latestDonations,
+    completedByDonor,
+  ] = await Promise.all([
+    db.user.groupBy({ by: ["role"], _count: { _all: true } }),
+    db.user.groupBy({ by: ["status"], _count: { _all: true } }),
+    db.user.count({ where: { emailVerifiedAt: null } }),
+    db.donation.groupBy({ by: ["status"], _count: { _all: true } }),
+    db.reservation.groupBy({ by: ["status"], _count: { _all: true } }),
+    db.user.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true, role: true } }),
+    db.donation.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true } }),
+    db.reservation.findMany({
+      where: { status: "completed", completedAt: { gte: since } },
+      select: { completedAt: true },
+    }),
+    db.user.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 6,
+      select: { id: true, name: true, role: true, status: true, createdAt: true, emailVerifiedAt: true },
+    }),
+    db.donation.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 6,
+      select: {
+        id: true,
+        quantity: true,
+        unit: true,
+        foodType: true,
+        status: true,
+        createdAt: true,
+        donor: { select: { name: true } },
+      },
+    }),
+    db.reservation.findMany({ where: { status: "completed" }, select: { donation: { select: { donorId: true } } } }),
+  ]);
 
-  const tally = (rows: { key: string; n: number }[]): Record<string, number> => Object.fromEntries(rows.map((r) => [r.key, r.n]));
+  const tally = (rows: { key: string; n: number }[]): Record<string, number> =>
+    Object.fromEntries(rows.map((r) => [r.key, r.n]));
   const roles = tally(usersByRole.map((g) => ({ key: g.role, n: g._count._all })));
   const statuses = tally(usersByStatus.map((g) => ({ key: g.status, n: g._count._all })));
   const donations = tally(donationsByStatus.map((g) => ({ key: g.status, n: g._count._all })));
@@ -74,20 +97,26 @@ export async function getAdminAnalytics(now = new Date()) {
   const userDates = recentUsers.map((u) => u.createdAt);
   const donationDates = recentDonations.map((d) => d.createdAt);
   const pickupDates = completed.map((r) => r.completedAt!);
-  const week = (dates: Date[]) => ({ current: inRange(dates, weekAgo, now), previous: inRange(dates, twoWeeksAgo, weekAgo) });
+  const week = (dates: Date[]) => ({
+    current: inRange(dates, weekAgo, now),
+    previous: inRange(dates, twoWeeksAgo, weekAgo),
+  });
 
   // ---- finished reservations: how many ended in a pickup
   const finished = (reservations.completed ?? 0) + (reservations.cancelled ?? 0);
 
   // ---- most active donors (completed pickups of their donations)
   const pickupsByDonor = new Map<number, number>();
-  for (const r of completedByDonor) pickupsByDonor.set(r.donation.donorId, (pickupsByDonor.get(r.donation.donorId) ?? 0) + 1);
+  for (const r of completedByDonor)
+    pickupsByDonor.set(r.donation.donorId, (pickupsByDonor.get(r.donation.donorId) ?? 0) + 1);
   const topIds = [...pickupsByDonor.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
   const topUsers = await db.user.findMany({
     where: { id: { in: topIds.map(([id]) => id) } },
     select: { id: true, name: true, ratingAverage: true, ratingCount: true },
   });
-  const topDonors = topIds.map(([id, pickups]) => ({ ...topUsers.find((u) => u.id === id)!, pickups })).filter((d) => d.name);
+  const topDonors = topIds
+    .map(([id, pickups]) => ({ ...topUsers.find((u) => u.id === id)!, pickups }))
+    .filter((d) => d.name);
 
   return {
     users: {
@@ -100,7 +129,12 @@ export async function getAdminAnalytics(now = new Date()) {
       week: week(userDates),
     },
     donations: { total: sum(donations), byStatus: donations, week: week(donationDates) },
-    reservations: { total: sum(reservations), byStatus: reservations, finished, completedRate: finished > 0 ? (reservations.completed ?? 0) / finished : null },
+    reservations: {
+      total: sum(reservations),
+      byStatus: reservations,
+      finished,
+      completedRate: finished > 0 ? (reservations.completed ?? 0) / finished : null,
+    },
     pickups: { total: reservations.completed ?? 0, week: week(pickupDates) },
     perDay: days.map((date) => ({ date, ...perDay.get(date)! })),
     topDonors,

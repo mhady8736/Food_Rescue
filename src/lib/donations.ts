@@ -30,9 +30,7 @@ export async function expireOldDonations(now = new Date()): Promise<number> {
 export async function listDonations(filters: ListDonationsFilters, donorId?: number) {
   await expireOldDonations();
 
-  const where: Prisma.DonationWhereInput = donorId
-    ? { donorId }
-    : { status: "available", donor: { status: "active" } };
+  const where: Prisma.DonationWhereInput = donorId ? { donorId } : { status: "available", donor: { status: "active" } };
   if (filters.foodType) where.foodType = filters.foodType;
   if (filters.q) {
     // SQLite "contains" is case-insensitive for English letters.
@@ -71,7 +69,10 @@ export async function getDonation(id: number) {
     include: { donor: { select: { ...donorPublicSelect, status: true } } },
   });
   if (!row) return null;
-  const { donor: { status, ...donor }, ...donation } = row;
+  const {
+    donor: { status, ...donor },
+    ...donation
+  } = row;
   return { ...donation, donor, donorActive: status === "active" };
 }
 

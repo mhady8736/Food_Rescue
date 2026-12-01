@@ -317,7 +317,12 @@ const en = {
   adminDash: {
     eyebrow: "Platform overview",
     intro: "Live numbers for the whole platform, counted from the database each time you open this page.",
-    kpi: { users: "Accounts", donations: "Donations posted", pickups: "Completed pickups", rate: "Pickup success rate" },
+    kpi: {
+      users: "Accounts",
+      donations: "Donations posted",
+      pickups: "Completed pickups",
+      rate: "Pickup success rate",
+    },
     lastWeek: "{count} in the last 7 days",
     up: "+{pct}% vs the 7 days before",
     down: "−{pct}% vs the 7 days before",
@@ -600,15 +605,19 @@ const en = {
     subtitle: "Updates about food near you, your reservations and your ratings.",
     filtersLabel: "Filter notifications",
     filters: { all: "All", nearby: "Food near you", reservations: "Reservations", reviews: "Ratings" },
-    kinds: { nearby: "New food near you", reservation: "Reservation update", review: "New rating", admin: "From the admins" },
+    kinds: {
+      nearby: "New food near you",
+      reservation: "Reservation update",
+      review: "New rating",
+      admin: "From the admins",
+    },
     open: "View",
     caughtUpText: "No unread notifications. You'll hear from us when food is posted near you or a reservation changes.",
     noneInFilter: "No notifications of this kind yet.",
     messages: {
       donation_nearby: "New near you ({km} km): {what} from {name}.",
       reservation_created: "{name} reserved your {what}. Please confirm it.",
-      reservation_confirmed:
-        "{name} confirmed your reservation for {what}. You can now see their phone number.",
+      reservation_confirmed: "{name} confirmed your reservation for {what}. You can now see their phone number.",
       reservation_completed: "{name} marked {what} as picked up. Thank you for rescuing food!",
       reservation_cancelled: "{name} cancelled the reservation for {what}.",
       review_received: "{name} rated you {rating} ★ for {what}.",
@@ -711,7 +720,8 @@ const en = {
     suspendConfirm: "Suspend {name}? They won't be able to log in or use the app.",
     donor: "Donor: {name}",
     remove: "Mark removed",
-    removeConfirm: "Mark this donation as removed? It disappears from browsing, any active reservation is cancelled, and the donor is notified.",
+    removeConfirm:
+      "Mark this donation as removed? It disappears from browsing, any active reservation is cancelled, and the donor is notified.",
     delete: "Delete",
     deleteConfirm: "Delete this donation for good? The donor is notified. This can't be undone.",
     deleteBlocked: "Has an active reservation: mark it removed instead.",
@@ -750,9 +760,11 @@ const en = {
     eyebrowDonation: "Donation published",
     nowTitle: "What happens now",
     waitingDonor: "Waiting for the donor",
-    waitingText: "{name} will confirm your reservation. You'll get a notification, and their phone number appears on your Reservations page.",
+    waitingText:
+      "{name} will confirm your reservation. You'll get a notification, and their phone number appears on your Reservations page.",
     liveNow: "Live now",
-    liveText: "Receivers near the pickup point can see it on the map and in the list. You'll get a notification when someone reserves it.",
+    liveText:
+      "Receivers near the pickup point can see it on the map and in the list. You'll get a notification when someone reserves it.",
     contact: "Contact",
     phoneLater: "Shown after the donor confirms",
     yourPhone: "Your phone, shown to the receiver after you confirm",
@@ -815,7 +827,8 @@ const en = {
   notFound: {
     title: "Page not found",
     friendly: "Looks like this dish has already been enjoyed.",
-    longText: "The page or donation you're looking for may have expired, been picked up, or never existed. Plenty of other food is waiting to be rescued.",
+    longText:
+      "The page or donation you're looking for may have expired, been picked up, or never existed. Plenty of other food is waiting to be rescued.",
     searchLabel: "Search available food",
     searchPlaceholder: "Search available food or areas…",
     find: "Find food",

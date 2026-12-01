@@ -13,7 +13,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col items-center rounded-2xl border border-dashed border-forest/20 bg-white/60 px-6 py-12 text-center ${className}`}>
+    <div
+      className={`flex flex-col items-center rounded-2xl border border-dashed border-forest/20 bg-white/60 px-6 py-12 text-center ${className}`}
+    >
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-mint/60 text-primary">
         <Icon className="h-7 w-7" aria-hidden />
       </span>

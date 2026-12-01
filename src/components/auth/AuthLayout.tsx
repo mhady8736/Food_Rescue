@@ -41,9 +41,12 @@ export async function AuthLayout({
             sizes="40vw"
             className="-z-20 object-cover"
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-primary/80 via-primary/85 to-primary" />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-linear-to-b from-primary/80 via-primary/85 to-primary"
+          />
 
-          <p className="glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
+          <p className="glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-widest text-mint uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
             {t.home.heroEyebrow}
           </p>
@@ -88,7 +91,7 @@ export async function AuthLayout({
             ))}
           </nav>
           <h1 className="mt-8 text-3xl font-semibold tracking-tight text-ink">{title}</h1>
-          <p className="mb-8 mt-2 text-muted">{subtitle}</p>
+          <p className="mt-2 mb-8 text-muted">{subtitle}</p>
           {children}
         </section>
       </Container>
@@ -114,8 +117,10 @@ async function PanelStat() {
           <PackageCheck className="h-5 w-5" aria-hidden />
         </span>
         <p className="flex flex-col">
-          <span className="font-heading text-2xl font-bold leading-none">{f.number(completed)}</span>
-          <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white/70">{t.auth.panelStat}</span>
+          <span className="font-heading text-2xl leading-none font-bold">{f.number(completed)}</span>
+          <span className="mt-1 text-[11px] font-semibold tracking-[0.08em] text-white/70 uppercase">
+            {t.auth.panelStat}
+          </span>
         </p>
       </div>
       <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-mint">

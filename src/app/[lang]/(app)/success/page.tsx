@@ -27,7 +27,10 @@ export default function SuccessPage({ searchParams }: PageProps<"/[lang]/success
   return (
     <main className="relative isolate flex-1 overflow-hidden px-5 py-10 sm:px-8 sm:py-14">
       {/* soft mint glow behind the check mark */}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgba(198,240,218,0.7),transparent)]" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(40rem_20rem_at_50%_0%,rgba(198,240,218,0.7),transparent)]"
+      />
       <div className="mx-auto w-full max-w-6xl">
         <Suspense fallback={<div className="mx-auto h-96 max-w-xl animate-pulse rounded-[28px] bg-surface" />}>
           <Success searchParams={searchParams} />
@@ -59,11 +62,18 @@ async function Success({ searchParams }: { searchParams: SearchParams }) {
       <Layout
         eyebrow={t.success.eyebrowReservation}
         title={t.success.reservationTitle}
-        text={fmt(t.success.reservationText, { what: f.quantityOf(d.quantity, d.unit, d.foodType), name: d.donor.name })}
+        text={fmt(t.success.reservationText, {
+          what: f.quantityOf(d.quantity, d.unit, d.foodType),
+          name: d.donor.name,
+        })}
         donation={d}
         now={now}
         contact={{ label: d.donor.name, value: t.success.phoneLater }}
-        status={{ icon: Timer, title: t.success.waitingDonor, text: fmt(t.success.waitingText, { name: d.donor.name }) }}
+        status={{
+          icon: Timer,
+          title: t.success.waitingDonor,
+          text: fmt(t.success.waitingText, { name: d.donor.name }),
+        }}
         steps={t.success.reservationSteps.map((s) => fmt(s, { window: f.pickupWindow(d.pickupStart, d.pickupEnd) }))}
       >
         <Link href="/reservations" className={button("primary", "lg")}>
@@ -88,7 +98,11 @@ async function Success({ searchParams }: { searchParams: SearchParams }) {
         text={fmt(t.success.donationText, { what: f.quantityOf(d.quantity, d.unit, d.foodType) })}
         donation={d}
         now={now}
-        contact={{ label: user.phone ? t.success.yourPhone : t.success.contact, value: user.phone ?? t.success.noPhone, ltr: !!user.phone }}
+        contact={{
+          label: user.phone ? t.success.yourPhone : t.success.contact,
+          value: user.phone ?? t.success.noPhone,
+          ltr: !!user.phone,
+        }}
         status={{ icon: Radio, title: t.success.liveNow, text: t.success.liveText }}
         steps={t.success.donationSteps}
       >
@@ -155,7 +169,9 @@ async function Layout({
             <CircleCheck className="h-10 w-10 text-primary" strokeWidth={2.2} />
           </span>
         </span>
-        <p className="mt-6 rounded-full bg-mint/60 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-mint-ink">{eyebrow}</p>
+        <p className="mt-6 rounded-full bg-mint/60 px-4 py-1 text-xs font-semibold tracking-widest text-mint-ink uppercase">
+          {eyebrow}
+        </p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-primary sm:text-5xl">{title}</h1>
         <p className="mt-3 text-lg text-muted">{text}</p>
       </div>
@@ -164,11 +180,24 @@ async function Layout({
         {/* the food and the pickup details */}
         <section className={`${card} p-4 sm:p-5`}>
           <div className="relative aspect-video overflow-hidden rounded-[22px] bg-surface">
-            <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full" iconClass="text-6xl" size="large" priority />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/20 to-transparent" />
+            <DonationPhoto
+              imageFile={d.imageFile}
+              foodType={d.foodType}
+              alt=""
+              className="h-full w-full"
+              iconClass="text-6xl"
+              size="large"
+              priority
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/20 to-transparent"
+            />
             <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-3 text-white">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/70">{f.food(d.foodType)}</p>
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-white/70 uppercase">
+                  {f.food(d.foodType)}
+                </p>
                 <p className="font-heading text-2xl font-semibold">{f.quantity(d.quantity, d.unit)}</p>
               </div>
               <span className="glass-dark inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold">
@@ -180,7 +209,7 @@ async function Layout({
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
             {facts.map(({ icon: Icon, label, value }) => (
               <div key={label} className="min-w-0 rounded-2xl bg-surface p-4">
-                <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-secondary">
+                <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">
                   <Icon className="h-4 w-4 shrink-0" aria-hidden />
                   <span className="truncate">{label}</span>
                 </dt>
@@ -194,8 +223,11 @@ async function Layout({
         <section className="relative overflow-hidden rounded-[28px] bg-primary p-7 text-white shadow-lift">
           <div aria-hidden className="absolute -inset-e-20 -top-20 h-56 w-56 rounded-full bg-forest" />
           <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-widest text-mint">{t.success.nowTitle}</p>
-            <span className="mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-mint" aria-hidden>
+            <p className="text-xs font-semibold tracking-widest text-mint uppercase">{t.success.nowTitle}</p>
+            <span
+              className="mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-mint"
+              aria-hidden
+            >
               <status.icon className="h-7 w-7" />
             </span>
             <h2 className="mt-4 text-2xl font-semibold">{status.title}</h2>
@@ -206,7 +238,9 @@ async function Layout({
 
       {/* next steps */}
       <section aria-labelledby="steps-title" className="mt-12">
-        <h2 id="steps-title" className="text-2xl font-semibold tracking-tight text-ink">{t.success.stepsTitle}</h2>
+        <h2 id="steps-title" className="text-2xl font-semibold tracking-tight text-ink">
+          {t.success.stepsTitle}
+        </h2>
         <ol className="mt-5 grid gap-4 md:grid-cols-3">
           {steps.map((step, i) => (
             <li key={step} className="rounded-[22px] bg-surface p-6">

@@ -42,24 +42,52 @@ function WhenVisible({ height, children }: { height: number; children: React.Rea
 const loadImpact = () => import("@/app/[lang]/(public)/impact/ImpactCharts");
 const loadAdmin = () => import("@/app/[lang]/(app)/dashboard/AdminCharts");
 
-const PickupsPerDay = dynamic(() => loadImpact().then((m) => m.PickupsPerDayChart), { ssr: false, loading: () => <Placeholder height={300} /> });
-const FoodType = dynamic(() => loadImpact().then((m) => m.FoodTypeChart), { ssr: false, loading: () => <Placeholder height={160} /> });
-const TwoLines = dynamic(() => loadAdmin().then((m) => m.TwoLinesChart), { ssr: false, loading: () => <Placeholder height={260} /> });
-const StackedBars = dynamic(() => loadAdmin().then((m) => m.StackedBarsChart), { ssr: false, loading: () => <Placeholder height={220} /> });
+const PickupsPerDay = dynamic(() => loadImpact().then((m) => m.PickupsPerDayChart), {
+  ssr: false,
+  loading: () => <Placeholder height={300} />,
+});
+const FoodType = dynamic(() => loadImpact().then((m) => m.FoodTypeChart), {
+  ssr: false,
+  loading: () => <Placeholder height={160} />,
+});
+const TwoLines = dynamic(() => loadAdmin().then((m) => m.TwoLinesChart), {
+  ssr: false,
+  loading: () => <Placeholder height={260} />,
+});
+const StackedBars = dynamic(() => loadAdmin().then((m) => m.StackedBarsChart), {
+  ssr: false,
+  loading: () => <Placeholder height={220} />,
+});
 
 export function PickupsPerDayChart(props: ComponentProps<typeof Impact.PickupsPerDayChart>) {
-  return <WhenVisible height={300}><PickupsPerDay {...props} /></WhenVisible>;
+  return (
+    <WhenVisible height={300}>
+      <PickupsPerDay {...props} />
+    </WhenVisible>
+  );
 }
 
 export function FoodTypeChart(props: ComponentProps<typeof Impact.FoodTypeChart>) {
   // same height formula as the chart itself
-  return <WhenVisible height={Math.max(160, props.data.length * 44 + 90)}><FoodType {...props} /></WhenVisible>;
+  return (
+    <WhenVisible height={Math.max(160, props.data.length * 44 + 90)}>
+      <FoodType {...props} />
+    </WhenVisible>
+  );
 }
 
 export function TwoLinesChart(props: ComponentProps<typeof Admin.TwoLinesChart>) {
-  return <WhenVisible height={260}><TwoLines {...props} /></WhenVisible>;
+  return (
+    <WhenVisible height={260}>
+      <TwoLines {...props} />
+    </WhenVisible>
+  );
 }
 
 export function StackedBarsChart(props: ComponentProps<typeof Admin.StackedBarsChart>) {
-  return <WhenVisible height={220}><StackedBars {...props} /></WhenVisible>;
+  return (
+    <WhenVisible height={220}>
+      <StackedBars {...props} />
+    </WhenVisible>
+  );
 }

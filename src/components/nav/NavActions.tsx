@@ -41,8 +41,12 @@ export function NavActions({ user, unread }: { user: NavUserInfo; unread: number
           </>
         ) : (
           <>
-            <Link href="/login" className={button("ghost", "sm")}>{t.nav.logIn}</Link>
-            <Link href="/register" className={button("primary", "md")}>{t.nav.joinNow}</Link>
+            <Link href="/login" className={button("ghost", "sm")}>
+              {t.nav.logIn}
+            </Link>
+            <Link href="/register" className={button("primary", "md")}>
+              {t.nav.joinNow}
+            </Link>
           </>
         )}
       </div>
@@ -93,7 +97,10 @@ export function AccountMenu({ user }: { user: NonNullable<NavUserInfo> }) {
         onClick={() => setOpen((o) => !o)}
         className="flex h-10 items-center gap-1 rounded-full ps-1 pe-2 transition-colors hover:bg-surface"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-mint" aria-hidden>
+        <span
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-mint"
+          aria-hidden
+        >
           {initial(user.name)}
         </span>
         <ChevronDown className={`h-4 w-4 text-muted transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
@@ -105,8 +112,12 @@ export function AccountMenu({ user }: { user: NonNullable<NavUserInfo> }) {
         >
           <div className="border-b border-line px-4 py-3">
             <p className="text-xs text-muted">{t.nav.signedInAs}</p>
-            <p className="truncate font-semibold text-primary"><bdi>{user.name}</bdi></p>
-            <p className="truncate text-xs text-muted"><bdi dir="ltr">{user.email}</bdi></p>
+            <p className="truncate font-semibold text-primary">
+              <bdi>{user.name}</bdi>
+            </p>
+            <p className="truncate text-xs text-muted">
+              <bdi dir="ltr">{user.email}</bdi>
+            </p>
           </div>
           <ul className="p-1.5">
             {account.map((item) => (
@@ -153,7 +164,9 @@ export function UserCard({
   const { t } = useI18n();
   const dark = tone === "dark";
   return (
-    <div className={`flex items-center justify-between gap-2 rounded-2xl p-2.5 ${dark ? "bg-white/10" : "bg-white shadow-card"}`}>
+    <div
+      className={`flex items-center justify-between gap-2 rounded-2xl p-2.5 ${dark ? "bg-white/10" : "bg-white shadow-card"}`}
+    >
       <div className="flex min-w-0 items-center gap-3">
         <span
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ${dark ? "bg-mint text-primary" : "bg-primary text-mint"}`}
@@ -162,8 +175,12 @@ export function UserCard({
           {initial(user.name)}
         </span>
         <div className="min-w-0">
-          <p className={`truncate text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}><bdi>{user.name}</bdi></p>
-          <p className={`truncate text-xs first-letter:uppercase ${dark ? "text-mint" : "text-secondary"}`}>{t.roles[user.role]}</p>
+          <p className={`truncate text-sm font-semibold ${dark ? "text-white" : "text-ink"}`}>
+            <bdi>{user.name}</bdi>
+          </p>
+          <p className={`truncate text-xs first-letter:uppercase ${dark ? "text-mint" : "text-secondary"}`}>
+            {t.roles[user.role]}
+          </p>
         </div>
       </div>
       {action}
@@ -183,7 +200,9 @@ export function LogoutIconButton({ tone = "light" }: { tone?: "light" | "dark" }
       aria-label={pending ? t.nav.loggingOut : t.nav.logOut}
       title={t.nav.logOut}
       className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-60 ${
-        tone === "dark" ? "text-white/70 hover:bg-white/15 hover:text-white" : "text-muted hover:bg-danger/10 hover:text-danger"
+        tone === "dark"
+          ? "text-white/70 hover:bg-white/15 hover:text-white"
+          : "text-muted hover:bg-danger/10 hover:text-danger"
       }`}
     >
       <LogOut className="h-4.5 w-4.5 rtl:-scale-x-100" aria-hidden />
@@ -214,7 +233,9 @@ function PublicMobileMenu({ user }: { user: NavUserInfo }) {
       {(close) => (
         <>
           {user ? (
-            <div className="mb-4"><UserCard user={user} tone="dark" /></div>
+            <div className="mb-4">
+              <UserCard user={user} tone="dark" />
+            </div>
           ) : (
             <div className="mb-4 grid grid-cols-2 gap-2">
               <Link href="/login" onClick={close} className={button("light", "md")}>

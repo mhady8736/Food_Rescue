@@ -33,9 +33,12 @@ export function PhotoPicker({
   // A temporary browser URL for the chosen file; released when it changes or the form closes.
   const file = value.kind === "file" ? value.file : null;
   const preview = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => {
-    if (preview) URL.revokeObjectURL(preview);
-  }, [preview]);
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
 
   async function pick(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -67,7 +70,15 @@ export function PhotoPicker({
             // eslint-disable-next-line @next/next/no-img-element -- a local preview (blob:) or our own route
             <img src={showing} alt={t.donationForm.photo} className="h-full w-full object-cover" />
           ) : (
-            <DonationPhoto imageFile={null} foodType={foodType || "other"} alt="" className="h-full w-full" label={t.donationForm.noPhoto} iconClass="text-5xl" fallback="icon" />
+            <DonationPhoto
+              imageFile={null}
+              foodType={foodType || "other"}
+              alt=""
+              className="h-full w-full"
+              label={t.donationForm.noPhoto}
+              iconClass="text-5xl"
+              fallback="icon"
+            />
           )}
         </div>
 
@@ -91,7 +102,7 @@ export function PhotoPicker({
                   inputRef.current?.click();
                 }
               }}
-              className="inline-flex h-10 cursor-pointer items-center rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/4 focus:outline-none focus:ring-2 focus:ring-mint"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/4 focus:ring-2 focus:ring-mint focus:outline-none"
             >
               {hasPhoto ? t.donationForm.replacePhoto : t.donationForm.choosePhoto}
             </label>
@@ -117,9 +128,15 @@ export function PhotoPicker({
               </button>
             )}
           </div>
-          <p id={`${inputId}-hint`} className="text-xs text-muted">{t.donationForm.photoHint}</p>
+          <p id={`${inputId}-hint`} className="text-xs text-muted">
+            {t.donationForm.photoHint}
+          </p>
           {value.kind === "remove" && <p className="text-xs text-muted">{t.donationForm.photoWillBeRemoved}</p>}
-          {message && <p role="alert" className="text-sm text-danger">{message}</p>}
+          {message && (
+            <p role="alert" className="text-sm text-danger">
+              {message}
+            </p>
+          )}
         </div>
       </div>
     </div>

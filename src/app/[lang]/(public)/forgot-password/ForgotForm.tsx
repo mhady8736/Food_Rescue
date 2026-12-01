@@ -28,7 +28,11 @@ export function ForgotForm() {
     setErrors({});
     setPending(true);
     try {
-      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const fields = fieldErrors(data);
@@ -46,11 +50,17 @@ export function ForgotForm() {
   }
 
   async function sendCode(email: string) {
-    if (await post("/api/auth/forgot-password", { email })) setStep({ kind: "code", email: email.trim().toLowerCase() });
+    if (await post("/api/auth/forgot-password", { email }))
+      setStep({ kind: "code", email: email.trim().toLowerCase() });
   }
 
-  const fieldError = (name: string) => (errors[name] ? <p className="mt-1.5 text-sm text-danger">{errors[name]}</p> : null);
-  const alert = error && <p role="alert" className={errorBoxClass}>{error}</p>;
+  const fieldError = (name: string) =>
+    errors[name] ? <p className="mt-1.5 text-sm text-danger">{errors[name]}</p> : null;
+  const alert = error && (
+    <p role="alert" className={errorBoxClass}>
+      {error}
+    </p>
+  );
 
   if (step.kind === "done") {
     return (
@@ -88,7 +98,9 @@ export function ForgotForm() {
       >
         <p role="status" className="flex items-start gap-3 rounded-2xl bg-surface p-4 text-sm text-muted">
           <Mail className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
-          <span><WithEmail text={t.forgot.sentText} email={step.email} /></span>
+          <span>
+            <WithEmail text={t.forgot.sentText} email={step.email} />
+          </span>
         </p>
         <div>
           <CodeInput id="code" label={t.forgot.codeLabel} />
@@ -96,10 +108,20 @@ export function ForgotForm() {
         </div>
         <div>
           <div className="mb-1.5 flex items-baseline justify-between gap-2">
-            <label htmlFor="newPassword" className="text-sm font-medium text-ink">{t.forgot.newPassword}</label>
-            <span id="new-password-hint" className="text-xs text-muted">{t.forgot.newPasswordHint}</span>
+            <label htmlFor="newPassword" className="text-sm font-medium text-ink">
+              {t.forgot.newPassword}
+            </label>
+            <span id="new-password-hint" className="text-xs text-muted">
+              {t.forgot.newPasswordHint}
+            </span>
           </div>
-          <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" meter describedBy="new-password-hint" />
+          <PasswordInput
+            id="newPassword"
+            name="newPassword"
+            autoComplete="new-password"
+            meter
+            describedBy="new-password-hint"
+          />
           {fieldError("newPassword")}
         </div>
         {alert}
@@ -107,10 +129,22 @@ export function ForgotForm() {
           {pending ? t.forgot.resetting : t.forgot.reset}
         </button>
         <div className="flex flex-wrap justify-between gap-3 text-sm">
-          <button type="button" onClick={() => sendCode(step.email)} disabled={pending} className="font-semibold text-secondary hover:text-primary hover:underline disabled:opacity-60">
+          <button
+            type="button"
+            onClick={() => sendCode(step.email)}
+            disabled={pending}
+            className="font-semibold text-secondary hover:text-primary hover:underline disabled:opacity-60"
+          >
             {t.forgot.resend}
           </button>
-          <button type="button" onClick={() => { setError(null); setStep({ kind: "email" }); }} className="font-semibold text-muted hover:text-primary hover:underline">
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              setStep({ kind: "email" });
+            }}
+            className="font-semibold text-muted hover:text-primary hover:underline"
+          >
             {t.forgot.otherEmail}
           </button>
         </div>
@@ -128,8 +162,18 @@ export function ForgotForm() {
       noValidate
     >
       <div>
-        <label htmlFor="email" className={labelClass}>{t.forgot.email}</label>
-        <input id="email" name="email" type="email" dir="ltr" required autoComplete="email" className={`${inputClass} rtl:text-right`} />
+        <label htmlFor="email" className={labelClass}>
+          {t.forgot.email}
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          dir="ltr"
+          required
+          autoComplete="email"
+          className={`${inputClass} rtl:text-right`}
+        />
         {fieldError("email")}
       </div>
       {alert}
@@ -137,7 +181,9 @@ export function ForgotForm() {
         {pending ? t.forgot.sending : t.forgot.sendCode}
       </button>
       <p className="text-center text-sm">
-        <Link href="/login" className="font-semibold text-secondary hover:text-primary hover:underline">{t.forgot.back}</Link>
+        <Link href="/login" className="font-semibold text-secondary hover:text-primary hover:underline">
+          {t.forgot.back}
+        </Link>
       </p>
     </form>
   );

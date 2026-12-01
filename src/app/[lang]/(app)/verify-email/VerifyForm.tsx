@@ -63,7 +63,11 @@ export function VerifyForm({ initialWait }: { initialWait: number }) {
       <div>
         <CodeInput id="code" label={t.verify.codeLabel} />
       </div>
-      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
+      {error && (
+        <p role="alert" className={errorBoxClass}>
+          {error}
+        </p>
+      )}
       <button type="submit" disabled={pending} className={button("primary", "lg", "w-full")}>
         {pending ? t.verify.submitting : t.verify.submit}
       </button>

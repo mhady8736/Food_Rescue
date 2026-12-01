@@ -22,7 +22,6 @@ export const publicUserSelect = {
   emailVerifiedAt: true,
 } as const;
 
-
 /**
  * The user behind the session cookie, or null. A token whose session version is older than the
  * user's (the password was reset or changed since) is refused: that is how old sessions end.

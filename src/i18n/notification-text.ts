@@ -20,8 +20,7 @@ export function notificationText(
   params: NotificationParams | string | null | undefined,
   fallback = "",
 ): string {
-  const data: NotificationParams | null =
-    typeof params === "string" ? safeParse(params) : (params ?? null);
+  const data: NotificationParams | null = typeof params === "string" ? safeParse(params) : (params ?? null);
   const template = t.notifications.messages[type as keyof Dictionary["notifications"]["messages"]];
   if (!data || !template) return fallback;
 

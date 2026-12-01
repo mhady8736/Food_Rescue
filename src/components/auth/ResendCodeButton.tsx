@@ -60,7 +60,9 @@ export function ResendCodeButton({
         <RotateCw className="h-4 w-4" aria-hidden />
         {pending ? t.verify.resending : wait > 0 ? fmt(t.verify.resendIn, { seconds: wait }) : t.verify.resend}
       </button>
-      <span role="status" className={`text-sm ${message?.ok ? "text-secondary" : "text-danger"}`}>{message?.text}</span>
+      <span role="status" className={`text-sm ${message?.ok ? "text-secondary" : "text-danger"}`}>
+        {message?.text}
+      </span>
     </span>
   );
 }

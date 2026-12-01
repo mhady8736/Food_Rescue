@@ -5,12 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  errorBoxClass,
-  inputClass,
-  labelClass,
-  primaryButtonClass,
-} from "@/components/form-styles";
+import { errorBoxClass, inputClass, labelClass, primaryButtonClass } from "@/components/form-styles";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { useI18n } from "@/i18n/client";
 
@@ -52,21 +47,32 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div>
-        <label htmlFor="email" className={labelClass}>{t.login.email}</label>
+        <label htmlFor="email" className={labelClass}>
+          {t.login.email}
+        </label>
         <input id="email" name="email" type="email" dir="ltr" required autoComplete="email" className={inputClass} />
       </div>
 
       <div>
         <div className="mb-1.5 flex items-baseline justify-between gap-2">
-          <label htmlFor="password" className="text-sm font-medium text-ink">{t.login.password}</label>
-          <Link href="/forgot-password" className="text-xs font-semibold text-secondary hover:text-primary hover:underline">
+          <label htmlFor="password" className="text-sm font-medium text-ink">
+            {t.login.password}
+          </label>
+          <Link
+            href="/forgot-password"
+            className="text-xs font-semibold text-secondary hover:text-primary hover:underline"
+          >
             {t.forgot.link}
           </Link>
         </div>
         <PasswordInput id="password" name="password" autoComplete="current-password" />
       </div>
 
-      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
+      {error && (
+        <p role="alert" className={errorBoxClass}>
+          {error}
+        </p>
+      )}
 
       <button type="submit" disabled={pending} className={primaryButtonClass}>
         {pending ? t.login.submitting : t.login.submit}

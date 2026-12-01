@@ -86,13 +86,25 @@ function FieldError({ message }: { message?: string }) {
 }
 
 /** One numbered card of the form ("Step 01 · Food type"). */
-function Section({ n, title, aside, children }: { n: number; title: React.ReactNode; aside?: React.ReactNode; children: React.ReactNode }) {
+function Section({
+  n,
+  title,
+  aside,
+  children,
+}: {
+  n: number;
+  title: React.ReactNode;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   const { t } = useI18n();
   return (
     <section className={`${card} p-5 sm:p-7`}>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-secondary">{fmt(t.home.stepLabel, { n: `0${n}` })}</p>
+          <p className="text-[11px] font-semibold tracking-widest text-secondary uppercase">
+            {fmt(t.home.stepLabel, { n: `0${n}` })}
+          </p>
           <h2 className="mt-1 text-lg font-semibold text-ink">{title}</h2>
         </div>
         {aside}
@@ -250,8 +262,12 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
   const pinLat = Number(coords.lat);
   const pinLng = Number(coords.lng);
   const pin =
-    coords.lat.trim() !== "" && coords.lng.trim() !== "" && Number.isFinite(pinLat) && Number.isFinite(pinLng) &&
-    Math.abs(pinLat) <= 90 && Math.abs(pinLng) <= 180
+    coords.lat.trim() !== "" &&
+    coords.lng.trim() !== "" &&
+    Number.isFinite(pinLat) &&
+    Number.isFinite(pinLng) &&
+    Math.abs(pinLat) <= 90 &&
+    Math.abs(pinLng) <= 180
       ? { lat: pinLat, lng: pinLng }
       : null;
 
@@ -264,12 +280,18 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
         className="space-y-6"
         noValidate
       >
-        {formError && <p role="alert" className={errorBoxClass}>{formError}</p>}
+        {formError && (
+          <p role="alert" className={errorBoxClass}>
+            {formError}
+          </p>
+        )}
 
         <Section n={1} title={t.donationForm.foodType}>
           <fieldset>
             <legend className="sr-only">{t.donationForm.foodType}</legend>
-            <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${errors.foodType ? "rounded-2xl ring-2 ring-danger/40 ring-offset-4" : ""}`}>
+            <div
+              className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${errors.foodType ? "rounded-2xl ring-2 ring-danger/40 ring-offset-4" : ""}`}
+            >
               {FOOD_TYPES.map((type) => {
                 const Icon = FOOD_ICONS[type] ?? UtensilsCrossed;
                 const on = foodType === type;
@@ -288,12 +310,17 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
                       onChange={() => setFoodType(type)}
                       className="sr-only"
                     />
-                    <span className={`flex h-10 w-10 items-center justify-center rounded-full ${on ? "bg-primary text-white" : "bg-white text-secondary"}`}>
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-full ${on ? "bg-primary text-white" : "bg-white text-secondary"}`}
+                    >
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="text-sm font-semibold leading-snug text-ink">{f.food(type)}</span>
+                    <span className="text-sm leading-snug font-semibold text-ink">{f.food(type)}</span>
                     {on && (
-                      <span className="absolute inset-e-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white" aria-hidden>
+                      <span
+                        className="absolute inset-e-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white"
+                        aria-hidden
+                      >
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                     )}
@@ -307,7 +334,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
 
         <Section n={2} title={t.donationForm.description}>
           <div>
-            <label htmlFor="description" className="sr-only">{t.donationForm.description}</label>
+            <label htmlFor="description" className="sr-only">
+              {t.donationForm.description}
+            </label>
             <textarea
               id="description"
               dir="auto"
@@ -324,7 +353,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
         <Section n={3} title={t.donationForm.sectionAmount}>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="quantity" className={labelClass}>{t.donationForm.quantity}</label>
+              <label htmlFor="quantity" className={labelClass}>
+                {t.donationForm.quantity}
+              </label>
               <input
                 id="quantity"
                 name="quantity"
@@ -338,16 +369,22 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
               <FieldError message={errors.quantity} />
             </div>
             <div>
-              <label htmlFor="unit" className={labelClass}>{t.donationForm.unit}</label>
+              <label htmlFor="unit" className={labelClass}>
+                {t.donationForm.unit}
+              </label>
               <select
                 id="unit"
                 name="unit"
                 defaultValue={initial?.unit ?? ""}
                 className={`${inputClass} ${err("unit")}`}
               >
-                <option value="" disabled>{t.donationForm.chooseUnit}</option>
+                <option value="" disabled>
+                  {t.donationForm.chooseUnit}
+                </option>
                 {UNITS.map((unit) => (
-                  <option key={unit} value={unit}>{f.unitName(unit)}</option>
+                  <option key={unit} value={unit}>
+                    {f.unitName(unit)}
+                  </option>
                 ))}
               </select>
               <FieldError message={errors.unit} />
@@ -355,7 +392,14 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
           </div>
         </Section>
 
-        <Section n={4} title={<>{t.donationForm.photo} <span className="text-sm font-normal text-muted">{t.common.optional}</span></>}>
+        <Section
+          n={4}
+          title={
+            <>
+              {t.donationForm.photo} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
+            </>
+          }
+        >
           <PhotoPicker
             existing={initial?.imageFile ?? null}
             foodType={foodType}
@@ -371,7 +415,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
         <Section n={5} title={t.donationForm.sectionWhen}>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="pickupStart" className={labelClass}>{t.donationForm.pickupFrom}</label>
+              <label htmlFor="pickupStart" className={labelClass}>
+                {t.donationForm.pickupFrom}
+              </label>
               <input
                 id="pickupStart"
                 name="pickupStart"
@@ -382,7 +428,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
               <FieldError message={errors.pickupStart} />
             </div>
             <div>
-              <label htmlFor="pickupEnd" className={labelClass}>{t.donationForm.pickupUntil}</label>
+              <label htmlFor="pickupEnd" className={labelClass}>
+                {t.donationForm.pickupUntil}
+              </label>
               <input
                 id="pickupEnd"
                 name="pickupEnd"
@@ -393,7 +441,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
               <FieldError message={errors.pickupEnd} />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="expiryTime" className={labelClass}>{t.donationForm.expiresAt}</label>
+              <label htmlFor="expiryTime" className={labelClass}>
+                {t.donationForm.expiresAt}
+              </label>
               <input
                 id="expiryTime"
                 name="expiryTime"
@@ -423,7 +473,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
           }
         >
           <div>
-            <label htmlFor="address" className={labelClass}>{t.donationForm.pickupAddress}</label>
+            <label htmlFor="address" className={labelClass}>
+              {t.donationForm.pickupAddress}
+            </label>
             <input
               id="address"
               name="address"
@@ -433,7 +485,11 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
             />
             <FieldError message={errors.address} />
           </div>
-          {locationMessage && <p role="status" className="text-xs text-muted">{locationMessage}</p>}
+          {locationMessage && (
+            <p role="status" className="text-xs text-muted">
+              {locationMessage}
+            </p>
+          )}
 
           <div className={locationError ? "rounded-2xl ring-2 ring-danger/40 ring-offset-4" : ""}>
             <p className="mb-2 text-xs text-muted">{t.map.pickHint}</p>
@@ -448,7 +504,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="lat" className="mb-1 block text-xs text-muted">{t.donationForm.latitude}</label>
+                <label htmlFor="lat" className="mb-1 block text-xs text-muted">
+                  {t.donationForm.latitude}
+                </label>
                 <input
                   id="lat"
                   dir="ltr"
@@ -460,7 +518,9 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
                 />
               </div>
               <div>
-                <label htmlFor="lng" className="mb-1 block text-xs text-muted">{t.donationForm.longitude}</label>
+                <label htmlFor="lng" className="mb-1 block text-xs text-muted">
+                  {t.donationForm.longitude}
+                </label>
                 <input
                   id="lng"
                   dir="ltr"
@@ -476,9 +536,18 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
           </div>
         </Section>
 
-        <Section n={7} title={<>{t.donationForm.notes} <span className="text-sm font-normal text-muted">{t.common.optional}</span></>}>
+        <Section
+          n={7}
+          title={
+            <>
+              {t.donationForm.notes} <span className="text-sm font-normal text-muted">{t.common.optional}</span>
+            </>
+          }
+        >
           <div>
-            <label htmlFor="notes" className="sr-only">{t.donationForm.notes}</label>
+            <label htmlFor="notes" className="sr-only">
+              {t.donationForm.notes}
+            </label>
             <textarea
               id="notes"
               dir="auto"
@@ -504,7 +573,12 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
       </form>
 
       <aside className="max-lg:order-first max-lg:hidden">
-        <DonationPreview draft={{ ...draft, foodType }} photo={photo} existingPhoto={initial?.imageFile ?? null} donorName={donorName} />
+        <DonationPreview
+          draft={{ ...draft, foodType }}
+          photo={photo}
+          existingPhoto={initial?.imageFile ?? null}
+          donorName={donorName}
+        />
       </aside>
     </div>
   );

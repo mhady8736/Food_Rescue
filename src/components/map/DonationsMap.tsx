@@ -65,11 +65,21 @@ export default function DonationsMap({
             <Popup>
               {/* [&_p]:m-0!: Leaflet gives every <p> in a popup a big margin */}
               <div dir={dir} className="flex min-w-40 flex-col items-start gap-1 text-start font-sans [&_p]:m-0!">
-                <DonationPhoto imageFile={m.imageFile} foodType={m.foodType} alt="" className="mb-1 h-24 w-44 rounded-md" iconClass="text-3xl" size="popup" />
+                <DonationPhoto
+                  imageFile={m.imageFile}
+                  foodType={m.foodType}
+                  alt=""
+                  className="mb-1 h-24 w-44 rounded-md"
+                  iconClass="text-3xl"
+                  size="popup"
+                />
                 <p className="text-xs font-medium text-forest">{m.food}</p>
                 <p className="font-heading text-base font-semibold text-primary">{m.quantity}</p>
                 <p className={`text-xs ${m.soon ? "font-semibold text-[#b4561a]" : "text-muted"}`}>{m.expires}</p>
-                <Link href={`/donations/${m.id}`} className="inline-block pt-1 text-sm font-semibold text-forest underline">
+                <Link
+                  href={`/donations/${m.id}`}
+                  className="inline-block pt-1 text-sm font-semibold text-forest underline"
+                >
                   {t.map.viewDetails}
                 </Link>
               </div>
@@ -96,7 +106,10 @@ export default function DonationsMap({
 /** Fit the view around all pins and the visitor (dashboard "near you" map). */
 function FitAll({ markers, user }: { markers: DonationMarker[]; user: { lat: number; lng: number } | null }) {
   const map = useMap();
-  const points = [...markers.map((m) => [m.lat, m.lng] as [number, number]), ...(user ? [[user.lat, user.lng] as [number, number]] : [])];
+  const points = [
+    ...markers.map((m) => [m.lat, m.lng] as [number, number]),
+    ...(user ? [[user.lat, user.lng] as [number, number]] : []),
+  ];
   const key = points.map((p) => p.join(",")).join(";");
   useEffect(() => {
     if (points.length === 0) return;

@@ -19,14 +19,16 @@ export function Tabs({
             <Link
               href={tab.href}
               aria-current={tab.active ? "page" : undefined}
-              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 tab.active ? "bg-white text-primary shadow-sm" : "text-muted hover:text-primary"
               }`}
             >
               {tab.active && <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden />}
               {tab.label}
               {tab.count !== undefined && (
-                <span className={`rounded-full px-2 py-0.5 text-xs ${tab.active ? "bg-mint/60 text-mint-ink" : "bg-white/70 text-muted"}`}>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs ${tab.active ? "bg-mint/60 text-mint-ink" : "bg-white/70 text-muted"}`}
+                >
                   {tab.count}
                 </span>
               )}

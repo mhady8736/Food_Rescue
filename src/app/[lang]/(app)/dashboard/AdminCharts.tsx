@@ -28,7 +28,14 @@ function useChart() {
   const axes = (
     <>
       <CartesianGrid vertical={false} stroke={GRID} />
-      <XAxis dataKey="label" reversed={rtl} tick={tickStyle} tickMargin={8} interval="preserveStartEnd" minTickGap={24} />
+      <XAxis
+        dataKey="label"
+        reversed={rtl}
+        tick={tickStyle}
+        tickMargin={8}
+        interval="preserveStartEnd"
+        minTickGap={24}
+      />
       <YAxis
         allowDecimals={false}
         orientation={rtl ? "right" : "left"}
@@ -52,8 +59,26 @@ export function TwoLinesChart({ data, names }: { data: Point[]; names: [string, 
         <LineChart accessibilityLayer={false} data={data} margin={margin}>
           {axes}
           <Tooltip {...tooltip} cursor={{ stroke: INK_MUTED, strokeDasharray: "3 3" }} />
-          <Line isAnimationActive={false} type="linear" dataKey="a" name={names[0]} stroke={SERIES_A} strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }} />
-          <Line isAnimationActive={false} type="linear" dataKey="b" name={names[1]} stroke={SERIES_B} strokeWidth={2} dot={false} activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }} />
+          <Line
+            isAnimationActive={false}
+            type="linear"
+            dataKey="a"
+            name={names[0]}
+            stroke={SERIES_A}
+            strokeWidth={2}
+            dot={false}
+            activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }}
+          />
+          <Line
+            isAnimationActive={false}
+            type="linear"
+            dataKey="b"
+            name={names[1]}
+            stroke={SERIES_B}
+            strokeWidth={2}
+            dot={false}
+            activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }}
+          />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -69,8 +94,27 @@ export function StackedBarsChart({ data, names }: { data: Point[]; names: [strin
         <BarChart accessibilityLayer={false} data={data} margin={margin}>
           {axes}
           <Tooltip {...tooltip} cursor={{ fill: "rgba(26,67,49,0.06)" }} />
-          <Bar isAnimationActive={false} dataKey="a" name={names[0]} stackId="s" fill={SERIES_A} stroke="#fff" strokeWidth={1} maxBarSize={18} />
-          <Bar isAnimationActive={false} dataKey="b" name={names[1]} stackId="s" fill={SERIES_B} stroke="#fff" strokeWidth={1} radius={[4, 4, 0, 0]} maxBarSize={18} />
+          <Bar
+            isAnimationActive={false}
+            dataKey="a"
+            name={names[0]}
+            stackId="s"
+            fill={SERIES_A}
+            stroke="#fff"
+            strokeWidth={1}
+            maxBarSize={18}
+          />
+          <Bar
+            isAnimationActive={false}
+            dataKey="b"
+            name={names[1]}
+            stackId="s"
+            fill={SERIES_B}
+            stroke="#fff"
+            strokeWidth={1}
+            radius={[4, 4, 0, 0]}
+            maxBarSize={18}
+          />
         </BarChart>
       </ResponsiveContainer>
     </div>

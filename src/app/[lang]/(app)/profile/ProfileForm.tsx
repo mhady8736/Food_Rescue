@@ -101,7 +101,9 @@ export function ProfileForm({
       <SettingsCard icon={UserRound} title={t.profile.detailsTitle} text={t.profile.detailsText}>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="name" className={labelClass}>{t.profile.name}</label>
+            <label htmlFor="name" className={labelClass}>
+              {t.profile.name}
+            </label>
             <input id="name" name="name" defaultValue={user.name} required autoComplete="name" className={inputClass} />
             {fieldError("name")}
           </div>
@@ -122,13 +124,21 @@ export function ProfileForm({
           </div>
           <div className="sm:col-span-2">
             <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-              <label htmlFor="email" className="text-sm font-medium text-ink">{t.profile.email}</label>
+              <label htmlFor="email" className="text-sm font-medium text-ink">
+                {t.profile.email}
+              </label>
               <span className="inline-flex items-center gap-1 text-xs text-muted">
                 <Lock className="h-3.5 w-3.5" aria-hidden />
                 {t.profile.emailLocked}
               </span>
             </div>
-            <input id="email" value={email} readOnly dir="ltr" className={`${inputClass} cursor-not-allowed text-muted rtl:text-right`} />
+            <input
+              id="email"
+              value={email}
+              readOnly
+              dir="ltr"
+              className={`${inputClass} cursor-not-allowed text-muted rtl:text-right`}
+            />
           </div>
         </div>
       </SettingsCard>
@@ -164,7 +174,11 @@ export function ProfileForm({
             />
             {fieldError("address")}
           </div>
-          {locationError && <p role="alert" className="text-xs text-danger">{locationError}</p>}
+          {locationError && (
+            <p role="alert" className="text-xs text-danger">
+              {locationError}
+            </p>
+          )}
           <div className="relative h-64 overflow-hidden rounded-2xl sm:h-72">
             <LocationPickerLazy
               value={coords}
@@ -195,14 +209,23 @@ export function ProfileForm({
               </button>
             )}
           </div>
-          <p className="text-xs text-muted">{t.map.pickHint} {t.profile.locationHint}</p>
+          <p className="text-xs text-muted">
+            {t.map.pickHint} {t.profile.locationHint}
+          </p>
           {fieldError("lat")}
         </div>
       </SettingsCard>
 
-      {error && <p role="alert" className={errorBoxClass}>{error}</p>}
+      {error && (
+        <p role="alert" className={errorBoxClass}>
+          {error}
+        </p>
+      )}
       {done && (
-        <p role="status" className="flex items-center gap-2 rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink">
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink"
+        >
           <Check className="h-4 w-4" aria-hidden />
           {t.profile.saved}
         </p>

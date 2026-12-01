@@ -26,7 +26,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} dir={dirOf(lang)} className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-cream font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
         <I18nProvider locale={lang} dict={getDictionary(lang)}>
           {/* The navbar + footer, or the app shell, come from the (public) and (app) layouts. */}
           {children}

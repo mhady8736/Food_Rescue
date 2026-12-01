@@ -30,9 +30,18 @@ export async function getAdminCounters() {
     db.reservation.groupBy({ by: ["status"], _count: { _all: true } }),
   ]);
   return {
-    users: tally(ROLES, users.map((g) => ({ key: g.role, n: g._count._all }))),
-    donations: tally(DONATION_STATUSES, donations.map((g) => ({ key: g.status, n: g._count._all }))),
-    reservations: tally(RESERVATION_STATUSES, reservations.map((g) => ({ key: g.status, n: g._count._all }))),
+    users: tally(
+      ROLES,
+      users.map((g) => ({ key: g.role, n: g._count._all })),
+    ),
+    donations: tally(
+      DONATION_STATUSES,
+      donations.map((g) => ({ key: g.status, n: g._count._all })),
+    ),
+    reservations: tally(
+      RESERVATION_STATUSES,
+      reservations.map((g) => ({ key: g.status, n: g._count._all })),
+    ),
   };
 }
 

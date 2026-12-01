@@ -56,11 +56,16 @@ async function Forms() {
         <div className={`${card} p-6`}>
           <p className={eyebrow}>{t.profile.accountTitle}</p>
           <div className="mt-4 flex items-center gap-3">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-xl font-bold text-mint" aria-hidden>
+            <span
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-xl font-bold text-mint"
+              aria-hidden
+            >
               {user.name.trim().charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="truncate font-heading text-lg font-semibold text-ink"><bdi>{user.name}</bdi></p>
+              <p className="truncate font-heading text-lg font-semibold text-ink">
+                <bdi>{user.name}</bdi>
+              </p>
               <p className="text-sm text-secondary first-letter:uppercase">{t.roles[user.role]}</p>
             </div>
           </div>
@@ -73,7 +78,8 @@ async function Forms() {
               <li className="flex items-center gap-2">
                 <Star className="h-4 w-4 shrink-0 fill-accent text-accent" aria-hidden />
                 {user.ratingCount > 0
-                  ? plural(locale, t.dashboard.ratingBasedOn, user.ratingCount) + ` · ${f.number(Number(user.ratingAverage.toFixed(1)))} / ${f.number(5)}`
+                  ? plural(locale, t.dashboard.ratingBasedOn, user.ratingCount) +
+                    ` · ${f.number(Number(user.ratingAverage.toFixed(1)))} / ${f.number(5)}`
                   : t.dashboard.noRatingYet}
               </li>
             )}
