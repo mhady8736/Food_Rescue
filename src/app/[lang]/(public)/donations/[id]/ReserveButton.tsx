@@ -42,7 +42,7 @@ export function ReserveButton({ donationId }: { donationId: number }) {
         type="button"
         onClick={reserve}
         disabled={pending}
-        className={button("accent", "lg", "w-full")}
+        className={button("primary", "lg", "w-full")}
       >
         <HandHeart className="h-5 w-5" aria-hidden />
         {pending ? t.donation.reserving : t.donation.reserveNow}

@@ -373,6 +373,16 @@ const en = {
     confirmedText: "Confirmed! The donor's phone is on your Reservations page.",
     completedText: "You picked this up. Thank you for rescuing food!",
     goToReservations: "Go to my reservations →",
+    idLabel: "Donation #{id}",
+    postedAgo: "Posted {ago}",
+    aboutTitle: "About this food",
+    locationTitle: "Pickup location",
+    getDirections: "Get directions",
+    ownerControls: "Your donation",
+    reserveTitle: "Reserve this food",
+    free: "Free",
+    viewProfile: "View profile and donations",
+    breadcrumb: "Breadcrumb",
   },
 
   donationForm: {

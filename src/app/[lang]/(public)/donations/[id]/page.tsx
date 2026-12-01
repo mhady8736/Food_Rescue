@@ -1,16 +1,35 @@
-// /donations/[id]: full details. The owner sees Edit/Delete and who reserved it;
-// receivers see "Reserve now" and, after reserving, their reservation status.
-import { ArrowRight, CalendarClock, Clock, ExternalLink, MapPin, Pencil, Phone, Star, StickyNote, Timer } from "lucide-react";
+// /donations/[id]: full details (design: food_rescue_donation_details).
+// Start column: photo, the key facts, the description and the donor's notes.
+// End column: title + time left, what this visitor can do (reserve / owner controls),
+// the donor, and the pickup location on a small map.
+// The owner sees Edit/Delete and who reserved it; receivers see "Reserve now" and,
+// after reserving, their reservation status.
+import {
+  ArrowRight,
+  CalendarClock,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Navigation,
+  Package,
+  Pencil,
+  Phone,
+  Star,
+  StickyNote,
+  Timer,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { DonationPhoto } from "@/components/DonationPhoto";
+import { PinMapLazy } from "@/components/map/MapLoaders";
 import { StatusBadge } from "@/components/StatusBadge";
 import { button } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
-import { card, noArrow } from "@/components/ui/styles";
+import { card, eyebrow, noArrow } from "@/components/ui/styles";
 import { fmt, plural } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
 import { getI18n, pageTitle } from "@/i18n/server";
@@ -27,16 +46,10 @@ export async function generateMetadata(): Promise<Metadata> {
 const Forward = () => <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />;
 
 export default async function DonationPage({ params }: PageProps<"/[lang]/donations/[id]">) {
-  const { t } = await getI18n();
-
   return (
     <main className="flex-1 pb-16">
       <Container className="pt-6 sm:pt-8">
-        <Link href="/donations" className="inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:text-primary">
-          <ArrowRight className="h-4 w-4 rotate-180 rtl:rotate-0" aria-hidden />
-          {noArrow(t.donation.back)}
-        </Link>
-        <Suspense fallback={<div className="mt-6 h-[28rem] animate-pulse rounded-3xl bg-surface" />}>
+        <Suspense fallback={<div className="mt-8 h-[32rem] animate-pulse rounded-[28px] bg-surface" />}>
           <Details params={params} />
         </Suspense>
       </Container>
@@ -63,113 +76,169 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
   const now = new Date();
   const d = donation;
   const soon = expiresSoon(d.expiryTime, now);
+  const title = f.quantityOf(d.quantity, d.unit, d.foodType);
 
   return (
-    <article className="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
-      <div className="min-w-0">
-        <div className="overflow-hidden rounded-3xl border border-line shadow-card">
-          <DonationPhoto
-            imageFile={d.imageFile}
-            foodType={d.foodType}
-            alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
-            label={d.imageFile ? undefined : f.food(d.foodType)}
-            iconClass="text-6xl"
-            className="h-64 w-full sm:h-96"
-          />
+    <>
+      {/* breadcrumb: Browse food › Bakery › this donation */}
+      <nav aria-label={t.donation.breadcrumb}>
+        <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+          <li>
+            <Link href="/donations" className="hover:text-primary hover:underline">{t.nav.browseFood}</Link>
+          </li>
+          <li aria-hidden><ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" /></li>
+          <li>
+            <Link href={`/donations?foodType=${d.foodType}`} className="hover:text-primary hover:underline">{f.food(d.foodType)}</Link>
+          </li>
+          <li aria-hidden><ChevronRight className="h-3.5 w-3.5 rtl:-scale-x-100" /></li>
+          <li aria-current="page" className="font-medium text-ink">{fmt(t.donation.idLabel, { id: d.id })}</li>
+        </ol>
+      </nav>
+
+      <article className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        {/* ---------- start column. Phones: both columns melt into one list (max-lg:contents),
+            ordered photo, title, actions, facts, description, donor, location. */}
+        <div className="flex min-w-0 flex-col gap-6 max-lg:contents">
+          <div className="relative overflow-hidden rounded-[28px] bg-surface shadow-card max-lg:order-1">
+            <DonationPhoto
+              imageFile={d.imageFile}
+              foodType={d.foodType}
+              alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
+              className="aspect-[16/10] w-full"
+            />
+            <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
+              <span className="rounded-full bg-white/95"><StatusBadge status={d.status} /></span>
+              <span className="glass rounded-full px-3 py-0.5 text-xs font-semibold text-primary">{f.food(d.foodType)}</span>
+            </div>
+          </div>
+
+          {/* key facts */}
+          <dl className={`grid grid-cols-2 gap-px overflow-hidden max-lg:order-4 ${card} bg-line`}>
+            <Fact icon={Package} label={t.donationForm.quantity} value={f.quantity(d.quantity, d.unit)} />
+            <Fact icon={Clock} label={t.donation.pickupWindow} value={f.pickupWindow(d.pickupStart, d.pickupEnd)} />
+            <Fact icon={Timer} label={t.donation.expires} value={f.dateTime(d.expiryTime)} />
+            <Fact icon={CalendarClock} label={t.donation.posted} value={f.dateTime(d.createdAt)} />
+          </dl>
+
+          <section aria-labelledby="about-title" className={`${card} p-6 max-lg:order-5 sm:p-8`}>
+            <h2 id="about-title" className="text-xl font-semibold text-ink">{t.donation.aboutTitle}</h2>
+            <p dir="auto" className="mt-3 whitespace-pre-line text-lg leading-relaxed text-ink/85 rtl:text-right ltr:text-left">
+              {d.description}
+            </p>
+            {d.notes && (
+              <div className="mt-6 flex gap-3 rounded-2xl bg-surface p-5">
+                <StickyNote className="mt-0.5 h-5 w-5 shrink-0 text-accent-ink" aria-hidden />
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-ink">{t.donation.notesTitle}</h3>
+                  <p dir="auto" className="mt-1 whitespace-pre-line text-muted rtl:text-right ltr:text-left">{d.notes}</p>
+                </div>
+              </div>
+            )}
+          </section>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-mint/70 px-3 py-1 text-xs font-semibold text-primary">{f.food(d.foodType)}</span>
-          <StatusBadge status={d.status} />
-          {d.status === "available" && (
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
-                soon ? "bg-accent text-primary" : "bg-surface text-muted"
-              }`}
+        {/* ---------- end column */}
+        <aside className="flex flex-col gap-5 max-lg:contents">
+          <div className={`${card} p-6 max-lg:order-2`}>
+            <div className="flex items-center justify-between gap-2 text-xs text-muted">
+              <span className="font-semibold uppercase tracking-[0.08em]">{fmt(t.donation.idLabel, { id: d.id })}</span>
+              <span>{fmt(t.donation.postedAgo, { ago: f.timeAgo(d.createdAt, now) })}</span>
+            </div>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">{title}</h1>
+            {d.status === "available" && (
+              <div
+                className={`mt-5 flex items-start gap-3 rounded-2xl p-4 ${
+                  soon ? "bg-[#ffdad6]/60 text-danger" : "bg-accent-soft/60 text-accent-ink"
+                }`}
+              >
+                <Timer className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+                <p>
+                  <span className="block font-semibold">{f.expiresIn(d.expiryTime, now)}</span>
+                  <span className="text-sm opacity-90">
+                    {t.donation.expires}: {f.dateTime(d.expiryTime)}
+                  </span>
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="max-lg:order-3">
+            <Actions donation={d} user={user} />
+          </div>
+
+          {/* the donor */}
+          <div className={`${card} p-5 max-lg:order-6`}>
+            <p className={eyebrow}>{t.donation.donatedBy}</p>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-heading text-lg font-bold text-mint" aria-hidden>
+                {d.donor.name.trim().charAt(0).toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p dir="auto" className="truncate font-heading text-lg font-semibold text-ink rtl:text-right ltr:text-left">{d.donor.name}</p>
+                <p className="flex items-center gap-1 text-sm text-muted">
+                  {d.donor.ratingCount > 0 ? (
+                    <>
+                      <Star className="h-4 w-4 fill-accent text-accent" aria-hidden />
+                      {plural(locale, t.donation.reviews, d.donor.ratingCount, {
+                        rating: f.number(Number(d.donor.ratingAverage.toFixed(1))),
+                      }).replace(/^★\s*/, "")}
+                    </>
+                  ) : (
+                    t.donation.noReviews
+                  )}
+                </p>
+              </div>
+            </div>
+            <Link
+              href={`/users/${d.donor.id}`}
+              className="mt-4 flex items-center justify-between border-t border-line pt-3 text-sm font-semibold text-secondary hover:text-primary"
             >
-              <Timer className="h-3.5 w-3.5" aria-hidden />
-              {f.expiresIn(d.expiryTime, now)}
-            </span>
-          )}
-        </div>
+              {t.donation.viewProfile}
+              <Forward />
+            </Link>
+          </div>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
-          {f.quantityOf(d.quantity, d.unit, d.foodType)}
-        </h1>
-        <p dir="auto" className="mt-4 whitespace-pre-line text-lg leading-relaxed text-ink/85 rtl:text-right ltr:text-left">
-          {d.description}
-        </p>
-
-        <dl className="mt-8 grid gap-3 sm:grid-cols-2">
-          <Info icon={Clock} label={t.donation.pickupWindow} value={f.pickupWindow(d.pickupStart, d.pickupEnd)} />
-          <Info icon={Timer} label={t.donation.expires} value={f.dateTime(d.expiryTime)} />
-          <Info
-            icon={MapPin}
-            label={t.donation.address}
-            value={
+          {/* pickup location */}
+          <section aria-labelledby="location-title" className={`${card} p-5 max-lg:order-7`}>
+            <h2 id="location-title" className="flex items-center gap-2 font-semibold text-ink">
+              <MapPin className="h-5 w-5 text-secondary" aria-hidden />
+              {t.donation.locationTitle}
+            </h2>
+            <div className="mt-4 h-44 overflow-hidden rounded-2xl bg-surface">
+              <PinMapLazy lat={d.lat} lng={d.lng} label={t.donation.locationTitle} />
+            </div>
+            <p className="mt-3 text-sm">
+              <span className="sr-only">{t.donation.address}: </span>
+              <bdi>{d.address}</bdi>
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`}
+                target="_blank"
+                rel="noreferrer"
+                className={button("primary", "sm", "bg-mint! text-mint-ink! shadow-none! hover:bg-mint/70!")}
+              >
+                <Navigation className="h-4 w-4" aria-hidden />
+                {t.donation.getDirections}
+              </a>
               <a
                 href={`https://www.google.com/maps?q=${d.lat},${d.lng}`}
                 target="_blank"
                 rel="noreferrer"
-                title={t.donation.openInMaps}
-                className="inline-flex items-center gap-1 text-forest underline-offset-4 hover:underline"
+                className={button("ghost", "sm", "bg-surface")}
               >
-                <bdi>{d.address}</bdi>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" aria-hidden />
+                <ExternalLink className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+                Google Maps
               </a>
-            }
-          />
-          <Info icon={CalendarClock} label={t.donation.posted} value={f.dateTime(d.createdAt)} />
-        </dl>
-
-        {d.notes && (
-          <div className="mt-6 flex gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-5">
-            <StickyNote className="mt-0.5 h-5 w-5 shrink-0 text-accent-ink" aria-hidden />
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-accent-ink">{t.donation.notesTitle}</h2>
-              <p dir="auto" className="mt-1 whitespace-pre-line rtl:text-right ltr:text-left">{d.notes}</p>
             </div>
-          </div>
-        )}
-      </div>
-
-      <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-        <div className={`${card} p-5`}>
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t.donation.donatedBy}</p>
-          <div className="mt-3 flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest font-heading text-lg font-bold text-mint" aria-hidden>
-              {d.donor.name.trim().charAt(0).toUpperCase()}
-            </span>
-            <div className="min-w-0">
-              <Link
-                href={`/users/${d.donor.id}`}
-                dir="auto"
-                className="block truncate font-heading text-lg font-semibold text-primary hover:underline rtl:text-right ltr:text-left"
-              >
-                {d.donor.name}
-              </Link>
-              <p className="flex items-center gap-1 text-sm text-muted">
-                {d.donor.ratingCount > 0 ? (
-                  <>
-                    <Star className="h-4 w-4 fill-accent text-accent" aria-hidden />
-                    {plural(locale, t.donation.reviews, d.donor.ratingCount, {
-                      rating: f.number(Number(d.donor.ratingAverage.toFixed(1))),
-                    }).replace(/^★\s*/, "")}
-                  </>
-                ) : (
-                  t.donation.noReviews
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-        <Actions donation={d} user={user} />
-      </aside>
-    </article>
+          </section>
+        </aside>
+      </article>
+    </>
   );
 }
 
-function Info({
+function Fact({
   icon: Icon,
   label,
   value,
@@ -179,21 +248,19 @@ function Info({
   value: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-3 rounded-2xl border border-line bg-white p-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint/60 text-primary">
-        <Icon className="h-5 w-5" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <dt className="text-xs font-medium text-muted">{label}</dt>
-        <dd className="mt-0.5 font-medium text-ink">{value}</dd>
-      </div>
+    <div className="bg-white p-5">
+      <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+        <Icon className="h-4 w-4" aria-hidden />
+        {label}
+      </dt>
+      <dd className="mt-1.5 font-semibold text-ink">{value}</dd>
     </div>
   );
 }
 
 type Viewer = Awaited<ReturnType<typeof getCurrentUser>>;
 
-/** Side box: what this visitor can do with the donation. */
+/** What this visitor can do with the donation. */
 async function Actions({ donation, user }: { donation: DonationDetails; user: Viewer }) {
   const { t, f } = await getI18n();
   const isOwner = user?.id === donation.donorId;
@@ -203,33 +270,37 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
     const canEdit = donation.status === "available";
     const canDelete = donation.status !== "reserved" && !active;
     return (
-      <div className={`${card} space-y-4 p-5`}>
-        <p className="text-sm font-semibold text-primary">{t.donation.yourDonation}</p>
+      // design: the dark "owner controls" card
+      <div className="space-y-4 rounded-[20px] bg-primary p-5 text-white shadow-lift">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-mint">{t.donation.ownerControls}</p>
+          <span className="rounded-full bg-white/95"><StatusBadge status={donation.status} /></span>
+        </div>
         {active && (
-          <div className="rounded-xl border border-line bg-cream p-4">
+          <div className="rounded-2xl bg-white/10 p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted">{t.donation.reservedBy}</p>
-              <StatusBadge status={active.status} />
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/70">{t.donation.reservedBy}</p>
+              <span className="rounded-full bg-white/95"><StatusBadge status={active.status} /></span>
             </div>
-            <p dir="auto" className="mt-2 font-heading text-lg font-semibold text-primary rtl:text-right ltr:text-left">{active.receiver.name}</p>
+            <p dir="auto" className="mt-2 font-heading text-lg font-semibold rtl:text-right ltr:text-left">{active.receiver.name}</p>
             <p className="mt-1 text-sm">
               {canSeePhone(active.status) && active.receiver.phone ? (
-                <a href={`tel:${active.receiver.phone}`} className="inline-flex items-center gap-1.5 font-medium text-forest hover:underline">
+                <a href={`tel:${active.receiver.phone}`} className="inline-flex items-center gap-1.5 font-medium text-mint hover:underline">
                   <Phone className="h-4 w-4" aria-hidden />
                   <span dir="ltr">{active.receiver.phone}</span>
                 </a>
               ) : (
-                <span className="text-muted">{t.donation.phoneAfterConfirm}</span>
+                <span className="text-white/70">{t.donation.phoneAfterConfirm}</span>
               )}
             </p>
-            <Link href="/reservations" className={button("secondary", "sm", "mt-3 w-full")}>
+            <Link href="/reservations" className={button("light", "sm", "mt-3 w-full")}>
               {noArrow(t.donation.manageReservations)}
               <Forward />
             </Link>
           </div>
         )}
         {canEdit && !active && (
-          <Link href={`/donations/${donation.id}/edit`} className={button("primary", "md", "w-full")}>
+          <Link href={`/donations/${donation.id}/edit`} className={button("primary", "md", "w-full bg-white! text-primary! hover:bg-mint!")}>
             <Pencil className="h-4 w-4" aria-hidden />
             {t.donation.edit}
           </Link>
@@ -237,7 +308,7 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
         {canDelete ? (
           <DeleteDonationButton donationId={donation.id} />
         ) : (
-          <p className="text-sm text-muted">{t.donation.reservedCantChange}</p>
+          <p className="text-sm text-white/70">{t.donation.reservedCantChange}</p>
         )}
       </div>
     );
@@ -254,13 +325,13 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
         completed: t.donation.completedText,
       }[mine.status as "pending" | "confirmed" | "completed"];
       return (
-        <div className="rounded-2xl border border-forest/15 bg-mint/40 p-5">
+        <div className="rounded-[20px] border border-mint bg-mint/40 p-5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-primary">{t.donation.yourReservation}</p>
+            <p className="font-semibold text-ink">{t.donation.yourReservation}</p>
             <StatusBadge status={mine.status} />
           </div>
-          <p className="mt-2 text-sm leading-relaxed">{text}</p>
-          <Link href="/reservations" className={button("primary", "sm", "mt-4 w-full")}>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+          <Link href="/reservations" className={button("primary", "md", "mt-4 w-full")}>
             {noArrow(t.donation.goToReservations)}
             <Forward />
           </Link>
@@ -270,9 +341,9 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
 
     if (donation.status === "available") {
       return (
-        <div className={`${card} p-5`}>
+        <ReserveCard title={t.donation.reserveTitle} free={t.donation.free}>
           <ReserveButton donationId={donation.id} />
-        </div>
+        </ReserveCard>
       );
     }
   }
@@ -287,14 +358,26 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
 
   if (!user) {
     return (
-      <div className={`${card} p-5`}>
-        <Link href="/login" className={button("accent", "lg", "w-full")}>
+      <ReserveCard title={t.donation.reserveTitle} free={t.donation.free}>
+        <Link href="/login" className={button("primary", "lg", "w-full")}>
           {t.donation.loginToReserve}
           <Forward />
         </Link>
-      </div>
+      </ReserveCard>
     );
   }
 
   return null;
+}
+
+function ReserveCard({ title, free, children }: { title: string; free: string; children: React.ReactNode }) {
+  return (
+    <div className={`${card} p-5`}>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <p className="font-semibold text-ink">{title}</p>
+        <span className="rounded-full border border-mint bg-mint/40 px-2.5 py-0.5 text-xs font-semibold text-mint-ink">{free}</span>
+      </div>
+      {children}
+    </div>
+  );
 }

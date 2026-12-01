@@ -413,6 +413,16 @@ const ar: Dictionary = {
     confirmedText: "تم التأكيد! رقم هاتف المتبرع موجود في صفحة الحجوزات.",
     completedText: "لقد استلمت هذا التبرع. شكرًا لك على إنقاذ الطعام!",
     goToReservations: "الذهاب إلى حجوزاتي ←",
+    idLabel: "تبرع رقم {id}",
+    postedAgo: "نُشر {ago}",
+    aboutTitle: "عن هذا الطعام",
+    locationTitle: "مكان الاستلام",
+    getDirections: "الاتجاهات",
+    ownerControls: "تبرعك",
+    reserveTitle: "احجز هذا الطعام",
+    free: "مجاني",
+    viewProfile: "عرض الملف الشخصي والتبرعات",
+    breadcrumb: "مسار التنقل",
   },
 
   donationForm: {

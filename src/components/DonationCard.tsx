@@ -8,7 +8,7 @@ import { DonationPhoto } from "@/components/DonationPhoto";
 import { StatusBadge } from "@/components/StatusBadge";
 import { button } from "@/components/ui/button";
 import { card, cardHover } from "@/components/ui/styles";
-import { fmt } from "@/i18n/core";
+import { fmt, plural } from "@/i18n/core";
 import { expiresSoon } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 import type { DonationListItem } from "@/lib/donations";
@@ -24,8 +24,12 @@ export async function DonationCard({
   showStatus?: boolean;
   layout?: "column" | "row";
 }) {
-  const { t, f } = await getI18n();
+  const { t, f, locale } = await getI18n();
   const soon = expiresSoon(d.expiryTime, now);
+  // "4.5 (2 reviews)": the stars are drawn as an icon next to it
+  const reviewsText = plural(locale, t.donation.reviews, d.donor.ratingCount, {
+    rating: f.number(Number(d.donor.ratingAverage.toFixed(1))),
+  }).replace(/^★\s*/, "");
   const expiryPill = `inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
     soon ? "bg-[#ffdad6] text-danger" : "bg-accent-soft text-accent-ink"
   }`;
@@ -69,8 +73,7 @@ export async function DonationCard({
               {d.donor.ratingCount > 0 && (
                 <dd className="inline-flex shrink-0 items-center gap-1 text-xs">
                   <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
-                  <span className="font-medium text-ink">{f.number(Number(d.donor.ratingAverage.toFixed(1)))}</span>
-                  ({f.number(d.donor.ratingCount)})
+                  {reviewsText}
                 </dd>
               )}
             </div>
@@ -133,8 +136,7 @@ export async function DonationCard({
           {d.donor.ratingCount > 0 && (
             <span className="inline-flex shrink-0 items-center gap-1 font-medium text-ink">
               <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden />
-              {f.number(Number(d.donor.ratingAverage.toFixed(1)))}
-              <span className="text-muted">({f.number(d.donor.ratingCount)})</span>
+              {reviewsText}
             </span>
           )}
         </div>

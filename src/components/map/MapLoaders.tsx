@@ -24,3 +24,8 @@ export const LocationPickerLazy = dynamic(() => import("./LocationPicker"), {
   ssr: false,
   loading: () => <MapPlaceholder />,
 });
+
+export const PinMapLazy = dynamic(() => import("./PinMap"), {
+  ssr: false,
+  loading: () => <MapPlaceholder />,
+});
