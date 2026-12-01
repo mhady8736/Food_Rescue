@@ -591,6 +591,14 @@ const ar: Dictionary = {
       other: "قيّمت بـ {count} نجمة",
     }),
     outOf5: "{rating} من 5",
+    eyebrow: "قيّم المتبرع",
+    modalTitle: "قيّم استلامك من {name}",
+    modalText: "تقييمك يشكر المتبرع ويساعد المستلمين الآخرين، ويظهر في الملف الشخصي للمتبرع.",
+    pickedUpLine: "{what} · استُلم {date}",
+    question: "كيف كان الطعام والاستلام؟",
+    levels: ["سيئ", "مقبول", "جيد", "جيد جدًا", "ممتاز"],
+    summary: "ستعطي {name} {stars}.",
+    close: "إغلاق",
   },
 
   profile: {

@@ -528,6 +528,14 @@ const en = {
     chooseStars: "Choose from 1 to 5 stars.",
     youRated: p({ one: "You rated {count} star", other: "You rated {count} stars" }),
     outOf5: "{rating} out of 5",
+    eyebrow: "Rate the donor",
+    modalTitle: "Rate your pickup from {name}",
+    modalText: "Your rating thanks the donor and helps other receivers. It shows on the donor's profile.",
+    pickedUpLine: "{what} · picked up {date}",
+    question: "How were the food and the pickup?",
+    levels: ["Poor", "Fair", "Good", "Very good", "Excellent"],
+    summary: "You're giving {name} {stars}.",
+    close: "Close",
   },
 
   profile: {

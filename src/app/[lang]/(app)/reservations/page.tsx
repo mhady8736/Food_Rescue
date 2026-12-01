@@ -280,7 +280,13 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
           </p>
           <ReservationActions reservationId={r.id} status={r.status} myRole={r.myRole} />
           {r.status === "completed" && r.myRole === "receiver" && (
-            <RateDonor reservationId={r.id} donorName={other.name} myRating={r.myRating} />
+            <RateDonor
+              reservationId={r.id}
+              donorName={other.name}
+              myRating={r.myRating}
+              what={f.quantityOf(d.quantity, d.unit, d.foodType)}
+              pickedUp={r.completedAt ? f.dateTime(r.completedAt) : ""}
+            />
           )}
         </div>
       </div>
