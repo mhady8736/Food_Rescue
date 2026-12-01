@@ -7,6 +7,7 @@ import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
+/** "Delete" for the owner: asks first, deletes, then goes back to the dashboard. */
 export function DeleteDonationButton({ donationId }: { donationId: number }) {
   const router = useRouter();
   const { t, errorText } = useI18n();

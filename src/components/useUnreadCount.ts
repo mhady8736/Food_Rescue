@@ -7,19 +7,23 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
 
+/** How often to ask the server (30 seconds). */
 const REFRESH_MS = 30_000;
 
+/** The shared state (one copy for the whole page). */
 let count = 0;
 let seeded = false;
 let stopped = false;
 const listeners = new Set<() => void>();
 
+/** Change the count and tell every component that shows it. */
 function set(next: number) {
   if (next === count) return;
   count = next;
   listeners.forEach((l) => l());
 }
 
+/** Ask the server for the current count. */
 async function refresh() {
   if (stopped || document.visibilityState === "hidden") return; // don't poll in background tabs
   try {
@@ -34,8 +38,10 @@ async function refresh() {
   }
 }
 
+/** The repeating 30-second check (runs only while something shows the count). */
 let timer: ReturnType<typeof setInterval> | null = null;
 
+/** A component starts showing the count. Returns the function that stops it. */
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (listeners.size === 1) {

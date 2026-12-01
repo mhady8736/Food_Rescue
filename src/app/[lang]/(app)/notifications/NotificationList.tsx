@@ -23,6 +23,7 @@ import { NOTIFICATIONS_CHANGED } from "@/components/notification-events";
 import { useI18n } from "@/i18n/client";
 import { plural } from "@/i18n/core";
 
+/** One notification as the page sends it (text already in the reader's language). */
 type NotificationItem = {
   id: number;
   type: string;
@@ -33,6 +34,7 @@ type NotificationItem = {
   fullTime: string; // full date and time
 };
 
+/** The filter pills a notification can belong to. */
 type Group = "nearby" | "reservations" | "reviews" | "admin";
 
 /** An icon, a color and a group per notification type. */
@@ -46,8 +48,10 @@ const KIND: Record<string, { icon: React.ComponentType<{ className?: string }>; 
   donation_removed: { icon: ShieldAlert, tone: "bg-danger/10 text-danger", group: "admin" },
   reservation_removed: { icon: ShieldAlert, tone: "bg-danger/10 text-danger", group: "admin" },
 };
+/** Used for a type that has no entry above. */
 const FALLBACK = { icon: Bell, tone: "bg-surface text-muted", group: "admin" as Group };
 
+/** Mark one notification (or all) as read on the server. */
 async function markRead(body: { id: number } | { all: true }) {
   await fetch("/api/notifications", {
     method: "PATCH",
@@ -57,6 +61,7 @@ async function markRead(body: { id: number } | { all: true }) {
   window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED));
 }
 
+/** The list with its filter pills and "Mark all as read". */
 export function NotificationList({ items }: { items: NotificationItem[] }) {
   const router = useRouter();
   const { t, locale } = useI18n();

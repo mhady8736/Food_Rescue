@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { getI18n } from "@/i18n/server";
 
+/** The footer shown at the bottom of every public page. */
 export async function Footer() {
   const { t } = await getI18n();
   const f = t.home.footer;

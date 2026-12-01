@@ -4,10 +4,16 @@ import { type Locale, intlLocale } from "./config";
 import { fmt, plural } from "./core";
 import type { Dictionary } from "./dictionaries/en";
 
+/** Every date and time on the site is shown in Cairo time. */
 export const APP_TIME_ZONE = "Africa/Cairo";
 
+/** The `f` object: f.dateTime(...), f.number(...), f.quantity(...), etc. */
 export type Formatter = ReturnType<typeof createFormatter>;
 
+/**
+ * Build the formatters for one language. Pages get it as `f` from getI18n() / useI18n().
+ * The Intl formatters are made once here and reused (making them is slow).
+ */
 export function createFormatter(locale: Locale, t: Dictionary) {
   const tag = intlLocale(locale);
   const dayTime = new Intl.DateTimeFormat(tag, {

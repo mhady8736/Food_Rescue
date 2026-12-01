@@ -2,6 +2,7 @@
 // and "one-time-code" so phones offer the code from the email/SMS automatically.
 import { inputClass } from "@/components/form-styles";
 
+/** The label and the 6-digit code box (the form reads it by its name, "code"). */
 export function CodeInput({ id, label, describedBy }: { id: string; label: string; describedBy?: string }) {
   return (
     <>

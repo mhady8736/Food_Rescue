@@ -2,6 +2,7 @@
 // No hooks, so both the server page and the client forms can use it.
 import { card } from "@/components/ui/styles";
 
+/** A card with an icon, a title, a short line, and its content below. */
 export function SettingsCard({
   icon: Icon,
   title,

@@ -6,8 +6,10 @@ import Link from "next/link";
 import type { MenuItem } from "@/components/nav/menu";
 import { isActive, useCurrentPath } from "@/components/nav/NavLink";
 
+/** The path part of a link (without ?query or #anchor). */
 const pathOf = (href: string) => href.split(/[?#]/)[0];
 
+/** Which of the links is the current page (null if none). */
 function activeHref(current: string, items: MenuItem[]) {
   // A link that claims this page explicitly wins (e.g. Dashboard on /donations/12/edit).
   const claimed = items.find((item) => item.alsoActiveOn?.test(current));

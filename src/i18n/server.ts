@@ -5,11 +5,13 @@ import { DEFAULT_LOCALE, type Locale, dirOf, isLocale } from "./config";
 import { getDictionary } from "./dictionaries";
 import { createFormatter } from "./format";
 
+/** The page's language, from the [lang] part of the route (English if it's anything else). */
 async function getLocale(): Promise<Locale> {
   const value = await lang();
   return isLocale(value) ? value : DEFAULT_LOCALE;
 }
 
+/** The translation tools in a Server Component: t (texts), f (formatters), locale and dir. */
 export async function getI18n() {
   const locale = await getLocale();
   const t = getDictionary(locale);

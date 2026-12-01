@@ -6,8 +6,10 @@ import { Marker } from "react-leaflet";
 import { LeafletMap } from "./LeafletMap";
 import { BaseLayers, pinIcon } from "./mapShared";
 
+/** The pickup point pin. */
 const pin = pinIcon("#012d1d");
 
+/** A map centered on one point, with a labeled pin. */
 export default function PinMap({ lat, lng, label }: { lat: number; lng: number; label: string }) {
   return (
     // Leaflet expects a left-to-right container (see DonationsMap).

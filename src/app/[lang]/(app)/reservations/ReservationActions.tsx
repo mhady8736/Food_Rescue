@@ -9,8 +9,10 @@ import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
+/** What a button does to the reservation. */
 type Action = "confirm" | "complete" | "cancel";
 
+/** The buttons, and the API call when one is clicked. */
 export function ReservationActions({
   reservationId,
   status,

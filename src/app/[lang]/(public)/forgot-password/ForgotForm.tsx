@@ -14,8 +14,10 @@ import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 import { WithEmail } from "@/components/auth/WithEmail";
 
+/** Where the visitor is in the three steps. */
 type Step = { kind: "email" } | { kind: "code"; email: string } | { kind: "done" };
 
+/** Shows the form for the current step and moves to the next one. */
 export function ForgotForm() {
   const { t, errorText, fieldErrors } = useI18n();
   const [step, setStep] = useState<Step>({ kind: "email" });

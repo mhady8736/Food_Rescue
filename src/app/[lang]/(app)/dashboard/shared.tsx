@@ -1,6 +1,6 @@
 // Pieces the three dashboard views share: section titles, number cards, the forward arrow, types.
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Forward } from "@/components/ui/Forward";
 import { card, noArrow, sectionTitle } from "@/components/ui/styles";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -9,9 +9,7 @@ export type User = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
 /** The page's search params (?tab=..., ?lat=...), as Next passes them. */
 export type SearchParams = PageProps<"/[lang]/dashboard">["searchParams"];
 
-/** Small arrow after "see all" links; mirrored in Arabic so it points forward. */
-export const Forward = () => <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />;
-
+/** A section title with an optional "see all →" link on the other side. */
 export function SectionHead({
   title,
   link,

@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 
+/** The "distances from ..." line and the "Use my location" button. */
 export function NearbyLocation({ source }: { source: "browser" | "saved" | "none" }) {
   const router = useRouter();
   const { t } = useI18n();

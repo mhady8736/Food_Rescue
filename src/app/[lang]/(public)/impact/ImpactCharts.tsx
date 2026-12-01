@@ -7,12 +7,14 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "@/i18n/client";
 
+/** Colors from the design: axis text, grid lines, dark green bars, orange bars. */
 const INK_MUTED = "#5b6b61";
 const GRID = "#e3e6df";
 const FOREST = "#1a4331";
 const ACCENT = "#fdac6a";
 const tickStyle = { fontSize: 12, fill: INK_MUTED };
 
+/** Translations, number format, direction and tooltip look, for both charts. */
 function useChartText() {
   const { t, f, dir } = useI18n();
   const rtl = dir === "rtl";

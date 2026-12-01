@@ -19,6 +19,7 @@ const publicProfileSelect = {
   createdAt: true,
 } as const;
 
+/** A user's public profile, or null if there's no such active user. */
 export function getPublicProfile(id: number) {
   return db.user.findFirst({ where: { id, status: "active" }, select: publicProfileSelect });
 }
@@ -45,6 +46,7 @@ const optionalText = (max: number, code: "phoneMax" | "addressMax") =>
     // "" means "remove it".
     .transform((v) => (v === "" ? null : v));
 
+/** An optional latitude/longitude that can also be removed (null). */
 const coordinate = (min: number, max: number, code: "latInvalid" | "lngInvalid") =>
   z.number({ error: code }).min(min, { error: code }).max(max, { error: code }).nullable().optional();
 
@@ -70,6 +72,7 @@ export const updateProfileSchema = z
   })
   .refine((d) => Object.keys(d).length > 0, { error: "emptyUpdate" });
 
+/** Save profile changes (only the fields that were sent). */
 export function updateProfile(userId: number, changes: z.infer<typeof updateProfileSchema>) {
   return db.user.update({ where: { id: userId }, data: changes, select: publicUserSelect });
 }
@@ -83,6 +86,10 @@ export const changePasswordSchema = z.object({
     .max(200, { error: "passwordMax" }),
 });
 
+/**
+ * Change my password: the current one must be right and the new one different.
+ * Returns the new session version (the caller logs this device in again with it).
+ */
 export async function changePassword(userId: number, input: z.infer<typeof changePasswordSchema>) {
   const account = await db.user.findUnique({ where: { id: userId }, select: { passwordHash: true } });
   if (!account) throw new ApiError(404, "userNotFound");

@@ -3,14 +3,18 @@
 // so codes can still be tested. Not configured in production: sending fails loudly.
 import nodemailer, { type Transporter } from "nodemailer";
 
+/** One email to send. */
 export type Mail = { to: string; subject: string; text: string; html: string };
 
+/** The SMTP connection, made once on first use and then reused. */
 let transport: Transporter | null = null;
 
+/** True when .env.local has the Gmail login (SMTP_USER and SMTP_PASS). */
 function smtpConfigured(): boolean {
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
+/** The SMTP connection (Gmail by default, port 465 with TLS). */
 function getTransport() {
   transport ??= nodemailer.createTransport({
     host: process.env.SMTP_HOST || "smtp.gmail.com",
@@ -21,6 +25,7 @@ function getTransport() {
   return transport;
 }
 
+/** Send an email (or, in development without SMTP, print it in the terminal). */
 export async function sendMail(mail: Mail): Promise<void> {
   if (!smtpConfigured()) {
     if (process.env.NODE_ENV === "production") {

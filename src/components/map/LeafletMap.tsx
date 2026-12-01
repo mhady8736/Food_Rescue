@@ -17,8 +17,10 @@ import { LeafletContext, type LeafletContextInterface, createLeafletContext } fr
 import L from "leaflet";
 import { useEffect, useRef, useState } from "react";
 
+/** A place on the map. */
 type Point = { lat: number; lng: number };
 
+/** The map itself. Put markers inside it as children. */
 export function LeafletMap({
   center,
   zoom,

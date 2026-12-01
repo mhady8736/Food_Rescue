@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { getI18n } from "@/i18n/server";
 import { getPlatformStats } from "@/lib/stats";
 
+/** The two-sided frame around the login, sign-up and forgot-password forms. */
 export async function AuthLayout({
   mode,
   title,

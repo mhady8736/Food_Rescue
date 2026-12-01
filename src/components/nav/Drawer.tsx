@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { useI18n } from "@/i18n/client";
 
+/** The menu button and the side panel it opens. */
 export function Drawer({
   children,
   footer,

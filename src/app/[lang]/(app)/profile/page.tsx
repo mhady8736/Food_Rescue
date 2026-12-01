@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("profile") };
 }
 
+/** The page frame; the forms wait for the login check. */
 export default async function ProfilePage() {
   const { t } = await getI18n();
   return (
@@ -37,6 +38,7 @@ export default async function ProfilePage() {
   );
 }
 
+/** My account card, the details + location form, and the password form. */
 async function Forms() {
   const [{ t, f, locale }, user] = await Promise.all([getI18n(), getCurrentUser()]);
   if (!user) redirect("/login");

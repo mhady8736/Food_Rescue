@@ -10,8 +10,11 @@ import { refreshRating } from "@/lib/reviews";
 import { deletePhoto } from "@/lib/uploads";
 import { ROLES } from "@/lib/validation";
 
+/** Every donation status the admin can filter by (also "removed", which visitors never see). */
 export const DONATION_STATUSES = ["available", "reserved", "completed", "expired", "removed"] as const;
+/** Every reservation status, for the counters. */
 const RESERVATION_STATUSES = ["pending", "confirmed", "completed", "cancelled"] as const;
+/** An account is either active or suspended (blocked by an admin). */
 const USER_STATUSES = ["active", "suspended"] as const;
 
 /** Count rows per value, with 0 for values that have no rows. */
@@ -52,6 +55,7 @@ export const adminUsersQuery = z.object({
   role: z.enum(ROLES, { error: "roleFilterInvalid" }).optional(),
 });
 
+/** Users for the admin table, newest first (at most 200), filtered by name/email and role. */
 export function listUsers(filters: z.infer<typeof adminUsersQuery>) {
   return db.user.findMany({
     where: {
@@ -64,10 +68,12 @@ export function listUsers(filters: z.infer<typeof adminUsersQuery>) {
   });
 }
 
+/** Body of PATCH /api/admin/users/[id]: { status: "active" | "suspended" }. */
 export const setUserStatusSchema = z.object({
   status: z.enum(USER_STATUSES, { error: "userStatusInvalid" }),
 });
 
+/** Suspend or re-activate an account. An admin can't suspend themselves. */
 export async function setUserStatus(admin: { id: number }, userId: number, status: (typeof USER_STATUSES)[number]) {
   if (userId === admin.id && status === "suspended") throw new ApiError(400, "cantSuspendSelf");
   const user = await db.user.findUnique({ where: { id: userId }, select: { id: true } });
@@ -83,6 +89,9 @@ export const adminDonationsQuery = z.object({
   status: z.enum(DONATION_STATUSES, { error: "statusFilterInvalid" }).optional(),
 });
 
+/**
+ * Every donation for the admin table (any status, newest first, at most 200), with its donor and whether someone has it reserved now.
+ */
 export async function listAllDonations(filters: z.infer<typeof adminDonationsQuery>) {
   await expireOldDonations();
   const rows = await db.donation.findMany({
@@ -108,10 +117,12 @@ export async function listAllDonations(filters: z.infer<typeof adminDonationsQue
   return rows.map(({ reservations, ...d }) => ({ ...d, hasActiveReservation: reservations.length > 0 }));
 }
 
+/** Body of PATCH /api/admin/donations/[id]: { action: "remove" }. */
 export const adminDonationActionSchema = z.object({
   action: z.literal("remove", { error: "adminActionInvalid" }),
 });
 
+/** The part of a donation a notification text needs (how much, of what). */
 const what = (d: { quantity: number; unit: string; foodType: string }) => ({
   qty: d.quantity,
   unit: d.unit,

@@ -6,6 +6,7 @@ import { handle, parseBody, parseId } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import { adminDonationActionSchema, deleteDonation, removeDonation } from "@/lib/admin";
 
+/** The route's context: Next passes the [id] from the URL in ctx.params. */
 type Ctx = RouteContext<"/api/admin/donations/[id]">;
 
 export const PATCH = handle(async (request: Request, ctx: Ctx) => {

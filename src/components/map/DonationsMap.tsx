@@ -12,6 +12,7 @@ import { useI18n } from "@/i18n/client";
 import { LeafletMap } from "./LeafletMap";
 import { BaseLayers, CAIRO, pinIcon } from "./mapShared";
 
+/** One pin on the map, with its popup texts already translated. */
 export type DonationMarker = {
   id: number;
   lat: number;
@@ -24,9 +25,11 @@ export type DonationMarker = {
   imageFile: string | null;
 };
 
+/** Pin colors: dark green normally, orange when the food expires soon. */
 const normalPin = pinIcon("#1a4331");
 const soonPin = pinIcon("#e07b2e");
 
+/** The map with all the pins. `fitAll` zooms so every pin is visible. */
 export default function DonationsMap({
   markers,
   user,

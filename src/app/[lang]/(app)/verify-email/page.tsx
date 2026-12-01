@@ -18,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("verifyEmail") };
 }
 
+/** The page frame; the content waits for the login check. */
 export default function VerifyEmailPage() {
   return (
     <main className="flex flex-1 items-start justify-center px-5 py-10 sm:py-16">
@@ -28,6 +29,7 @@ export default function VerifyEmailPage() {
   );
 }
 
+/** The code form, or "already confirmed" if there is nothing to do. */
 async function Content() {
   await connection();
   const [{ t }, user] = await Promise.all([getI18n(), getCurrentUser()]);

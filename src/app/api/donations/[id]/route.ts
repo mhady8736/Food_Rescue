@@ -10,6 +10,7 @@ import { checkDonationTimes, updateDonationSchema } from "@/lib/donation-rules";
 import { donorPublicSelect, getDonation, hasActiveReservation, isHiddenFrom } from "@/lib/donations";
 import { deletePhoto } from "@/lib/uploads";
 
+/** The route's context: Next passes the [id] from the URL in ctx.params. */
 type Ctx = RouteContext<"/api/donations/[id]">;
 
 /** Load the donation and make sure the logged-in user owns it. */

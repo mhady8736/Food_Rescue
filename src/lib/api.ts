@@ -10,8 +10,13 @@ import en from "@/i18n/dictionaries/en";
 
 /** Field name -> error code for that field (used by forms). */
 type FieldErrors = Record<string, ErrorCode>;
+/** Values for the error text's {placeholders}, e.g. { status: "reserved" }. */
 type Params = Record<string, string | number>;
 
+/**
+ * An error an API route can throw on purpose: `throw new ApiError(404, "notFound")`.
+ * handle() turns it into a JSON response with this HTTP status and error code.
+ */
 export class ApiError extends Error {
   constructor(
     public status: number,

@@ -8,6 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("forgotPassword") };
 }
 
+/** The page: the forgot-password form in the auth layout. */
 export default async function ForgotPasswordPage() {
   const { t } = await getI18n();
   return (

@@ -3,12 +3,15 @@
 //   <button className={button("secondary", "sm", "w-full")}>…</button>
 // Design system: every button is a pill; "lg" is 48px+ tall for easy tapping.
 type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "danger" | "dangerSolid" | "light" | "glass";
+/** sm = small, md = normal, lg = big (forms, main actions). */
 type ButtonSize = "sm" | "md" | "lg";
 
+/** Classes every button has. */
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold " +
   "transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60";
 
+/** Colors of each kind of button. */
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-white shadow-[0_4px_16px_rgb(1_45_29/0.12)] hover:bg-forest",
   accent: "bg-accent text-primary shadow-[0_8px_24px_rgb(253_172_106/0.28)] hover:bg-accent-strong",
@@ -20,12 +23,14 @@ const variants: Record<ButtonVariant, string> = {
   glass: "glass-dark text-white hover:bg-white/20", // on photos
 };
 
+/** Height, padding and text size of each size. */
 const sizes: Record<ButtonSize, string> = {
   sm: "h-9 px-4 text-sm",
   md: "h-11 px-6 text-sm",
   lg: "min-h-12 px-7 py-3 text-base",
 };
 
+/** The class names for a button. `extra` adds your own classes at the end. */
 export function button(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra = "") {
   return `${base} ${variants[variant]} ${sizes[size]} ${extra}`.trim();
 }

@@ -30,6 +30,7 @@ import type { DonationMarker } from "@/components/map/DonationsMap";
 import { SectionHead, DashStat } from "./shared";
 import type { User, SearchParams } from "./shared";
 
+/** The whole receiver dashboard. `query` may hold the browser location (?lat=&lng=). */
 export async function ReceiverView({ user, query }: { user: User; query: Awaited<SearchParams> }) {
   const { t, f } = await getI18n();
 

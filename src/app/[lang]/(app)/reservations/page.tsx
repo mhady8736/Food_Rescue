@@ -38,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("reservations") };
 }
 
+/** The page: shows a skeleton until the reservations are read. */
 export default async function ReservationsPage({ searchParams }: PageProps<"/[lang]/reservations">) {
   return (
     <main className="flex-1 pb-16">
@@ -48,6 +49,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/[la
   );
 }
 
+/** My numbers, the Active / Past tabs and the reservation cards. */
 async function Content({ searchParams }: { searchParams: PageProps<"/[lang]/reservations">["searchParams"] }) {
   const { tab } = await searchParams;
   const [{ t }, user] = await Promise.all([getI18n(), getCurrentUser()]);
@@ -161,6 +163,7 @@ function EmptyReceiverHint({ text, link }: { text: string; link: string }) {
   );
 }
 
+/** One reservation: the food, its status, the other person, and the buttons that fit. */
 async function ReservationCard({ reservation: r }: { reservation: MyReservation }) {
   const { t, f } = await getI18n();
   const d = r.donation;
@@ -333,6 +336,7 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
   );
 }
 
+/** Grey boxes with the page's shape, shown while it loads. */
 function ReservationsSkeleton() {
   return (
     <div aria-hidden>

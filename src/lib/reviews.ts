@@ -7,6 +7,7 @@ import { ApiError } from "@/lib/api";
 import { notify } from "@/lib/notifications";
 import { Prisma } from "@/generated/prisma/client";
 
+/** Body of POST /api/reviews: which reservation, 1-5 stars, and an optional comment. */
 export const createReviewSchema = z.object({
   reservationId: z.number({ error: "reservationIdInvalid" }).int({ error: "reservationIdInvalid" }).positive({
     error: "reservationIdInvalid",
@@ -27,6 +28,7 @@ export const createReviewSchema = z.object({
     .transform((v) => (v ? v : undefined)),
 });
 
+/** The receiver who writes the review. */
 type Actor = { id: number; name: string };
 
 /**
@@ -48,6 +50,10 @@ export async function refreshRating(userId: number, client: Prisma.TransactionCl
   });
 }
 
+/**
+ * Save a receiver's rating of the donor after a completed pickup (once per reservation),
+ * update the donor's average rating, and notify the donor.
+ */
 export async function createReview(receiver: Actor, input: z.infer<typeof createReviewSchema>) {
   try {
     return await db.$transaction(async (tx) => {

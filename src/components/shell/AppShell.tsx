@@ -10,6 +10,7 @@ import { Logo } from "@/components/ui/Logo";
 import { getI18n } from "@/i18n/server";
 import { getShellInfo } from "@/lib/shell";
 
+/** Wraps every logged-in page: sidebar + top bar + the page. */
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = await getI18n();
 
@@ -53,6 +54,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The sidebar with the logged-in user's data (read on the server). */
 async function SidebarPart() {
   const info = await getShellInfo();
   return (
@@ -60,6 +62,7 @@ async function SidebarPart() {
   );
 }
 
+/** The top bar with the logged-in user's data (read on the server). */
 async function TopBarPart() {
   const info = await getShellInfo();
   return (

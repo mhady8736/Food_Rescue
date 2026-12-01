@@ -59,6 +59,7 @@ export async function listDonations(filters: ListDonationsFilters, donorId?: num
     .sort((a, b) => a.distanceKm - b.distanceKm);
 }
 
+/** One donation in a list (with its donor, and distanceKm when a location was given). */
 export type DonationListItem = Awaited<ReturnType<typeof listDonations>>[number];
 
 /** One donation with its donor's public info (+ whether the donor is active), or null. Expires it first if needed. */
@@ -88,6 +89,7 @@ export function isHiddenFrom(
   return viewer?.id !== donation.donorId && viewer?.role !== "admin";
 }
 
+/** One donation as getDonation returns it (never null). */
 export type DonationDetails = NonNullable<Awaited<ReturnType<typeof getDonation>>>;
 
 /** True if the donation has a reservation that is still active (pending or confirmed). */

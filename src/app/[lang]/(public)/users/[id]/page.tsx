@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("userProfile") };
 }
 
+/** The page frame; the profile waits for the database. */
 export default function UserPage({ params }: PageProps<"/[lang]/users/[id]">) {
   return (
     <main className="flex-1 pb-16">
@@ -32,6 +33,7 @@ export default function UserPage({ params }: PageProps<"/[lang]/users/[id]">) {
   );
 }
 
+/** Loads the public profile (404 if missing or suspended), their donations and reviews. */
 async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["params"] }) {
   const { id } = await params;
   await connection();

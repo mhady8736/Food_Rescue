@@ -14,6 +14,7 @@ import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 import { fmt, plural } from "@/i18n/core";
 
+/** "Rate donor" button + the rating box (or "You rated X stars" once done). */
 export function RateDonor({
   reservationId,
   donorName,

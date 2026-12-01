@@ -7,8 +7,10 @@ import { type NextRequest, NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/i18n/config";
 import { SESSION_COOKIE } from "@/lib/session";
 
+/** Pages only for logged-in users. Guests are sent to /login before the page even starts. */
 const PRIVATE_PAGES = ["/dashboard", "/profile", "/admin", "/success", "/verify-email"];
 
+/** Runs before every page request: guest check, then serves the page in the visitor's language. */
 export function proxy(request: NextRequest) {
   if (PRIVATE_PAGES.includes(request.nextUrl.pathname) && !request.cookies.has(SESSION_COOKIE)) {
     return NextResponse.redirect(new URL("/login", request.url));
@@ -22,6 +24,7 @@ export function proxy(request: NextRequest) {
   return NextResponse.rewrite(url);
 }
 
+/** Which requests go through proxy(). */
 export const config = {
   // Pages only: skip API routes, Next.js internals and files like favicon.ico.
   matcher: ["/((?!api/|_next/|.*\\..*).*)"],

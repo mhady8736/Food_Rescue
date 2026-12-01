@@ -6,6 +6,7 @@ import { Globe } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { LOCALE_COOKIE } from "@/i18n/config";
 
+/** Save the new language in the cookie and reload the page in it. */
 function switchLanguage(next: string) {
   document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
   window.location.reload();

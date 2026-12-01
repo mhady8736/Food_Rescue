@@ -7,7 +7,6 @@
 // Photos: public/images (see CREDITS.md); every name, number and listing comes from the database.
 import {
   ArrowLeftRight,
-  ArrowRight,
   BellRing,
   CircleCheck,
   Handshake,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Forward } from "@/components/ui/Forward";
 import { connection } from "next/server";
 import { unstable_rethrow } from "next/navigation";
 import { Suspense } from "react";
@@ -35,8 +35,6 @@ import { listDonations } from "@/lib/donations";
 import { getPlatformStats } from "@/lib/stats";
 
 /** Arrows point "forward": right in English, left in Arabic. */
-const Forward = () => <ArrowRight className="h-4.5 w-4.5 rtl:-scale-x-100" aria-hidden />;
-
 export default async function Home() {
   const { t } = await getI18n();
   // "Rescue food. Feed people." -> one sentence per line
@@ -150,7 +148,7 @@ export default async function Home() {
             cta={
               <Link href="/register" className={button("primary", "lg")}>
                 {t.home.donorsCta}
-                <Forward />
+                <Forward className="h-4.5 w-4.5" />
               </Link>
             }
           />
@@ -168,7 +166,7 @@ export default async function Home() {
             cta={
               <Link href="/donations?view=map" className={button("accent", "lg")}>
                 {t.home.receiversCta}
-                <Forward />
+                <Forward className="h-4.5 w-4.5" />
               </Link>
             }
           />
@@ -200,7 +198,7 @@ export default async function Home() {
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/donations/new" className={button("accent", "lg")}>
                 {t.home.donorsCta}
-                <Forward />
+                <Forward className="h-4.5 w-4.5" />
               </Link>
               <Link href="/impact" className={button("glass", "lg")}>
                 {t.home.impactCta}
@@ -213,15 +211,17 @@ export default async function Home() {
   );
 }
 
+/** The orange "Join" button that goes to sign-up. */
 function JoinButton({ label }: { label: string }) {
   return (
     <Link href="/register" className={button("accent", "lg")}>
       {label}
-      <Forward />
+      <Forward className="h-4.5 w-4.5" />
     </Link>
   );
 }
 
+/** "Join the movement" for guests, "Go to dashboard" for logged-in users. */
 async function HeroMainButton() {
   const { t } = await getI18n();
   const user = await getCurrentUser().catch((error) => {
@@ -232,11 +232,12 @@ async function HeroMainButton() {
   return (
     <Link href="/dashboard" className={button("accent", "lg")}>
       {t.home.dashboardCta}
-      <Forward />
+      <Forward className="h-4.5 w-4.5" />
     </Link>
   );
 }
 
+/** The four numbers under the hero, counted now (hidden if the database can't be read). */
 async function LiveStats() {
   await connection(); // always count fresh numbers at request time
   const { t, f } = await getI18n();
@@ -277,7 +278,7 @@ async function LiveStats() {
               className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary"
             >
               {t.home.impactCta}
-              <Forward />
+              <Forward className="h-4.5 w-4.5" />
             </Link>
           </div>
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-line lg:rtl:divide-x-reverse">
@@ -299,6 +300,7 @@ async function LiveStats() {
   );
 }
 
+/** A grey box while the stats load. */
 function StatsSkeleton() {
   return (
     <div aria-hidden className="relative z-10 -mt-14">
@@ -309,6 +311,7 @@ function StatsSkeleton() {
   );
 }
 
+/** The newest available donations (hidden if the database can't be read). */
 async function AvailableNow() {
   await connection(); // listings change all the time
   const { t, locale } = await getI18n();
@@ -345,7 +348,7 @@ async function AvailableNow() {
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:text-primary"
             >
               {plural(locale, t.home.availableAll, available.length)}
-              <Forward />
+              <Forward className="h-4.5 w-4.5" />
             </Link>
           )}
         </div>
@@ -368,6 +371,7 @@ async function AvailableNow() {
   );
 }
 
+/** Grey boxes while the donations load. */
 function AvailableSkeleton() {
   return (
     <div aria-hidden className="pb-20 sm:pb-24">
@@ -383,6 +387,7 @@ function AvailableSkeleton() {
   );
 }
 
+/** One "For donors" / "For receivers" section: a photo on one side, the text and points on the other. */
 function Audience({
   reverse = false,
   photo,

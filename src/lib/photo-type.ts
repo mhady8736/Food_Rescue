@@ -2,9 +2,12 @@
 // bytes ("magic numbers") instead of trusting its name. No file system here, so the browser
 // form can use the same check to give quick feedback (the server always checks again).
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MB
+/** The same limit in MB, for messages shown to people. */
 export const MAX_PHOTO_MB = 5;
+/** File types the photo picker offers (the <input accept="..."> value). */
 export const PHOTO_ACCEPT = "image/jpeg,image/png,image/webp";
 
+/** A photo type we accept: its file extension and its MIME type. */
 export type PhotoType = { ext: "jpg" | "png" | "webp"; mime: "image/jpeg" | "image/png" | "image/webp" };
 
 /** JPG, PNG or WEBP from the first 12 bytes, or null for anything else. */

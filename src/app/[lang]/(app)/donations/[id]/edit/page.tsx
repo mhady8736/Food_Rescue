@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("editDonation") };
 }
 
+/** The page frame; the form part waits for the donation and the login check. */
 export default async function EditDonationPage({ params }: PageProps<"/[lang]/donations/[id]/edit">) {
   const { t } = await getI18n();
 
@@ -35,6 +36,7 @@ export default async function EditDonationPage({ params }: PageProps<"/[lang]/do
   );
 }
 
+/** The form filled with the donation, only for its owner and only while it's available. */
 async function OwnerOnly({ params }: { params: PageProps<"/[lang]/donations/[id]/edit">["params"] }) {
   const { id } = await params;
   await connection();

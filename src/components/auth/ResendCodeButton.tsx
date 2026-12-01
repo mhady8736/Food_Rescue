@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 
+/** The "Resend code" button; shows the seconds left while it has to wait. */
 export function ResendCodeButton({
   initialWait,
   className = "",

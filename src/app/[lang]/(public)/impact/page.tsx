@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("impact") };
 }
 
+/** The page: a static header, then the numbers (counted on every visit). */
 export default async function ImpactPage() {
   const { t } = await getI18n();
   return (
@@ -71,9 +72,11 @@ export default async function ImpactPage() {
   );
 }
 
+/** Card and empty-state styles used on this page. */
 const card = `${cardBase} p-5 sm:p-7`;
 const empty = "mt-4 rounded-2xl border border-dashed border-forest/20 bg-cream px-6 py-10 text-center text-muted";
 
+/** The icon on each "food rescued" card, by unit. */
 const UNIT_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   meals: Soup,
   portions: UtensilsCrossed,
@@ -84,6 +87,7 @@ const UNIT_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
   liters: Milk,
 };
 
+/** Every number and chart on the page, from lib/impact.ts. */
 async function Impact() {
   await connection(); // counted fresh on every visit
   const [{ t, f, locale }, data] = await Promise.all([getI18n(), getImpact()]);

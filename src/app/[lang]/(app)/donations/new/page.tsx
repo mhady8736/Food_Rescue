@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("newDonation") };
 }
 
+/** The page frame; the form part waits for the login check. */
 export default async function NewDonationPage() {
   const { t } = await getI18n();
 
@@ -36,6 +37,7 @@ export default async function NewDonationPage() {
   );
 }
 
+/** The form for donors; a short explanation for everyone else. */
 async function DonorOnly() {
   const [{ t }, user] = await Promise.all([getI18n(), getCurrentUser()]);
   if (!user) redirect("/login");

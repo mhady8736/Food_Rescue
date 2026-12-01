@@ -5,8 +5,10 @@ import { db } from "@/lib/db";
 import { expireOldDonations } from "@/lib/donations";
 import { cairoDay, lastDays } from "@/lib/impact";
 
+/** The charts cover this many days, ending today. */
 const ANALYTICS_DAYS = 30;
 
+/** One day in milliseconds. */
 const DAY = 86_400_000;
 
 /** Count rows whose date falls in [from, to). */
@@ -14,6 +16,10 @@ function inRange(dates: Date[], from: Date, to: Date) {
   return dates.filter((d) => d >= from && d < to).length;
 }
 
+/**
+ * Every number on the admin dashboard, read in one go (11 queries run at the same time).
+ * `now` can be passed in by tests; normally it is the current time.
+ */
 export async function getAdminAnalytics(now = new Date()) {
   await expireOldDonations(now);
   const days = lastDays(ANALYTICS_DAYS, now);

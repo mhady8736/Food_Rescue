@@ -33,6 +33,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 import { FOOD_TYPES, UNITS } from "@/lib/donation-rules";
 
+/** A saved donation's values, used to fill the form when editing. */
 type DonationFormValues = {
   foodType: string;
   description: string;
@@ -48,11 +49,13 @@ type DonationFormValues = {
   notes: string | null;
 };
 
+/** "create" = new donation (empty form); "edit" = change an existing one (form filled from `initial`). */
 type Props = { donorName: string } & (
   | { mode: "create"; donationId?: never; initial?: never }
   | { mode: "edit"; donationId: number; initial: DonationFormValues }
 );
 
+/** The icon on each food type button. */
 const FOOD_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   cooked_meals: Soup,
   bakery: Croissant,
@@ -80,6 +83,7 @@ function fromLocalInput(value: string): string | undefined {
   return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
 }
 
+/** The red message under a field (nothing if there is no error). */
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return <p className="mt-1.5 text-sm text-danger">{message}</p>;
@@ -114,6 +118,7 @@ function Section({
   );
 }
 
+/** The whole donation form: fields, photo, map, preview, and sending it to the API. */
 export function DonationForm({ mode, donationId, initial, donorName }: Props) {
   const router = useRouter();
   const isClient = useIsClient();

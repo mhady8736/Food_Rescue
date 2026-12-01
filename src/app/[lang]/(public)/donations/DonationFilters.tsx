@@ -10,8 +10,10 @@ import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 
+/** The distance choices, in km. */
 const DISTANCES = [2, 5, 10, 25];
 
+/** The search box, distance select and location button; each change updates the URL. */
 export function DonationFilters() {
   const router = useRouter();
   const params = useSearchParams();

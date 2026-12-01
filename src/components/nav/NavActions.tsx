@@ -19,6 +19,7 @@ import { useI18n } from "@/i18n/client";
 
 export type { NavUserInfo } from "@/components/nav/menu";
 
+/** Buttons on the end side of the public navbar (they change with login and screen size). */
 export function NavActions({ user, unread }: { user: NavUserInfo; unread: number }) {
   const { t } = useI18n();
 
@@ -210,6 +211,7 @@ export function LogoutIconButton({ tone = "light" }: { tone?: "light" | "dark" }
   );
 }
 
+/** The side panel on phones: user card, all the links, language and log out. */
 function PublicMobileMenu({ user }: { user: NavUserInfo }) {
   const { t } = useI18n();
   const links = usePublicLinks();

@@ -24,6 +24,7 @@ import { getAdminAnalytics } from "@/lib/admin-analytics";
 import { StackedBarsChart, TwoLinesChart } from "@/components/charts/LazyCharts";
 import { SectionHead, DashStat } from "./shared";
 
+/** A count for the last 7 days and for the 7 days before. */
 type Week = { current: number; previous: number };
 
 /** "3 in the last 7 days" + "+12% vs the 7 days before" (arrow + words, never colour alone). */
@@ -76,10 +77,13 @@ function SeriesLegend({ items }: { items: { name: string; color: string; total: 
   );
 }
 
+/** Same series colors as AdminCharts.tsx (green, orange), for the legends. */
 const SERIES_A = "#2f855a";
 const SERIES_B = "#dd8a2e";
+/** The order of the "Donations by status" bars. */
 const STATUS_ORDER = ["available", "reserved", "completed", "expired", "removed"] as const;
 
+/** The whole admin dashboard (numbers come from lib/admin-analytics.ts). */
 export async function AdminView() {
   const { t, f } = await getI18n();
   const now = new Date();

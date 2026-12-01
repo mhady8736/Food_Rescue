@@ -8,15 +8,22 @@
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useI18n } from "@/i18n/client";
 
+/**
+ * Series colors: green + orange, checked to stay apart for colour-blind readers.
+ * (AdminView.tsx has the same two values for the legends; keep them the same.)
+ */
 const SERIES_A = "#2f855a";
 const SERIES_B = "#dd8a2e";
+/** Axis text, grid lines and tooltip title colors (from the design). */
 const INK_MUTED = "#5b6b61";
 const GRID = "#e3e6df";
 const FOREST = "#1a4331";
 const tickStyle = { fontSize: 12, fill: INK_MUTED };
 
+/** One day on a chart: its label and the two series' values. */
 type Point = { label: string; a: number; b: number };
 
+/** Settings both charts share: tooltip, axes (mirrored in Arabic) and margins. */
 function useChart() {
   const { f, dir } = useI18n();
   const rtl = dir === "rtl";

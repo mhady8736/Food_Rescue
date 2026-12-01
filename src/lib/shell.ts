@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ACTIVE_STATUSES } from "@/lib/reservations";
 
+/** The logged-in user, unread notifications and open reservations (null for guests). */
 export const getShellInfo = cache(async () => {
   const user = await getCurrentUser();
   if (!user) return null;

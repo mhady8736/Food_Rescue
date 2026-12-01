@@ -12,12 +12,17 @@ import { codeEmail } from "@/lib/email-templates";
 import { sendMail } from "@/lib/mailer";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale, isLocale } from "@/i18n/config";
 
+/** "verify" = confirm the email address, "reset" = forgot password. */
 type CodePurpose = "verify" | "reset";
 
+/** How long a code works. */
 const CODE_MINUTES = 10;
+/** Wrong tries allowed before the code stops working. */
 const MAX_ATTEMPTS = 5;
+/** Wait at least this long before asking for a new code. */
 export const RESEND_SECONDS = 60;
 
+/** The server secret (JWT_SECRET) used to hash the codes. */
 function secret(): string {
   const value = process.env.JWT_SECRET;
   if (!value || value.length < 32) throw new Error("JWT_SECRET is missing or too short (see .env.example).");
@@ -29,6 +34,7 @@ function hashCode(userId: number, purpose: CodePurpose, code: string): string {
   return createHmac("sha256", secret()).update(`${purpose}:${userId}:${code}`).digest("hex");
 }
 
+/** Compare two hashes in constant time (so the time taken doesn't leak how much matched). */
 function sameHash(a: string, b: string): boolean {
   const x = Buffer.from(a, "hex");
   const y = Buffer.from(b, "hex");

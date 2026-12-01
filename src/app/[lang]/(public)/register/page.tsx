@@ -8,6 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("register") };
 }
 
+/** The page: the sign-up form in the auth layout. */
 export default async function RegisterPage() {
   const { t } = await getI18n();
   return (

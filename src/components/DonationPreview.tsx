@@ -10,6 +10,7 @@ import { useI18n } from "@/i18n/client";
 import { expiresSoon } from "@/i18n/format";
 import { photoUrl } from "@/lib/photo-url";
 
+/** What the donor has typed so far (form values are text). */
 export type DonationDraft = {
   foodType: string;
   description: string;
@@ -21,11 +22,13 @@ export type DonationDraft = {
   address: string;
 };
 
+/** A form date value -> Date, or null if empty or not a real date. */
 const asDate = (value: string) => {
   const d = value ? new Date(value) : null;
   return d && !Number.isNaN(d.getTime()) ? d : null;
 };
 
+/** The preview card, updated as the donor types. */
 export function DonationPreview({
   draft,
   photo,

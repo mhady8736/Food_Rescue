@@ -7,6 +7,7 @@ import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { button } from "@/components/ui/button";
 
+/** A button that opens a "Are you sure?" box; `onConfirm` runs only after "Yes". */
 export function ConfirmButton({
   children,
   className,

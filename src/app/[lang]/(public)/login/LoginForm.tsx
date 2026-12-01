@@ -9,6 +9,7 @@ import { errorBoxClass, inputClass, labelClass, primaryButtonClass } from "@/com
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { useI18n } from "@/i18n/client";
 
+/** Email + password, "Forgot password?", and the error if login fails. */
 export function LoginForm() {
   const router = useRouter();
   const { t, errorText } = useI18n();

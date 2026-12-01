@@ -12,11 +12,14 @@ import { getDonorDashboard } from "@/lib/stats";
 import { expiresSoon } from "@/i18n/format";
 import { PickupsPerDayChart } from "@/components/charts/LazyCharts";
 import { ReservationActions } from "../reservations/ReservationActions";
-import { DashStat, Forward } from "./shared";
+import { Forward } from "@/components/ui/Forward";
+import { DashStat } from "./shared";
 import type { User } from "./shared";
 
+/** The status tabs above "My donations" (no tab = all). */
 const DONOR_TABS = ["available", "reserved", "completed", "expired"] as const;
 
+/** The whole donor dashboard. `tab` is the chosen status tab (?tab=...). */
 export async function DonorView({ user, tab }: { user: User; tab?: string }) {
   const { t, f, locale } = await getI18n();
   const now = new Date();

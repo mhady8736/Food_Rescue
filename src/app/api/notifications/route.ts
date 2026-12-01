@@ -24,6 +24,7 @@ export const GET = handle(async (request: Request) => {
   return NextResponse.json({ notifications, unreadCount });
 });
 
+/** Body of PATCH: { id: 12 } marks one as read, { all: true } marks every one. */
 const markSchema = z.union(
   [z.object({ id: z.number().int().positive() }).strict(), z.object({ all: z.literal(true) }).strict()],
   { error: "markInvalid" },

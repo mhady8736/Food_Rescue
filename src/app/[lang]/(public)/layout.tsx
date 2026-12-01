@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { VerifyBanner } from "@/components/VerifyBanner";
 import { Suspense } from "react";
 
+/** Navbar on top, the page, the footer at the bottom. */
 export default function PublicLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <>

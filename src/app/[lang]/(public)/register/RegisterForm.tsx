@@ -11,14 +11,17 @@ import { eyebrow } from "@/components/ui/styles";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 
+/** What a person can sign up as. */
 type SignupRole = "donor" | "receiver";
 
+/** The "share my location" button: not used yet, waiting, got it, or failed. */
 type LocationState =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "done"; lat: number; lng: number }
   | { kind: "error"; message: string };
 
+/** The form, then sign-up and go to /verify-email (a code was emailed). */
 export function RegisterForm() {
   const router = useRouter();
   const { t, errorText, fieldErrors } = useI18n();

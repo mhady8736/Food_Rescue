@@ -9,6 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { button } from "@/components/ui/button";
 import { getI18n } from "@/i18n/server";
 
+/** The 404 page with its own navbar and footer. */
 export default async function NotFound() {
   const { t } = await getI18n();
   return (

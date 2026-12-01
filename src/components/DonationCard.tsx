@@ -13,6 +13,7 @@ import { expiresSoon } from "@/i18n/format";
 import { getI18n } from "@/i18n/server";
 import type { DonationListItem } from "@/lib/donations";
 
+/** A donation card. `now` keeps "time left" the same for every card on the page. */
 export async function DonationCard({
   donation: d,
   now,

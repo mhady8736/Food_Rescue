@@ -7,12 +7,17 @@ import { expireOldDonations } from "@/lib/donations";
 import { notify } from "@/lib/notifications";
 import type { ReservationStatus } from "@/generated/prisma/enums";
 
+/** The logged-in person doing the action. */
 type Actor = { id: number; role: string; name: string };
 
+/** What can be done to a reservation (the body of PATCH /api/reservations/[id]). */
 export const RESERVATION_ACTIONS = ["confirm", "complete", "cancel"] as const;
+/** One of the actions: "confirm", "complete" or "cancel". */
 type ReservationAction = (typeof RESERVATION_ACTIONS)[number];
 
+/** A reservation is still going on in these statuses. */
 export const ACTIVE_STATUSES = ["pending", "confirmed"] as const;
+/** A reservation is over in these statuses. */
 export const PAST_STATUSES = ["completed", "cancelled"] as const;
 
 /** The values a reservation notification needs (its text is built in the reader's language). */
@@ -187,6 +192,7 @@ export async function listMyReservations(user: Actor, statuses?: readonly Reserv
   });
 }
 
+/** One reservation as listMyReservations returns it. */
 export type MyReservation = Awaited<ReturnType<typeof listMyReservations>>[number];
 
 /** The active (pending/confirmed) reservation on a donation, with the receiver's name. */

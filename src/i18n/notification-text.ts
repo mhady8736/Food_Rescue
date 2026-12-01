@@ -4,6 +4,7 @@ import { fmt } from "./core";
 import type { Dictionary } from "./dictionaries/en";
 import type { Formatter } from "./format";
 
+/** The details saved with a notification, used to write its text in any language. */
 export type NotificationParams = {
   name?: string; // the other person (or the donor, for "nearby"); none for admin actions
   qty: number;
@@ -13,6 +14,9 @@ export type NotificationParams = {
   rating?: number; // only for review_received (1-5)
 };
 
+/**
+ * A notification's text in the reader's language. Falls back to `fallback` (the saved English text) if details are missing.
+ */
 export function notificationText(
   t: Dictionary,
   f: Formatter,
@@ -32,6 +36,7 @@ export function notificationText(
   });
 }
 
+/** Read the saved JSON details; null if they are broken. */
 function safeParse(json: string): NotificationParams | null {
   try {
     return JSON.parse(json) as NotificationParams;

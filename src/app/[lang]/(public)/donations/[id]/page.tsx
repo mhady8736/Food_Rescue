@@ -5,7 +5,6 @@
 // The owner sees Edit/Delete and who reserved it; receivers see "Reserve now" and,
 // after reserving, their reservation status.
 import {
-  ArrowRight,
   CalendarClock,
   ChevronRight,
   Clock,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Forward } from "@/components/ui/Forward";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -43,8 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("donation") };
 }
 
-const Forward = () => <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />;
-
+/** The page frame; the details wait for the database. */
 export default async function DonationPage({ params }: PageProps<"/[lang]/donations/[id]">) {
   return (
     <main className="flex-1 pb-16">
@@ -57,6 +56,7 @@ export default async function DonationPage({ params }: PageProps<"/[lang]/donati
   );
 }
 
+/** Loads the donation (404 if missing or hidden from this visitor) and shows everything about it. */
 async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">["params"] }) {
   const { id } = await params;
   await connection();
@@ -265,6 +265,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
   );
 }
 
+/** One fact in the grid (icon, label, value), e.g. "Pickup window". */
 function Fact({
   icon: Icon,
   label,
@@ -285,6 +286,7 @@ function Fact({
   );
 }
 
+/** The visitor (null when logged out). */
 type Viewer = Awaited<ReturnType<typeof getCurrentUser>>;
 
 /** What this visitor can do with the donation. */
@@ -419,6 +421,7 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
   return null;
 }
 
+/** The white box around the actions, with a title and "Free" on the other side. */
 function ReserveCard({ title, free, children }: { title: string; free: string; children: React.ReactNode }) {
   return (
     <div className={`${card} p-5`}>

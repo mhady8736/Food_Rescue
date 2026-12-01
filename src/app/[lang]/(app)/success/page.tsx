@@ -21,8 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("success") };
 }
 
+/** ?type=reservation|donation&id=... as Next passes it. */
 type SearchParams = PageProps<"/[lang]/success">["searchParams"];
 
+/** The page frame; the content waits for the login check and the database. */
 export default function SuccessPage({ searchParams }: PageProps<"/[lang]/success">) {
   return (
     <main className="relative isolate flex-1 overflow-hidden px-5 py-10 sm:px-8 sm:py-14">
@@ -40,6 +42,7 @@ export default function SuccessPage({ searchParams }: PageProps<"/[lang]/success
   );
 }
 
+/** Finds what was just done (and checks it belongs to this user), then shows the right screen. */
 async function Success({ searchParams }: { searchParams: SearchParams }) {
   const query = await searchParams;
   await connection();
@@ -121,6 +124,7 @@ async function Success({ searchParams }: { searchParams: SearchParams }) {
   notFound();
 }
 
+/** The donation fields the success card shows. */
 type Food = {
   imageFile: string | null;
   foodType: string;
@@ -132,6 +136,7 @@ type Food = {
   address: string;
 };
 
+/** The success screen: check mark, title, the food card, next steps and buttons. */
 async function Layout({
   eyebrow,
   title,

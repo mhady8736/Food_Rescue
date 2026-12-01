@@ -33,6 +33,7 @@ function useAdminRequest() {
   return { pending, error, run };
 }
 
+/** Suspend / re-activate button for one user (after a confirmation box). */
 export function AdminUserActions({ userId, name, status }: { userId: number; name: string; status: string }) {
   const { t } = useI18n();
   const { pending, error, run } = useAdminRequest();
@@ -76,6 +77,7 @@ export function AdminUserActions({ userId, name, status }: { userId: number; nam
   );
 }
 
+/** Take down / delete buttons for one donation (after a confirmation box). */
 export function AdminDonationActions({
   donationId,
   status,

@@ -9,6 +9,7 @@ import { errorBoxClass, labelClass } from "@/components/form-styles";
 import { SettingsCard } from "./SettingsCard";
 import { useI18n } from "@/i18n/client";
 
+/** Current password + new password, with errors under each field. */
 export function PasswordForm() {
   const { t, errorText, fieldErrors } = useI18n();
   const [errors, setErrors] = useState<Record<string, string>>({});

@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("browse") };
 }
 
+/** The page: a static header, then the filters and the results (each loads on its own). */
 export default async function DonationsPage({ searchParams }: PageProps<"/[lang]/donations">) {
   const { t } = await getI18n();
 
@@ -70,6 +71,7 @@ export default async function DonationsPage({ searchParams }: PageProps<"/[lang]
   );
 }
 
+/** Reads the filters from the URL, loads the matching donations and shows them (list or map). */
 async function Results({ searchParams }: { searchParams: PageProps<"/[lang]/donations">["searchParams"] }) {
   const raw = await searchParams;
   await connection();
@@ -229,6 +231,7 @@ async function ResultsMap({
   return <DonationsMapLazy markers={markers} user={user} />;
 }
 
+/** Grey boxes with the results' shape, shown while they load. */
 function ResultsSkeleton() {
   return (
     <div className="mt-6">

@@ -4,6 +4,7 @@ import { NavActions } from "@/components/nav/NavActions";
 import { getCurrentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 
+/** The account part of the public navbar, with the user read on the server. */
 export async function NavUser() {
   const user = await getCurrentUser();
   if (!user) return <NavActions user={null} unread={0} />;

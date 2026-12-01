@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth";
 import { donorPublicSelect } from "@/lib/donations";
 import { deletePhoto, readForm, savePhotoFrom } from "@/lib/uploads";
 
+/** The route's context: Next passes the [id] from the URL in ctx.params. */
 type Ctx = RouteContext<"/api/donations/[id]/photo">;
 
 /** The owner's available donation, or the right error. */

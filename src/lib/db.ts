@@ -3,6 +3,7 @@
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "@/generated/prisma/client";
 
+/** Open the SQLite database (path from DATABASE_URL in .env.local). */
 function createClient() {
   const url = process.env.DATABASE_URL;
   if (!url) {
@@ -16,6 +17,7 @@ function createClient() {
 // so we don't open a new database connection on every reload.
 const globalForDb = globalThis as unknown as { db?: PrismaClient };
 
+/** The database client. Use it everywhere: db.user.findMany(...), db.donation.create(...), etc. */
 export const db = globalForDb.db ?? createClient();
 
 if (process.env.NODE_ENV !== "production") {

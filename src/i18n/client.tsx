@@ -8,10 +8,13 @@ import { type ApiErrorBody, translateError, translateFields } from "./core";
 import type { Dictionary } from "./dictionaries/en";
 import { createFormatter } from "./format";
 
+/** What the provider shares: the current language and its dictionary. */
 type I18nValue = { locale: Locale; t: Dictionary };
 
+/** Holds the language for every Client Component below <I18nProvider>. */
 const I18nContext = createContext<I18nValue | null>(null);
 
+/** Wraps the whole page (in the root layout) so Client Components can call useI18n(). */
 export function I18nProvider({
   locale,
   dict,
@@ -25,6 +28,7 @@ export function I18nProvider({
   return <I18nContext value={value}>{children}</I18nContext>;
 }
 
+/** The translation tools in a Client Component: t (texts), f (formatters), locale, dir, and error helpers. */
 export function useI18n() {
   const value = use(I18nContext);
   if (!value) throw new Error("useI18n must be used inside <I18nProvider>.");

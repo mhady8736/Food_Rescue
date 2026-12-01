@@ -21,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("dashboard") };
 }
 
+/** The page: shows a skeleton until the user and their numbers are read. */
 export default function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
   return (
     <main className="flex-1 pb-16">
@@ -31,6 +32,7 @@ export default function DashboardPage({ searchParams }: PageProps<"/[lang]/dashb
   );
 }
 
+/** Greeting by the time of day, then the view for the user's role. */
 async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   const [{ t, f }, user, query] = await Promise.all([getI18n(), getCurrentUser(), searchParams]);
   if (!user) redirect("/login");
@@ -85,6 +87,7 @@ async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   );
 }
 
+/** Grey boxes with the page's shape, shown while it loads. */
 function DashboardSkeleton() {
   return (
     <div aria-hidden>

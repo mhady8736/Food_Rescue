@@ -9,6 +9,7 @@ type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 /** Marks a dictionary entry as plural forms (keeps en and ar typed the same). */
 export const p = (forms: Plural): Plural => forms;
 
+/** Values to put into a text's {placeholders}. */
 type Vars = Record<string, string | number>;
 
 // Unicode "isolate" marks around inserted values, so an English name inside an
@@ -32,8 +33,10 @@ export function plural(locale: Locale, forms: Plural, count: number, vars: Vars 
   return fmt(forms[rule] ?? forms.other, { count, ...vars });
 }
 
+/** Every error code the app knows (a key of dictionary.errors, like "emailTaken"). */
 export type ErrorCode = keyof Dictionary["errors"];
 
+/** True if the value is a known error code (it has a text in the dictionary). */
 export function isErrorCode(dict: Dictionary, value: unknown): value is ErrorCode {
   return typeof value === "string" && value in dict.errors;
 }

@@ -8,6 +8,7 @@ import { createFormatter } from "@/i18n/format";
 import { type NotificationParams, notificationText } from "@/i18n/notification-text";
 import type { Prisma } from "@/generated/prisma/client";
 
+/** Every kind of notification. Each has a text in dictionary.notifications.messages. */
 type NotificationType =
   | "donation_nearby"
   | "reservation_created"
@@ -18,10 +19,13 @@ type NotificationType =
   | "donation_removed"
   | "reservation_removed";
 
+/** The database, or the transaction we are inside. */
 type Client = Prisma.TransactionClient;
 
+/** English formatter, for the English copy saved with each notification. */
 const enFormat = createFormatter("en", en);
 
+/** Turn a notification into the database row to save. */
 function toRow(input: { userId: number; type: NotificationType; params: NotificationParams; link: string }) {
   return {
     userId: input.userId,
@@ -32,6 +36,7 @@ function toRow(input: { userId: number; type: NotificationType; params: Notifica
   };
 }
 
+/** Save one notification for one user. */
 export async function notify(
   input: { userId: number; type: NotificationType; params: NotificationParams; link: string },
   client: Client = db,
@@ -39,6 +44,7 @@ export async function notify(
   return client.notification.create({ data: toRow(input) });
 }
 
+/** Receivers this close (in km) to a new donation get a notification. */
 export const NEARBY_KM = 10;
 
 /** Tell every active receiver within 10 km (by their saved location) about a new donation. */

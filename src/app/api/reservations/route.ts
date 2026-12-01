@@ -5,6 +5,7 @@ import { handle, parseBody } from "@/lib/api";
 import { requireVerifiedUser } from "@/lib/auth";
 import { reserveDonation } from "@/lib/reservations";
 
+/** Body of POST: { donationId: 12 }. */
 const bodySchema = z.object({
   donationId: z
     .number({ error: "donationIdInvalid" })

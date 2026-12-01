@@ -7,6 +7,7 @@ import { useUnreadCount } from "@/components/useUnreadCount";
 import { fmt } from "@/i18n/core";
 import { useI18n } from "@/i18n/client";
 
+/** Bell link to /notifications with a red count. `initialCount` comes from the server. */
 export function NotificationBell({ initialCount }: { initialCount: number }) {
   const { t } = useI18n();
   const count = useUnreadCount(initialCount);

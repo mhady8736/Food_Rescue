@@ -9,8 +9,10 @@ import { useI18n } from "@/i18n/client";
 import { LeafletMap } from "./LeafletMap";
 import { BaseLayers, CAIRO, pinIcon, round5 } from "./mapShared";
 
+/** A place on the map. */
 type Point = { lat: number; lng: number };
 
+/** The pin you move. */
 const pin = pinIcon("#1a4331");
 
 /** Clicking the map moves the pin there. */
@@ -34,6 +36,7 @@ function KeepInView({ value }: { value: Point | null }) {
   return null;
 }
 
+/** A map where you choose a point. `onChange` gets the new point (5 decimals ≈ 1 m). */
 export default function LocationPicker({ value, onChange }: { value: Point | null; onChange: (p: Point) => void }) {
   const { t } = useI18n();
   const start = value ?? CAIRO;

@@ -10,6 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { getI18n } from "@/i18n/server";
 
+/** The top bar of the public pages. */
 export async function Navbar() {
   const { t } = await getI18n();
   const links = [

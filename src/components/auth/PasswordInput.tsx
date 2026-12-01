@@ -9,6 +9,7 @@ import { inputClass } from "@/components/form-styles";
 import { fmt } from "@/i18n/core";
 import { useI18n } from "@/i18n/client";
 
+/** How strong a password looks. */
 type Level = "weak" | "fair" | "good" | "strong";
 
 /** <8 chars: weak. Then one point per kind of character (letters, digits, symbols); 12+ chars adds one. */
@@ -21,6 +22,7 @@ function strengthOf(password: string): { level: Level; bars: number } {
   return { level: "fair", bars: 1 };
 }
 
+/** A password box with an eye button to show/hide it, and an optional strength bar. */
 export function PasswordInput({
   id,
   name,

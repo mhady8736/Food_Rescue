@@ -2,6 +2,7 @@
 // Design: a soft grey pill; the current tab is white with a small green dot.
 import Link from "next/link";
 
+/** A row of tabs; each tab is a link. `label` names the row for screen readers. */
 export function Tabs({
   label,
   tabs,

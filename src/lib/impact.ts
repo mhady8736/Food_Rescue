@@ -4,10 +4,12 @@ import { db } from "@/lib/db";
 import { expireOldDonations } from "@/lib/donations";
 import { APP_TIME_ZONE } from "@/i18n/format";
 
+/** The /impact chart covers this many days, ending today. */
 export const IMPACT_DAYS = 30;
 
 /** "2026-11-28" for a moment, as a calendar day in Cairo. */
 const dayKeyFormat = new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE });
+/** The calendar day in Cairo for a moment, like "2026-11-28" (used to group things by day). */
 export const cairoDay = (date: Date) => dayKeyFormat.format(date);
 
 /** The last `days` calendar days in Cairo, oldest first, ending today ("2026-10-30" … "2026-11-28"). */
@@ -21,6 +23,7 @@ export function lastDays(days: number, now = new Date()): string[] {
   return out;
 }
 
+/** All the numbers on the public /impact page, counted from the database. */
 export async function getImpact(now = new Date()) {
   await expireOldDonations(now);
   const days = lastDays(IMPACT_DAYS, now);
@@ -79,4 +82,5 @@ export async function getImpact(now = new Date()) {
   };
 }
 
+/** What getImpact returns. */
 export type Impact = Awaited<ReturnType<typeof getImpact>>;

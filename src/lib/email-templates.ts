@@ -5,9 +5,11 @@ import { type Locale, dirOf } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Mail } from "@/lib/mailer";
 
+/** Make text safe to put inside HTML (a name like <b> shows as text, not as markup). */
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** The verify / reset code email: subject, plain text and HTML, in the given language. */
 export function codeEmail(opts: {
   locale: Locale;
   purpose: "verify" | "reset";

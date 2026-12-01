@@ -5,10 +5,14 @@ import { useI18n } from "@/i18n/client";
 
 // Pastel fill, matching text and a faint border (design system status chips).
 const GOOD = { pill: "border-mint bg-mint/40 text-mint-ink", dot: "bg-mint-ink" };
+/** Orange: waiting for something. */
 const WAIT = { pill: "border-accent/40 bg-accent/15 text-accent-ink", dot: "bg-accent" };
+/** Grey: finished. */
 const DONE = { pill: "border-line bg-surface text-muted", dot: "bg-subtle" };
+/** Red: cancelled, expired, removed or suspended. */
 const BAD = { pill: "border-danger/25 bg-danger/8 text-danger", dot: "bg-danger" };
 
+/** Which color each status gets. */
 const styles: Record<string, { pill: string; dot: string }> = {
   available: GOOD,
   confirmed: GOOD,
@@ -22,6 +26,7 @@ const styles: Record<string, { pill: string; dot: string }> = {
   suspended: BAD,
 };
 
+/** The status pill, e.g. "● Reserved". */
 export function StatusBadge({ status }: { status: string }) {
   const { f } = useI18n();
   const s = styles[status] ?? DONE;

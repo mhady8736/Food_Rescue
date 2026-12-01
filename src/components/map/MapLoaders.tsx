@@ -6,6 +6,7 @@
 import dynamic from "next/dynamic";
 import { useI18n } from "@/i18n/client";
 
+/** "Loading map…" box shown while the map code downloads. */
 function MapPlaceholder() {
   const { t } = useI18n();
   return (
@@ -15,6 +16,7 @@ function MapPlaceholder() {
   );
 }
 
+/** Use these in pages (never the map files themselves). */
 export const DonationsMapLazy = dynamic(() => import("./DonationsMap"), {
   ssr: false,
   loading: () => <MapPlaceholder />,

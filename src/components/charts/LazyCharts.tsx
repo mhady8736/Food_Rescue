@@ -9,6 +9,7 @@ import { useEffect, useRef, useState, type ComponentProps } from "react";
 import type * as Impact from "@/app/[lang]/(public)/impact/ImpactCharts";
 import type * as Admin from "@/app/[lang]/(app)/dashboard/AdminCharts";
 
+/** A grey box the size of the chart, shown until the chart is ready. */
 function Placeholder({ height }: { height: number }) {
   return <div className="animate-pulse rounded-xl bg-surface/70" style={{ height }} />;
 }
@@ -39,9 +40,12 @@ function WhenVisible({ height, children }: { height: number; children: React.Rea
   );
 }
 
+/** Download the /impact charts code (only when first needed). */
 const loadImpact = () => import("@/app/[lang]/(public)/impact/ImpactCharts");
+/** Download the admin dashboard charts code (only when first needed). */
 const loadAdmin = () => import("@/app/[lang]/(app)/dashboard/AdminCharts");
 
+/** The real charts, loaded in the browser only (charts need the screen size, so nothing to render on the server). */
 const PickupsPerDay = dynamic(() => loadImpact().then((m) => m.PickupsPerDayChart), {
   ssr: false,
   loading: () => <Placeholder height={300} />,
@@ -59,6 +63,7 @@ const StackedBars = dynamic(() => loadAdmin().then((m) => m.StackedBarsChart), {
   loading: () => <Placeholder height={220} />,
 });
 
+/** Bars: completed pickups per day (the /impact page and the donor dashboard). */
 export function PickupsPerDayChart(props: ComponentProps<typeof Impact.PickupsPerDayChart>) {
   return (
     <WhenVisible height={300}>
@@ -67,6 +72,7 @@ export function PickupsPerDayChart(props: ComponentProps<typeof Impact.PickupsPe
   );
 }
 
+/** Bars: number of donations per food type (/impact). */
 export function FoodTypeChart(props: ComponentProps<typeof Impact.FoodTypeChart>) {
   // same height formula as the chart itself
   return (
@@ -76,6 +82,7 @@ export function FoodTypeChart(props: ComponentProps<typeof Impact.FoodTypeChart>
   );
 }
 
+/** Two lines over 30 days (admin dashboard: donations posted vs completed pickups). */
 export function TwoLinesChart(props: ComponentProps<typeof Admin.TwoLinesChart>) {
   return (
     <WhenVisible height={260}>
@@ -84,6 +91,7 @@ export function TwoLinesChart(props: ComponentProps<typeof Admin.TwoLinesChart>)
   );
 }
 
+/** Stacked bars per day (admin dashboard: new donors + new receivers). */
 export function StackedBarsChart(props: ComponentProps<typeof Admin.StackedBarsChart>) {
   return (
     <WhenVisible height={220}>

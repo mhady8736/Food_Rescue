@@ -13,6 +13,7 @@ import { MAX_PHOTO_BYTES, MAX_PHOTO_MB, PHOTO_ACCEPT, detectPhotoType } from "@/
 /** What will happen to the photo when the form is saved. */
 export type PhotoChoice = { kind: "keep" } | { kind: "file"; file: File } | { kind: "remove" };
 
+/** Pick a photo for a donation. `value` is the new file (or null = remove); `existing` is the saved photo. */
 export function PhotoPicker({
   existing,
   foodType,

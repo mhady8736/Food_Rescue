@@ -5,6 +5,7 @@ import { expireOldDonations, listDonations } from "@/lib/donations";
 import { NEARBY_KM } from "@/lib/notifications";
 import { ACTIVE_STATUSES, listMyReservations } from "@/lib/reservations";
 
+/** The logged-in user the dashboard is for. */
 type Actor = { id: number; role: string; name: string };
 
 /** Landing page: totals for the whole site. */

@@ -32,13 +32,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("admin") };
 }
 
+/** The page's ?tab=&q=&role=&status= values, as Next passes them. */
 type SearchParams = PageProps<"/[lang]/admin">["searchParams"];
+/** The same values once read. */
 type Query = Awaited<SearchParams>;
+/** A query value as one trimmed string (undefined if empty or missing). */
 const one = (v: string | string[] | undefined) => {
   const s = (Array.isArray(v) ? v[0] : v)?.trim();
   return s ? s : undefined;
 };
 
+/** The page: everything inside waits for the database behind <Suspense>. */
 export default function AdminPage({ searchParams }: PageProps<"/[lang]/admin">) {
   return (
     <main className="flex-1 pb-16">
@@ -49,6 +53,7 @@ export default function AdminPage({ searchParams }: PageProps<"/[lang]/admin">) 
   );
 }
 
+/** Checks the user is an admin, then shows the counters and the chosen tab. */
 async function Admin({ searchParams }: { searchParams: SearchParams }) {
   const [{ t }, user, query] = await Promise.all([getI18n(), getCurrentUser(), searchParams]);
   if (!user) redirect("/login");
@@ -103,6 +108,7 @@ async function Admin({ searchParams }: { searchParams: SearchParams }) {
 
 const DOTS = ["bg-primary", "bg-mint-ink/60", "bg-accent", "bg-subtle", "bg-danger"];
 
+/** The three totals cards at the top (users, donations, reservations), with a line per status. */
 async function Counters({ counters: c }: { counters: Awaited<ReturnType<typeof getAdminCounters>> }) {
   const { t, f } = await getI18n();
   const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);

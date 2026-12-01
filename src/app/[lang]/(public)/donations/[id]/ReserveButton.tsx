@@ -7,6 +7,7 @@ import { button } from "@/components/ui/button";
 import { useState } from "react";
 import { useI18n } from "@/i18n/client";
 
+/** The "Reserve now" button (shows the API's error if the food was just taken). */
 export function ReserveButton({ donationId }: { donationId: number }) {
   const router = useRouter();
   const { t, errorText } = useI18n();

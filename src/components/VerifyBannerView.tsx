@@ -8,6 +8,7 @@ import { useCurrentPath } from "@/components/nav/NavLink";
 import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 
+/** What the bar shows: the message, "Enter code" and "Resend code". */
 export function VerifyBannerView({ initialWait }: { initialWait: number }) {
   const { t } = useI18n();
   const path = useCurrentPath();

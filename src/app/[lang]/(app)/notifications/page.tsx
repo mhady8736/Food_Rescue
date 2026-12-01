@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("notifications") };
 }
 
+/** The page frame; the list waits for the login check and the database. */
 export default async function NotificationsPage() {
   const { t } = await getI18n();
 
@@ -32,6 +33,7 @@ export default async function NotificationsPage() {
   );
 }
 
+/** Reads my latest 50 notifications and writes each one in my language. */
 async function Content() {
   const [{ t, f }, user] = await Promise.all([getI18n(), getCurrentUser()]);
   if (!user) redirect("/login");

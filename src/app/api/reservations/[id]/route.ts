@@ -8,6 +8,7 @@ import { handle, parseBody, parseId } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
 import { RESERVATION_ACTIONS, changeReservation } from "@/lib/reservations";
 
+/** Body of PATCH: which action to do. */
 const bodySchema = z.object({
   action: z.enum(RESERVATION_ACTIONS, { error: "actionInvalid" }),
 });

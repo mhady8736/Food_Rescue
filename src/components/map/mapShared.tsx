@@ -12,6 +12,7 @@ import L from "leaflet";
 import { AttributionControl, TileLayer, ZoomControl } from "react-leaflet";
 import { useI18n } from "@/i18n/client";
 
+/** Where maps start when there is no location (central Cairo). */
 export const CAIRO = { lat: 30.0444, lng: 31.2357 };
 
 /** A map pin in our colors. */

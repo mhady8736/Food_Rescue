@@ -10,6 +10,7 @@ export function useCurrentPath() {
   return pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || "/";
 }
 
+/** True if `href` is the page we're on (or a page inside it, e.g. /donations/12 for /donations). */
 export function isActive(current: string, href: string) {
   const path = href.split("?")[0];
   return path === "/" ? current === "/" : current === path || current.startsWith(`${path}/`);
@@ -26,6 +27,7 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
   );
 }
 
+/** How a navbar link looks (no logic: `active` is decided by the caller). */
 export function NavLinkView({
   href,
   active = false,

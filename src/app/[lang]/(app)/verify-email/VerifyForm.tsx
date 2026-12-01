@@ -11,6 +11,7 @@ import { errorBoxClass } from "@/components/form-styles";
 import { button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/client";
 
+/** The code box, "Confirm" and "Resend code". */
 export function VerifyForm({ initialWait }: { initialWait: number }) {
   const router = useRouter();
   const { t, errorText } = useI18n();

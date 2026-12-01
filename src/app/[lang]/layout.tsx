@@ -11,6 +11,7 @@ import { LOCALES, dirOf, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getI18n } from "@/i18n/server";
 
+/** Build the pages once per language (en, ar). */
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
@@ -20,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.meta.title, description: t.meta.description };
 }
 
+/** The <html> of every page: language, direction, fonts, and the translations for Client Components. */
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();

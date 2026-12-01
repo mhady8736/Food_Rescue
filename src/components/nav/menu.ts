@@ -17,8 +17,10 @@ import {
 import { fmt } from "@/i18n/core";
 import { useI18n } from "@/i18n/client";
 
+/** The logged-in user as the menus need it (null = guest). */
 export type NavUserInfo = { name: string; email: string; role: "donor" | "receiver" | "admin" } | null;
 
+/** One link in a menu. */
 export type MenuItem = {
   href: string;
   label: string;
@@ -98,4 +100,5 @@ function publicLinksFor(t: ReturnType<typeof useI18n>["t"]): MenuItem[] {
   ];
 }
 
+/** First letter of a name, for the round avatar ("?" if the name is empty). */
 export const initial = (name: string) => name.trim().charAt(0).toUpperCase() || "?";

@@ -19,13 +19,16 @@ import { Logo } from "@/components/ui/Logo";
 import { useUnreadCount } from "@/components/useUnreadCount";
 import { useI18n } from "@/i18n/client";
 
+/** What every app shell part gets from the server. */
 type Props = { user: NavUserInfo; unread: number; openReservations: number };
 
+/** The sidebar links with live counts (unread notifications, open reservations). */
 function useLinks({ user, unread, openReservations }: Props) {
   const liveUnread = useUnreadCount(unread);
   return useAppLinks(user, { unread: liveUnread, openReservations });
 }
 
+/** The dark green sidebar on large screens. */
 export function AppSidebar(props: Props) {
   const { t } = useI18n();
   const links = useLinks(props);
@@ -52,6 +55,7 @@ export function AppSidebar(props: Props) {
   );
 }
 
+/** The bar at the top of every logged-in page. */
 export function AppTopBar(props: Props) {
   const { t } = useI18n();
   const { user, unread } = props;
@@ -121,6 +125,7 @@ function SearchBox({
   );
 }
 
+/** The side panel on phones: user card, search, all the links, language and log out. */
 function AppMobileMenu(props: Props) {
   const { t } = useI18n();
   const links = useLinks(props);

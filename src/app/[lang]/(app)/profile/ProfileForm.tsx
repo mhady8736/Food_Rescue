@@ -13,8 +13,10 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
 import { SettingsCard } from "./SettingsCard";
 
+/** A saved location, or null for none. */
 type Coords = { lat: number; lng: number } | null;
 
+/** The details + location form, filled with my current values. */
 export function ProfileForm({
   user,
   email,

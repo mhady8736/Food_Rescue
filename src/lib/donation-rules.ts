@@ -4,6 +4,7 @@
 // No database code here, so the browser forms can import it too.
 import { z } from "zod";
 
+/** The food types a donor can pick (stored in English, shown translated). */
 export const FOOD_TYPES = [
   "cooked_meals",
   "bakery",
@@ -15,16 +16,21 @@ export const FOOD_TYPES = [
   "beverages",
   "other",
 ] as const;
+/** One food type, e.g. "bakery". */
 export type FoodType = (typeof FOOD_TYPES)[number];
 
+/** The units a quantity can be in. */
 export const UNITS = ["meals", "portions", "kg", "pieces", "boxes", "bags", "liters"] as const;
+/** One unit, e.g. "kg". */
 export type Unit = (typeof UNITS)[number];
 
+/** Statuses visitors can see. ("removed" is admin-only, see lib/admin.ts.) */
 export const DONATION_STATUSES = ["available", "reserved", "completed", "expired"] as const;
 
 /** Turn "" from a form into null, so optional fields can also be cleared. */
 const blankToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
 
+/** A date field: accepts a date or a date string, with this error code if it isn't one. */
 const dateTime = (code: string) => z.coerce.date({ error: code });
 
 /** The fields of a donation, without the rules that compare fields to each other. */
@@ -53,7 +59,9 @@ const donationFields = z.object({
   notes: z.preprocess(blankToNull, z.string().trim().max(500, { error: "notesMax" }).nullable().optional()),
 });
 
+/** The three times a donation has. */
 type DonationTimes = { expiryTime: Date; pickupStart: Date; pickupEnd: Date };
+/** The error codes the time rules can give. */
 type TimeErrorCode = "expiryFuture" | "pickupEndAfterStart" | "pickupBeforeExpiry";
 
 /**
@@ -122,4 +130,5 @@ export const listDonationsQuery = z
     path: ["maxKm"],
   });
 
+/** The filters of the browse page, after checking. */
 export type ListDonationsFilters = z.infer<typeof listDonationsQuery>;

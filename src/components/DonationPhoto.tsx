@@ -11,6 +11,7 @@ import Image from "next/image";
 import { FOOD_TYPES } from "@/lib/donation-rules";
 import { photoUrl } from "@/lib/photo-url";
 
+/** Emoji shown when there is no photo at all (photo picker only). */
 const ICONS: Record<string, string> = {
   cooked_meals: "🍲",
   bakery: "🥖",
@@ -40,6 +41,7 @@ export function foodTypePhoto(foodType: string) {
   return `/images/food/${(FOOD_TYPES as readonly string[]).includes(foodType) ? foodType : "other"}.webp`;
 }
 
+/** The donation's photo (uploaded one, or the food type's stock photo, or an icon tile). */
 export function DonationPhoto({
   imageFile,
   foodType,
