@@ -88,5 +88,11 @@ export async function changePassword(userId: number, input: z.infer<typeof chang
   if (input.currentPassword === input.newPassword) {
     throw new ApiError(400, "samePassword", undefined, { newPassword: "samePassword" });
   }
-  await db.user.update({ where: { id: userId }, data: { passwordHash: await hashPassword(input.newPassword) } });
+  // A new password also ends every other login: the session version goes up.
+  const { sessionVersion } = await db.user.update({
+    where: { id: userId },
+    data: { passwordHash: await hashPassword(input.newPassword), sessionVersion: { increment: 1 } },
+    select: { sessionVersion: true },
+  });
+  return sessionVersion;
 }

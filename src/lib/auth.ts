@@ -19,13 +19,23 @@ export const publicUserSelect = {
   ratingAverage: true,
   ratingCount: true,
   createdAt: true,
+  emailVerifiedAt: true,
 } as const;
 
-export type PublicUser = Awaited<ReturnType<typeof findPublicUser>>;
 
-function findPublicUser(id: number) {
-  return db.user.findUnique({ where: { id }, select: publicUserSelect });
+/**
+ * The user behind the session cookie, or null. A token whose session version is older than the
+ * user's (the password was reset or changed since) is refused: that is how old sessions end.
+ */
+async function sessionUser() {
+  const session = await readSession();
+  if (!session) return null;
+  const version = await db.user.findUnique({ where: { id: session.userId }, select: { sessionVersion: true } });
+  if (!version || version.sessionVersion !== session.sessionVersion) return null;
+  return db.user.findUnique({ where: { id: session.userId }, select: publicUserSelect });
 }
+
+export type PublicUser = Awaited<ReturnType<typeof sessionUser>>;
 
 /**
  * For API routes. Returns the logged-in user, or throws:
@@ -36,10 +46,7 @@ function findPublicUser(id: number) {
  *        const user = await requireUser("admin");     // admins only
  */
 export async function requireUser(...roles: Role[]) {
-  const userId = await readSession();
-  if (!userId) throw new ApiError(401, "loginRequired");
-
-  const user = await findPublicUser(userId);
+  const user = await sessionUser();
   if (!user) throw new ApiError(401, "loginRequired");
   if (user.status === "suspended") throw new ApiError(403, "suspended");
   if (roles.length > 0 && !roles.includes(user.role)) {
@@ -50,8 +57,16 @@ export async function requireUser(...roles: Role[]) {
 
 /** For pages/components: the logged-in active user, or null. Never throws for auth reasons. */
 export async function getCurrentUser() {
-  const userId = await readSession();
-  if (!userId) return null;
-  const user = await findPublicUser(userId);
+  const user = await sessionUser();
   return user && user.status === "active" ? user : null;
+}
+
+/**
+ * For actions that need a confirmed email (post a donation, reserve, rate).
+ * Same checks as requireUser, then 403 "emailNotVerified" if the email isn't verified yet.
+ */
+export async function requireVerifiedUser(...roles: Role[]) {
+  const user = await requireUser(...roles);
+  if (!user.emailVerifiedAt) throw new ApiError(403, "emailNotVerified");
+  return user;
 }

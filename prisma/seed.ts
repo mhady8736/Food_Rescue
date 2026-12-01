@@ -48,7 +48,8 @@ async function main() {
   const ids = new Map<string, number>();
 
   for (const u of demoUsers) {
-    const data = { ...u, passwordHash, status: "active" as const };
+    // demo accounts are ready to use: email already confirmed
+    const data = { ...u, passwordHash, status: "active" as const, emailVerifiedAt: new Date() };
     const user = await db.user.upsert({ where: { email: u.email }, update: data, create: data });
     ids.set(u.email, user.id);
   }

@@ -7,7 +7,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale } from "@/i18n/config";
 import { SESSION_COOKIE } from "@/lib/session";
 
-const PRIVATE_PAGES = ["/dashboard", "/profile", "/admin", "/success"];
+const PRIVATE_PAGES = ["/dashboard", "/profile", "/admin", "/success", "/verify-email"];
 
 export function proxy(request: NextRequest) {
   if (PRIVATE_PAGES.includes(request.nextUrl.pathname) && !request.cookies.has(SESSION_COOKIE)) {

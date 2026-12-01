@@ -2,11 +2,11 @@
 // Once per reservation. Updates the donor's rating and notifies them (one transaction).
 import { NextResponse } from "next/server";
 import { handle, parseBody } from "@/lib/api";
-import { requireUser } from "@/lib/auth";
+import { requireVerifiedUser } from "@/lib/auth";
 import { createReview, createReviewSchema } from "@/lib/reviews";
 
 export const POST = handle(async (request: Request) => {
-  const receiver = await requireUser("receiver");
+  const receiver = await requireVerifiedUser("receiver"); // a confirmed email is needed to rate
   const input = await parseBody(request, createReviewSchema);
   const review = await createReview(receiver, input);
   return NextResponse.json({ review }, { status: 201 });

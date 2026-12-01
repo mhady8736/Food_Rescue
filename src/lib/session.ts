@@ -1,5 +1,7 @@
 // The login "session": a signed JWT stored in an httpOnly cookie for 7 days.
-// The token only holds the user id. Everything else is read fresh from the database.
+// The token holds the user id and the user's sessionVersion at login time. Everything else is
+// read fresh from the database; when sessionVersion goes up (password reset or change),
+// every older token stops working (see lib/auth.ts).
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 
@@ -16,8 +18,8 @@ function getSecret(): Uint8Array {
 }
 
 /** Sign a token for this user and save it in the cookie. */
-export async function createSession(userId: number): Promise<void> {
-  const token = await new SignJWT({})
+export async function createSession(userId: number, sessionVersion: number): Promise<void> {
+  const token = await new SignJWT({ sv: sessionVersion })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(String(userId))
     .setIssuedAt()
@@ -33,15 +35,17 @@ export async function createSession(userId: number): Promise<void> {
   });
 }
 
-/** Read the cookie and return the user id, or null if missing, expired or tampered with. */
-export async function readSession(): Promise<number | null> {
+/** Read the cookie: the user id and session version, or null if missing, expired or tampered with. */
+export async function readSession(): Promise<{ userId: number; sessionVersion: number } | null> {
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   if (!token) return null;
 
   try {
     const { payload } = await jwtVerify(token, getSecret(), { algorithms: ["HS256"] });
     const userId = Number(payload.sub);
-    return Number.isInteger(userId) && userId > 0 ? userId : null;
+    // Tokens made before session versions existed have no "sv": treat them as version 0.
+    const sessionVersion = typeof payload.sv === "number" ? payload.sv : 0;
+    return Number.isInteger(userId) && userId > 0 ? { userId, sessionVersion } : null;
   } catch {
     return null;
   }

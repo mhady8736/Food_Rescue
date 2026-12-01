@@ -85,7 +85,7 @@ export function RegisterForm() {
         setErrors(fieldErrors(data));
         return;
       }
-      router.push("/dashboard");
+      router.push("/verify-email"); // next: enter the code we just emailed
       router.refresh();
     } catch {
       setError(t.common.networkError);

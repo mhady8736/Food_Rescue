@@ -57,14 +57,49 @@ model User {
   ratingAverage Float      @default(0)
   ratingCount   Int        @default(0)
   createdAt     DateTime   @default(now())
+  /// When the email was confirmed with a code. Null = not verified yet (can log in, can't donate/reserve/rate).
+  emailVerifiedAt DateTime?
+  /// Goes up when the password is reset or changed; login tokens carry it, so older ones stop working.
+  sessionVersion  Int       @default(0)
 
   donations       Donation[]
   reservations    Reservation[]
   reviewsWritten  Review[]       @relation("ReviewReviewer")
   reviewsReceived Review[]       @relation("ReviewReviewee")
   notifications   Notification[]
+  emailCodes      EmailCode[]
 
   @@map("users")
+}
+
+/// One-time 6-digit codes sent by email ("verify" = confirm the email, "reset" = forgot password).
+/// Only a keyed hash of the code is stored. A code is used once, expires after 10 minutes,
+/// and stops working after 5 wrong tries.
+model EmailCode {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  purpose   String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int       @default(0)
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@map("email_codes")
+}
+
+/// Rate limiting: one row per counted request (key = "action:email:x" or "action:ip:y").
+/// Old rows are deleted as new ones are counted.
+model RateLimitHit {
+  id        Int      @id @default(autoincrement())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+  @@map("rate_limit_hits")
 }
 
 /// Food offered by a donor.

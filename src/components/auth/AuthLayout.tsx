@@ -17,7 +17,8 @@ export async function AuthLayout({
   subtitle,
   children,
 }: {
-  mode: "login" | "register";
+  /** "forgot": the reset-password page (no tab is the current one) */
+  mode: "login" | "register" | "forgot";
   title: string;
   subtitle: string;
   children: React.ReactNode;

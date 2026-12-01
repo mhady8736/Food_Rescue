@@ -1,7 +1,7 @@
 // /donations/new: donors only. Logged-out visitors are sent to /login;
 // receivers/admins see a short explanation instead of the form.
 import type { Metadata } from "next";
-import { ShieldAlert } from "lucide-react";
+import { MailWarning, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { button } from "@/components/ui/button";
 import { Container } from "@/components/ui/Container";
@@ -49,6 +49,22 @@ async function DonorOnly() {
         action={
           <Link href="/donations" className={button("primary", "md")}>
             {t.donationForm.browse}
+          </Link>
+        }
+      />
+    );
+  }
+
+  // a confirmed email is needed to post (the API checks it too)
+  if (!user.emailVerifiedAt) {
+    return (
+      <EmptyState
+        icon={MailWarning}
+        title={t.verify.blockedTitle}
+        text={t.verify.blockedText}
+        action={
+          <Link href="/verify-email" className={button("primary", "md")}>
+            {t.verify.bannerCta}
           </Link>
         }
       />

@@ -16,14 +16,14 @@ export const POST = handle(async (request: Request) => {
 
   const account = await db.user.findUnique({
     where: { email },
-    select: { id: true, passwordHash: true, status: true },
+    select: { id: true, passwordHash: true, status: true, sessionVersion: true },
   });
   const passwordOk = await verifyPassword(password, account?.passwordHash ?? (await dummyHash));
 
   if (!account || !passwordOk) throw new ApiError(401, "invalidCredentials");
   if (account.status === "suspended") throw new ApiError(403, "suspended");
 
-  await createSession(account.id);
+  await createSession(account.id, account.sessionVersion);
 
   // Send back only the safe fields (never the password hash).
   const user = await db.user.findUnique({ where: { id: account.id }, select: publicUserSelect });

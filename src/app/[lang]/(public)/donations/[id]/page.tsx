@@ -342,7 +342,17 @@ async function Actions({ donation, user }: { donation: DonationDetails; user: Vi
     if (donation.status === "available") {
       return (
         <ReserveCard title={t.donation.reserveTitle} free={t.donation.free}>
-          <ReserveButton donationId={donation.id} />
+          {user.emailVerifiedAt ? (
+            <ReserveButton donationId={donation.id} />
+          ) : (
+            // a confirmed email is needed to reserve (the API checks it too)
+            <div className="space-y-3">
+              <p className="text-sm text-muted">{t.verify.bannerText}</p>
+              <Link href="/verify-email" className={button("primary", "lg", "w-full")}>
+                {t.verify.bannerCta}
+              </Link>
+            </div>
+          )}
         </ReserveCard>
       );
     }

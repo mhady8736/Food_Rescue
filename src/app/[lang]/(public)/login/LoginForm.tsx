@@ -57,7 +57,12 @@ export function LoginForm() {
       </div>
 
       <div>
-        <label htmlFor="password" className={labelClass}>{t.login.password}</label>
+        <div className="mb-1.5 flex items-baseline justify-between gap-2">
+          <label htmlFor="password" className="text-sm font-medium text-ink">{t.login.password}</label>
+          <Link href="/forgot-password" className="text-xs font-semibold text-secondary hover:text-primary hover:underline">
+            {t.forgot.link}
+          </Link>
+        </div>
         <PasswordInput id="password" name="password" autoComplete="current-password" />
       </div>
 

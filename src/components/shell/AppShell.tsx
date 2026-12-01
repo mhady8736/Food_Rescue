@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { SkipLink } from "@/components/Navbar";
+import { VerifyBanner } from "@/components/VerifyBanner";
 import { AppSidebar, AppTopBar } from "@/components/shell/AppNav";
 import { Logo } from "@/components/ui/Logo";
 import { getI18n } from "@/i18n/server";
@@ -42,6 +43,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </Suspense>
       </header>
 
+      <Suspense fallback={null}>
+        <VerifyBanner />
+      </Suspense>
       <div id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
         {children}
       </div>

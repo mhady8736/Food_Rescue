@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { handle, parseBody } from "@/lib/api";
-import { requireUser } from "@/lib/auth";
+import { requireVerifiedUser } from "@/lib/auth";
 import { reserveDonation } from "@/lib/reservations";
 
 const bodySchema = z.object({
@@ -13,7 +13,7 @@ const bodySchema = z.object({
 });
 
 export const POST = handle(async (request: Request) => {
-  const receiver = await requireUser("receiver");
+  const receiver = await requireVerifiedUser("receiver"); // a confirmed email is needed to reserve
   const { donationId } = await parseBody(request, bodySchema);
 
   const reservation = await reserveDonation(receiver, donationId);

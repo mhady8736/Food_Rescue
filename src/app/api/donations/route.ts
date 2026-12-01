@@ -5,7 +5,7 @@
 import { NextResponse, connection } from "next/server";
 import { db } from "@/lib/db";
 import { ApiError, handle, parseBody, parseQuery, validate } from "@/lib/api";
-import { requireUser } from "@/lib/auth";
+import { requireUser, requireVerifiedUser } from "@/lib/auth";
 import { createDonationSchema, listDonationsQuery } from "@/lib/donation-rules";
 import { donorPublicSelect, listDonations } from "@/lib/donations";
 import { notifyNearbyReceivers } from "@/lib/notifications";
@@ -21,7 +21,7 @@ export const GET = handle(async (request: Request) => {
 });
 
 export const POST = handle(async (request: Request) => {
-  const donor = await requireUser("donor");
+  const donor = await requireVerifiedUser("donor"); // a confirmed email is needed to post
 
   let data;
   let imageFile: string | null = null;

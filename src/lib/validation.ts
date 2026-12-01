@@ -37,3 +37,23 @@ export const loginSchema = z.object({
   email,
   password: z.string({ error: "passwordRequired" }).min(1, { error: "passwordRequired" }),
 });
+
+
+/** A 6-digit email code (spaces are ignored, so "123 456" works when pasted). */
+const code = z
+  .string({ error: "codeFormat" })
+  .transform((s) => s.replace(/\s+/g, ""))
+  .pipe(z.string().regex(/^\d{6}$/, { error: "codeFormat" }));
+
+export const verifyEmailSchema = z.object({ code });
+
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z.object({
+  email,
+  code,
+  newPassword: z
+    .string({ error: "passwordRequired" })
+    .min(8, { error: "passwordMin" })
+    .max(200, { error: "passwordMax" }),
+});
