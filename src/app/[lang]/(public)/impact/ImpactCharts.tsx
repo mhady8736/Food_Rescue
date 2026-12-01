@@ -71,7 +71,7 @@ export function PickupsPerDayChart({ data }: { data: { date: string; label: stri
             cursor={{ fill: "rgba(26,67,49,0.06)" }}
             formatter={(value) => [f.number(Number(value)), t.impact.perDayY]}
           />
-          <Bar dataKey="count" name={t.impact.perDayY} fill={FOREST} radius={[4, 4, 0, 0]} maxBarSize={28} />
+          <Bar isAnimationActive={false} dataKey="count" name={t.impact.perDayY} fill={FOREST} radius={[4, 4, 0, 0]} maxBarSize={28} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -117,6 +117,7 @@ export function FoodTypeChart({ data }: { data: { foodType: string; label: strin
             formatter={(value) => [f.number(Number(value)), t.impact.byFoodX]}
           />
           <Bar
+            isAnimationActive={false}
             dataKey="count"
             name={t.impact.byFoodX}
             fill={ACCENT}

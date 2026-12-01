@@ -681,6 +681,14 @@ const en = {
     tableDay: "Day",
     tableCount: "Count",
     tableFood: "Food type",
+    eyebrow: "Live · counted each time you open this page",
+    honest: "Only real counts from the database. Nothing is estimated, and units are never converted.",
+    completedText: "Food that receivers picked up from donors.",
+    donorsText: "Restaurants, bakeries, shops and home cooks with an active account.",
+    receiversText: "Food banks, shelters and volunteers with an active account.",
+    unitsEyebrow: "One card per unit",
+    last30: "Last 30 days",
+    allTime: "Since the start",
   },
 
   map: {
