@@ -51,10 +51,16 @@ export async function savePhotoFrom(value: FormDataEntryValue | null): Promise<s
  * Re-save the image in the same format with no metadata at all (sharp drops EXIF, GPS, XMP,
  * IPTC and ICC unless asked to keep them). rotate() first applies the EXIF orientation to the
  * pixels, so the photo still shows the right way up after the orientation tag is gone.
+ * A phone photo (4000px, several MB) is also scaled down to at most MAX_SIDE pixels on its long
+ * side: nothing on the site shows it larger, and it keeps pages fast. Smaller photos stay as they are.
  */
+const MAX_SIDE = 1600;
+
 async function withoutMetadata(bytes: Uint8Array, type: PhotoType): Promise<Buffer> {
   try {
-    const image = sharp(bytes, { failOn: "error" }).rotate();
+    const image = sharp(bytes, { failOn: "error" })
+      .rotate()
+      .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true });
     const out =
       type.ext === "jpg"
         ? image.jpeg({ quality: 88, mozjpeg: true })

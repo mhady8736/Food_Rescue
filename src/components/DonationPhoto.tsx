@@ -3,6 +3,11 @@
 // (alt=""), because the food type is always written next to it.
 // fallback="icon" shows a plain icon tile instead (the photo picker's "no photo yet" state).
 // No hooks, so it works in server and client components alike. Size it with `className`.
+//
+// Speed: photos go through Next's image optimizer, so the browser downloads a file sized for the
+// place it is shown (`size`): a 64px thumbnail gets a small file, not the full photo.
+// `priority` is for the one big photo at the top of a page (loaded first, not lazily).
+import Image from "next/image";
 import { FOOD_TYPES } from "@/lib/donation-rules";
 import { photoUrl } from "@/lib/photo-url";
 
@@ -18,6 +23,18 @@ const ICONS: Record<string, string> = {
   other: "🍽️",
 };
 
+/** How wide the photo is shown, for the browser to pick the right file. */
+const SIZES = {
+  /** small square in a list row (h-14 / h-16) */
+  thumb: "64px",
+  /** map popup */
+  popup: "176px",
+  /** card in a grid */
+  card: "(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw",
+  /** the big photo at the top of a page */
+  large: "(min-width: 1024px) 720px, 100vw",
+} as const;
+
 /** The stock photo for a food type (unknown types use "other"). */
 export function foodTypePhoto(foodType: string) {
   return `/images/food/${(FOOD_TYPES as readonly string[]).includes(foodType) ? foodType : "other"}.webp`;
@@ -31,6 +48,8 @@ export function DonationPhoto({
   iconClass = "text-5xl",
   label,
   fallback = "photo",
+  size = "card",
+  priority = false,
 }: {
   imageFile: string | null;
   foodType: string;
@@ -41,14 +60,24 @@ export function DonationPhoto({
   /** Text under the icon (fallback="icon" only). */
   label?: string;
   fallback?: "photo" | "icon";
+  size?: keyof typeof SIZES;
+  priority?: boolean;
 }) {
-  if (imageFile) {
-    // eslint-disable-next-line @next/next/no-img-element -- our own route serves it; no remote host to allow-list
-    return <img src={photoUrl(imageFile)} alt={alt} loading="lazy" className={`object-cover ${className}`} />;
-  }
-  if (fallback === "photo") {
-    // eslint-disable-next-line @next/next/no-img-element -- small static WebP files, already sized
-    return <img src={foodTypePhoto(foodType)} alt="" loading="lazy" className={`bg-surface object-cover ${className}`} />;
+  if (imageFile || fallback === "photo") {
+    return (
+      <Image
+        src={imageFile ? photoUrl(imageFile) : foodTypePhoto(foodType)}
+        alt={imageFile ? alt : ""}
+        // the real size comes from className (object-cover); these only set the aspect hint
+        width={800}
+        height={500}
+        sizes={SIZES[size]}
+        preload={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        className={`object-cover ${imageFile ? "" : "bg-surface"} ${className}`}
+      />
+    );
   }
   return (
     <div className={`flex flex-col items-center justify-center gap-1 bg-surface ${className}`} aria-hidden>

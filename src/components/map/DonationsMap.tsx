@@ -65,7 +65,7 @@ export default function DonationsMap({
             <Popup>
               {/* [&_p]:m-0!: Leaflet gives every <p> in a popup a big margin */}
               <div dir={dir} className="flex min-w-40 flex-col items-start gap-1 text-start font-sans [&_p]:m-0!">
-                <DonationPhoto imageFile={m.imageFile} foodType={m.foodType} alt="" className="mb-1 h-24 w-44 rounded-md" iconClass="text-3xl" />
+                <DonationPhoto imageFile={m.imageFile} foodType={m.foodType} alt="" className="mb-1 h-24 w-44 rounded-md" iconClass="text-3xl" size="popup" />
                 <p className="text-xs font-medium text-forest">{m.food}</p>
                 <p className="font-heading text-base font-semibold text-primary">{m.quantity}</p>
                 <p className={`text-xs ${m.soon ? "font-semibold text-[#b4561a]" : "text-muted"}`}>{m.expires}</p>

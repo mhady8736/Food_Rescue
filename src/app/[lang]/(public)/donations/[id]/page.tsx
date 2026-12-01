@@ -105,6 +105,8 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
               foodType={d.foodType}
               alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
               className="aspect-16/10 w-full"
+              size="large"
+              priority
             />
             <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
               <span className="rounded-full bg-white/95"><StatusBadge status={d.status} /></span>

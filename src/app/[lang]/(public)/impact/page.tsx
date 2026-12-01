@@ -24,7 +24,7 @@ import { Suspense } from "react";
 import { fmt, plural } from "@/i18n/core";
 import { getI18n, pageTitle } from "@/i18n/server";
 import { getImpact } from "@/lib/impact";
-import { FoodTypeChart, PickupsPerDayChart } from "./ImpactCharts";
+import { FoodTypeChart, PickupsPerDayChart } from "@/components/charts/LazyCharts";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: await pageTitle("impact") };
@@ -36,7 +36,7 @@ export default async function ImpactPage() {
     <main className="flex-1 pb-16">
       {/* dark header over a faint photo */}
       <section className="relative isolate overflow-hidden bg-primary pb-24 pt-14 sm:pt-16">
-        <Image src="/images/receivers-kitchen.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+        <Image src="/images/receivers-kitchen.webp" alt="" fill sizes="100vw" preload className="-z-20 object-cover opacity-25" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l" />
         <Container>
           <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">

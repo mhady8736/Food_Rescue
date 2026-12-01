@@ -52,10 +52,9 @@ import { getDonorDashboard, getReceiverDashboard } from "@/lib/stats";
 import { getAdminAnalytics } from "@/lib/admin-analytics";
 import { APP_TIME_ZONE, expiresSoon } from "@/i18n/format";
 import { cairoDay } from "@/lib/impact";
-import { PickupsPerDayChart } from "../../(public)/impact/ImpactCharts";
+import { PickupsPerDayChart, StackedBarsChart, TwoLinesChart } from "@/components/charts/LazyCharts";
 import { ReservationActions } from "../reservations/ReservationActions";
 import { NearbyLocation } from "./NearbyLocation";
-import { StackedBarsChart, TwoLinesChart } from "./AdminCharts";
 import { DonationsMapLazy } from "@/components/map/MapLoaders";
 import type { DonationMarker } from "@/components/map/DonationsMap";
 
@@ -381,7 +380,7 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
           <ul className="mt-5 flex flex-col gap-3">
             {shown.map((d) => (
               <li key={d.id} className="relative flex flex-wrap items-center gap-4 rounded-2xl bg-surface p-3 transition-colors hover:bg-surface-high sm:flex-nowrap">
-                <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-16 w-16 shrink-0 rounded-xl" iconClass="text-2xl" />
+                <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-16 w-16 shrink-0 rounded-xl" iconClass="text-2xl" size="thumb" />
                 <div className="min-w-0 flex-1">
                   {/* the title link covers the whole row (after:absolute); the edit button sits above it */}
                   <Link href={`/donations/${d.id}`} className="font-semibold text-ink after:absolute after:inset-0 after:rounded-2xl hover:text-secondary">
@@ -511,7 +510,7 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
                   </div>
 
                   <Link href={`/donations/${r.donation.id}`} className="group flex gap-3 rounded-2xl bg-surface p-3">
-                    <DonationPhoto imageFile={r.donation.imageFile} foodType={r.donation.foodType} alt="" className="h-14 w-14 shrink-0 rounded-xl" iconClass="text-2xl" />
+                    <DonationPhoto imageFile={r.donation.imageFile} foodType={r.donation.foodType} alt="" className="h-14 w-14 shrink-0 rounded-xl" iconClass="text-2xl" size="thumb" />
                     <div className="min-w-0">
                       <p className="font-semibold text-ink group-hover:text-secondary">
                         {f.quantityOf(r.donation.quantity, r.donation.unit, r.donation.foodType)}

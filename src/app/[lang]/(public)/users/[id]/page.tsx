@@ -58,7 +58,7 @@ async function Profile({ params }: { params: PageProps<"/[lang]/users/[id]">["pa
           src={user.role === "donor" ? "/images/hero-bakery.webp" : "/images/receivers-kitchen.webp"}
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           className="-z-10 object-cover"
         />

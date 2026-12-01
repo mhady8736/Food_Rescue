@@ -50,7 +50,7 @@ export default async function Home() {
           src="/images/hero-bakery.webp"
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
           className="-z-20 object-cover"
         />

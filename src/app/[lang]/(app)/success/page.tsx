@@ -164,7 +164,7 @@ async function Layout({
         {/* the food and the pickup details */}
         <section className={`${card} p-4 sm:p-5`}>
           <div className="relative aspect-video overflow-hidden rounded-[22px] bg-surface">
-            <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full" iconClass="text-6xl" />
+            <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full" iconClass="text-6xl" size="large" priority />
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/20 to-transparent" />
             <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-3 text-white">
               <div>
