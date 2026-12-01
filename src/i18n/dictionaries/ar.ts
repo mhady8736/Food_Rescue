@@ -224,6 +224,11 @@ const ar: Dictionary = {
     tabAll: "الكل",
     tabsLabel: "تصفية تبرعاتي",
     noneInTab: "لا توجد تبرعات هنا.",
+    activeBreakdown: "{confirmed} مؤكد · {pending} بانتظار المتبرع",
+    progressLabel: "التقدم",
+    progress: { reserved: "تم الحجز", confirmed: "تم التأكيد", pickedUp: "تم الاستلام" },
+    callDonor: "اتصل بالمتبرع",
+    nearSubtitle: "أقرب طعام إليك، على الخريطة وفي القائمة.",
     browseFood: "تصفح الطعام",
   },
 

@@ -30,9 +30,12 @@ const soonPin = pinIcon("#e07b2e");
 export default function DonationsMap({
   markers,
   user,
+  fitAll = false,
 }: {
   markers: DonationMarker[];
   user: { lat: number; lng: number } | null;
+  /** Zoom so every pin (and the visitor) is in view, instead of starting on the visitor. */
+  fitAll?: boolean;
 }) {
   const { t, dir } = useI18n();
   const center = user ?? CAIRO;
@@ -49,7 +52,7 @@ export default function DonationsMap({
         ariaLabel={t.map.browseLabel}
       >
         <BaseLayers />
-        <FollowUser user={user} />
+        {fitAll ? <FitAll markers={markers} user={user} /> : <FollowUser user={user} />}
 
         {markers.map((m) => (
           <Marker
@@ -88,6 +91,21 @@ export default function DonationsMap({
       </LeafletMap>
     </div>
   );
+}
+
+/** Fit the view around all pins and the visitor (dashboard "near you" map). */
+function FitAll({ markers, user }: { markers: DonationMarker[]; user: { lat: number; lng: number } | null }) {
+  const map = useMap();
+  const points = [...markers.map((m) => [m.lat, m.lng] as [number, number]), ...(user ? [[user.lat, user.lng] as [number, number]] : [])];
+  const key = points.map((p) => p.join(",")).join(";");
+  useEffect(() => {
+    if (points.length === 0) return;
+    if (points.length === 1) map.setView(points[0], 14);
+    else map.fitBounds(points, { padding: [40, 40], maxZoom: 15 });
+    // key: refit only when the points change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, key]);
+  return null;
 }
 
 /** When the shared location changes (new ?lat=&lng=), move the map there without re-creating it. */

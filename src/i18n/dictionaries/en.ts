@@ -207,6 +207,11 @@ const en = {
     tabAll: "All",
     tabsLabel: "Filter my donations",
     noneInTab: "No donations here.",
+    activeBreakdown: "{confirmed} confirmed · {pending} waiting for the donor",
+    progressLabel: "Progress",
+    progress: { reserved: "Reserved", confirmed: "Confirmed", pickedUp: "Picked up" },
+    callDonor: "Call the donor",
+    nearSubtitle: "The food closest to you, on the map and in the list.",
     browseFood: "Browse food",
   },
 
