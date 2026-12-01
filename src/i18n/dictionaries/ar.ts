@@ -719,6 +719,17 @@ const ar: Dictionary = {
     ],
     viewDonation: "عرض التبرع",
     backToDashboard: "العودة إلى لوحة التحكم",
+    eyebrowReservation: "تم إرسال الحجز",
+    eyebrowDonation: "تم نشر التبرع",
+    nowTitle: "ماذا يحدث الآن",
+    waitingDonor: "بانتظار المتبرع",
+    waitingText: "سيؤكد {name} حجزك. سيصلك إشعار، ويظهر رقم هاتفه في صفحة حجوزاتك.",
+    liveNow: "متاح الآن",
+    liveText: "يمكن للمستلمين القريبين من مكان الاستلام رؤيته على الخريطة وفي القائمة. سيصلك إشعار عندما يحجزه أحد.",
+    contact: "التواصل",
+    phoneLater: "يظهر بعد أن يؤكد المتبرع",
+    yourPhone: "رقمك، ويظهر للمستلم بعد أن تؤكد",
+    noPhone: "لا يوجد رقم هاتف في ملفك بعد",
   },
 
   impact: {

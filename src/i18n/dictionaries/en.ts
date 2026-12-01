@@ -650,6 +650,17 @@ const en = {
     ],
     viewDonation: "View donation",
     backToDashboard: "Back to dashboard",
+    eyebrowReservation: "Reservation sent",
+    eyebrowDonation: "Donation published",
+    nowTitle: "What happens now",
+    waitingDonor: "Waiting for the donor",
+    waitingText: "{name} will confirm your reservation. You'll get a notification, and their phone number appears on your Reservations page.",
+    liveNow: "Live now",
+    liveText: "Receivers near the pickup point can see it on the map and in the list. You'll get a notification when someone reserves it.",
+    contact: "Contact",
+    phoneLater: "Shown after the donor confirms",
+    yourPhone: "Your phone, shown to the receiver after you confirm",
+    noPhone: "No phone on your profile yet",
   },
 
   impact: {
