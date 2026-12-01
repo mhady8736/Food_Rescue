@@ -718,6 +718,12 @@ const en = {
 
   notFound: {
     title: "Page not found",
+    friendly: "Looks like this dish has already been enjoyed.",
+    longText: "The page or donation you're looking for may have expired, been picked up, or never existed. Plenty of other food is waiting to be rescued.",
+    searchLabel: "Search available food",
+    searchPlaceholder: "Search available food or areas…",
+    find: "Find food",
+    backHome: "Back to the home page",
     text: "The page you're looking for doesn't exist or was removed.",
     home: "Browse food",
   },
