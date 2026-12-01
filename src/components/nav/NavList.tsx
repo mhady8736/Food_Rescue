@@ -9,6 +9,9 @@ import { isActive, useCurrentPath } from "@/components/nav/NavLink";
 const pathOf = (href: string) => href.split(/[?#]/)[0];
 
 export function activeHref(current: string, items: MenuItem[]) {
+  // A link that claims this page explicitly wins (e.g. Dashboard on /donations/12/edit).
+  const claimed = items.find((item) => item.alsoActiveOn?.test(current));
+  if (claimed) return claimed.href;
   let best: string | null = null;
   for (const item of items) {
     if (item.href.includes("#")) continue; // in-page anchors are never "the current page"

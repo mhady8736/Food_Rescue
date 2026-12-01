@@ -28,7 +28,12 @@ export type MenuItem = {
   badgeTone?: "accent" | "danger";
   /** Screen-reader name of the link when the badge shows. */
   badgeLabel?: string;
+  /** Other pages where this link counts as the current one (e.g. editing a donation -> Dashboard). */
+  alsoActiveOn?: RegExp;
 };
+
+/** /donations/12/edit: the donor's own work, reached from "My donations" on the dashboard. */
+export const EDIT_DONATION = /^\/donations\/\d+\/edit$/;
 
 /** Public pages (navbar and the top of the mobile menu). */
 export function usePublicLinks(): MenuItem[] {
@@ -57,7 +62,7 @@ export function useAppLinks(user: NavUserInfo, counts: { unread: number; openRes
   const { t } = useI18n();
   if (!user) return publicLinksFor(t);
   const items: MenuItem[] = [
-    { href: "/dashboard", label: t.nav.dashboard, icon: LayoutDashboard },
+    { href: "/dashboard", label: t.nav.dashboard, icon: LayoutDashboard, alsoActiveOn: EDIT_DONATION },
     { href: "/donations", label: t.nav.browseFood, icon: UtensilsCrossed },
   ];
   if (user.role === "donor") items.push({ href: "/donations/new", label: t.nav.addDonation, icon: CirclePlus });

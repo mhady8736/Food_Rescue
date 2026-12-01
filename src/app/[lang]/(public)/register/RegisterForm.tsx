@@ -27,7 +27,6 @@ type LocationState =
 export function RegisterForm() {
   const router = useRouter();
   const { t, errorText, fieldErrors } = useI18n();
-  const [role, setRole] = useState<SignupRole>("donor");
   const [location, setLocation] = useState<LocationState>({ kind: "idle" });
   const [error, setError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -67,7 +66,8 @@ export function RegisterForm() {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
       password: String(form.get("password") ?? ""),
-      role,
+      // read from the form (not React state): a choice made before the page finished loading still counts
+      role: (form.get("role") === "receiver" ? "receiver" : "donor") as SignupRole,
       phone: optional("phone"),
       address: optional("address"),
       ...(location.kind === "done" ? { lat: location.lat, lng: location.lng } : {}),
@@ -102,34 +102,30 @@ export function RegisterForm() {
       <fieldset>
         <legend className={`${eyebrow} mb-3`}>{t.register.joinAs}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
+          {/* Uncontrolled radios: the browser keeps the choice (even one made before React loads)
+              and the look follows :checked through CSS (has-[:checked] / group-has-[:checked]). */}
           {roleOptions.map((option) => {
-            const selected = role === option.value;
             const Icon = option.value === "donor" ? Store : Users;
             return (
               <label
                 key={option.value}
-                className={`relative cursor-pointer rounded-2xl border-2 p-4 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint ${
-                  selected ? "border-primary bg-mint/30" : "border-transparent bg-surface hover:bg-surface-high"
-                }`}
+                className="group relative cursor-pointer rounded-2xl border-2 border-transparent bg-surface p-4 transition hover:bg-surface-high has-[:checked]:border-primary has-[:checked]:bg-mint/30 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint"
               >
                 {/* filled check when chosen, empty circle when not */}
                 <span
                   aria-hidden
-                  className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full ${
-                    selected ? "bg-primary text-white" : "border-2 border-forest/15 bg-white"
-                  }`}
+                  className="absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border-2 border-forest/15 bg-white text-transparent group-has-[:checked]:border-primary group-has-[:checked]:bg-primary group-has-[:checked]:text-white"
                 >
-                  {selected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
                 </span>
-                <span className={`mb-4 flex h-11 w-11 items-center justify-center rounded-full ${selected ? "bg-mint text-mint-ink" : "bg-white text-secondary"}`}>
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-secondary group-has-[:checked]:bg-mint group-has-[:checked]:text-mint-ink">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <input
                   type="radio"
                   name="role"
                   value={option.value}
-                  checked={selected}
-                  onChange={() => setRole(option.value)}
+                  defaultChecked={option.value === "donor"}
                   className="sr-only"
                 />
                 <span className="block font-heading text-lg font-semibold text-ink">{option.title}</span>
