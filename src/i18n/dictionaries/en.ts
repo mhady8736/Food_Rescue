@@ -487,6 +487,10 @@ const en = {
     cancel: "Cancel",
     saving: "Saving…",
     cancelConfirm: "Cancel this reservation?",
+    stats: { active: "Active", waiting: "Waiting for confirmation", ready: "Ready for pickup", completed: "Picked up" },
+    statsLabel: "Reservation numbers",
+    refLabel: "Reservation #{id}",
+    progressTitle: "Pickup progress",
   },
 
   notifications: {

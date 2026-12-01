@@ -539,6 +539,10 @@ const ar: Dictionary = {
     cancel: "إلغاء",
     saving: "جارٍ الحفظ…",
     cancelConfirm: "إلغاء هذا الحجز؟",
+    stats: { active: "نشطة", waiting: "بانتظار التأكيد", ready: "جاهزة للاستلام", completed: "تم استلامها" },
+    statsLabel: "أرقام الحجوزات",
+    refLabel: "حجز رقم {id}",
+    progressTitle: "مراحل الاستلام",
   },
 
   notifications: {
