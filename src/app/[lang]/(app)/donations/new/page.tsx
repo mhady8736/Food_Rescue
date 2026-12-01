@@ -24,7 +24,7 @@ export default async function NewDonationPage() {
     <main className="flex-1 pb-16">
       <Container className="pt-8 sm:pt-10">
         <header className="mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary">{t.donationForm.eyebrow}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-secondary">{t.donationForm.eyebrow}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.donationForm.newTitle}</h1>
           <p className="mt-2 max-w-2xl text-muted">{t.donationForm.newSubtitle}</p>
         </header>

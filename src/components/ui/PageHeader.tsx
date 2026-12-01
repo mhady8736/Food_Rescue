@@ -22,7 +22,7 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="border-b border-line bg-gradient-to-b from-mint/35 to-cream">
+    <div className="border-b border-line bg-linear-to-b from-mint/35 to-cream">
       <Container className="py-8 sm:py-10">
         {back && (
           <Link

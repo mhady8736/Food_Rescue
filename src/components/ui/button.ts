@@ -12,7 +12,7 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary text-white shadow-[0_4px_16px_rgb(1_45_29/0.12)] hover:bg-forest",
   accent: "bg-accent text-primary shadow-[0_8px_24px_rgb(253_172_106/0.28)] hover:bg-accent-strong",
-  secondary: "border-[1.5px] border-primary bg-transparent text-primary hover:bg-primary/[0.04]",
+  secondary: "border-[1.5px] border-primary bg-transparent text-primary hover:bg-primary/4",
   ghost: "text-muted hover:bg-surface hover:text-primary",
   danger: "border-[1.5px] border-danger/40 bg-white text-danger hover:bg-danger/5",
   dangerSolid: "bg-danger text-white shadow-sm hover:bg-danger/90", // final, destructive actions

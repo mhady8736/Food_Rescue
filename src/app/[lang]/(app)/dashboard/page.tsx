@@ -153,7 +153,7 @@ function DashStat({
     >
       <span
         aria-hidden
-        className={`absolute -end-6 -top-6 flex h-24 w-24 items-end justify-start rounded-full p-6 ${
+        className={`absolute -inset-e-6 -top-6 flex h-24 w-24 items-end justify-start rounded-full p-6 ${
           dark ? "bg-white/10 text-mint" : tone === "amber" ? "bg-accent-soft/60 text-accent-ink" : "bg-mint/50 text-mint-ink"
         }`}
       >
@@ -297,9 +297,9 @@ async function DonorView({ user, tab }: { user: User; tab?: string }) {
 
         {/* rescued so far, one line per unit */}
         <section aria-labelledby="impact-title" className="relative overflow-hidden rounded-[20px] bg-primary p-6 text-white shadow-lift">
-          <div aria-hidden className="absolute -end-16 -top-16 h-48 w-48 rounded-full bg-forest" />
+          <div aria-hidden className="absolute -inset-e-16 -top-16 h-48 w-48 rounded-full bg-forest" />
           <div className="relative">
-            <h2 id="impact-title" className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.1em] text-mint">
+            <h2 id="impact-title" className="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-mint">
               {t.dashboard.impactTitle}
               <Leaf className="h-5 w-5" aria-hidden />
             </h2>
@@ -583,7 +583,7 @@ async function ReceiverView({ user, query }: { user: User; query: Awaited<Search
           />
         ) : (
           <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            <div className="h-80 overflow-hidden rounded-[20px] shadow-card lg:sticky lg:top-28 lg:h-[30rem]">
+            <div className="h-80 overflow-hidden rounded-[20px] shadow-card lg:sticky lg:top-28 lg:h-120">
               <DonationsMapLazy markers={markers} user={location} fitAll />
             </div>
             <div className="flex flex-col gap-4">
@@ -604,7 +604,7 @@ async function AdminView() {
   const { t } = await getI18n();
   return (
     <section className="relative overflow-hidden rounded-3xl bg-primary p-8 text-cream sm:p-10">
-      <div aria-hidden className="pointer-events-none absolute -end-16 -top-16 h-56 w-56 rounded-full bg-forest" />
+      <div aria-hidden className="pointer-events-none absolute -inset-e-16 -top-16 h-56 w-56 rounded-full bg-forest" />
       <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-cream/10 text-mint">
         <ShieldCheck className="h-6 w-6" aria-hidden />
       </span>

@@ -39,7 +39,7 @@ export default async function ImpactPage() {
         <Image src="/images/receivers-kitchen.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l" />
         <Container>
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-mint">
+          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint motion-reduce:animate-none" aria-hidden />
             {t.impact.eyebrow}
           </p>

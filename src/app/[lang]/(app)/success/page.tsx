@@ -155,7 +155,7 @@ async function Layout({
             <CircleCheck className="h-10 w-10 text-primary" strokeWidth={2.2} />
           </span>
         </span>
-        <p className="mt-6 rounded-full bg-mint/60 px-4 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-mint-ink">{eyebrow}</p>
+        <p className="mt-6 rounded-full bg-mint/60 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-mint-ink">{eyebrow}</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-primary sm:text-5xl">{title}</h1>
         <p className="mt-3 text-lg text-muted">{text}</p>
       </div>
@@ -163,7 +163,7 @@ async function Layout({
       <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {/* the food and the pickup details */}
         <section className={`${card} p-4 sm:p-5`}>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] bg-surface">
+          <div className="relative aspect-video overflow-hidden rounded-[22px] bg-surface">
             <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full" iconClass="text-6xl" />
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/20 to-transparent" />
             <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-3 text-white">
@@ -192,9 +192,9 @@ async function Layout({
 
         {/* what happens now */}
         <section className="relative overflow-hidden rounded-[28px] bg-primary p-7 text-white shadow-lift">
-          <div aria-hidden className="absolute -end-20 -top-20 h-56 w-56 rounded-full bg-forest" />
+          <div aria-hidden className="absolute -inset-e-20 -top-20 h-56 w-56 rounded-full bg-forest" />
           <div className="relative">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-mint">{t.success.nowTitle}</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-mint">{t.success.nowTitle}</p>
             <span className="mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-mint" aria-hidden>
               <status.icon className="h-7 w-7" />
             </span>

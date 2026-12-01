@@ -37,7 +37,7 @@ export async function DonationCard({
   if (layout === "row") {
     return (
       <Link href={`/donations/${d.id}`} className={`group flex flex-col gap-4 p-3 sm:flex-row sm:p-4 ${card} ${cardHover}`}>
-        <div className="relative aspect-[16/10] shrink-0 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:h-auto sm:w-48 lg:w-52">
+        <div className="relative aspect-16/10 shrink-0 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:h-auto sm:w-48 lg:w-52">
           <DonationPhoto
             imageFile={d.imageFile}
             foodType={d.foodType}
@@ -45,12 +45,12 @@ export async function DonationCard({
             className="h-full w-full transition-transform duration-500 group-hover:scale-105 sm:absolute sm:inset-0"
           />
           {d.distanceKm !== null && (
-            <span className="glass absolute start-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-primary">
+            <span className="glass absolute inset-s-2.5 top-2.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-primary">
               {fmt(t.common.km, { km: f.number(d.distanceKm) })}
             </span>
           )}
           {d.status === "available" && (
-            <span className={`absolute bottom-2.5 start-2.5 ${expiryPill}`}>
+            <span className={`absolute bottom-2.5 inset-s-2.5 ${expiryPill}`}>
               <Timer className="h-3.5 w-3.5" aria-hidden />
               {f.expiresIn(d.expiryTime, now)}
             </span>
@@ -107,7 +107,7 @@ export async function DonationCard({
 
   return (
     <Link href={`/donations/${d.id}`} className={`group flex flex-col overflow-hidden ${card} ${cardHover}`}>
-      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+      <div className="relative aspect-16/10 overflow-hidden bg-surface">
         <DonationPhoto
           imageFile={d.imageFile}
           foodType={d.foodType}

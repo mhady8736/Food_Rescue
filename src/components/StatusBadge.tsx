@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/client";
 const GOOD = { pill: "border-mint bg-mint/40 text-mint-ink", dot: "bg-mint-ink" };
 const WAIT = { pill: "border-accent/40 bg-accent/15 text-accent-ink", dot: "bg-accent" };
 const DONE = { pill: "border-line bg-surface text-muted", dot: "bg-subtle" };
-const BAD = { pill: "border-danger/25 bg-danger/[0.08] text-danger", dot: "bg-danger" };
+const BAD = { pill: "border-danger/25 bg-danger/8 text-danger", dot: "bg-danger" };
 
 const styles: Record<string, { pill: string; dot: string }> = {
   available: GOOD,

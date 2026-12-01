@@ -93,7 +93,7 @@ export function DonationFilters() {
     >
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
+          <Search className="pointer-events-none absolute inset-s-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
           <input
             name="q"
             type="search"

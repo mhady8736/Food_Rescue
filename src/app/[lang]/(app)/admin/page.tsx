@@ -172,7 +172,7 @@ async function UsersTab({ adminId, query }: { adminId: number; query: Query }) {
         <p className="mt-3 rounded-[20px] border border-dashed border-forest/20 bg-white/60 px-6 py-10 text-center text-muted">{t.admin.noUsers}</p>
       ) : (
         <div className={`relative mt-3 overflow-x-auto ${card}`}>
-          <table className="w-full min-w-[44rem] text-sm">
+          <table className="w-full min-w-176 text-sm">
             <thead>
               <tr className="border-b border-line text-start text-[11px] uppercase tracking-[0.08em] text-muted">
                 <th scope="col" className="px-5 py-3 text-start font-semibold">{t.admin.columns.user}</th>

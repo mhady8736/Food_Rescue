@@ -38,7 +38,7 @@ export function ConfirmButton({
         ref={setDialog}
         aria-label={title}
         onClick={(e) => e.target === dialog && close()}
-        className="m-auto w-[28rem] max-w-[calc(100vw-2rem)] rounded-[28px] bg-white p-0 text-start text-ink shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-sm"
+        className="m-auto w-112 max-w-[calc(100vw-2rem)] rounded-[28px] bg-white p-0 text-start text-ink shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-sm"
       >
         <div className="p-6 sm:p-7">
           <div className="flex items-start gap-4">

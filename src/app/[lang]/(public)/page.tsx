@@ -35,7 +35,7 @@ import { listDonations } from "@/lib/donations";
 import { getPlatformStats } from "@/lib/stats";
 
 /** Arrows point "forward": right in English, left in Arabic. */
-const Forward = () => <ArrowRight className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />;
+const Forward = () => <ArrowRight className="h-4.5 w-4.5 rtl:-scale-x-100" aria-hidden />;
 
 export default async function Home() {
   const { t } = await getI18n();
@@ -45,7 +45,7 @@ export default async function Home() {
   return (
     <main className="flex-1">
       {/* ---------- Hero: full-width photo under a dark green veil */}
-      <section className="relative isolate flex min-h-[600px] items-center overflow-hidden pb-28 pt-20 sm:min-h-[640px] sm:pb-32">
+      <section className="relative isolate flex min-h-150 items-center overflow-hidden pb-28 pt-20 sm:min-h-160 sm:pb-32">
         <Image
           src="/images/hero-bakery.webp"
           alt=""
@@ -108,7 +108,7 @@ export default async function Home() {
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
             {t.home.steps.map((step, i) => (
               <li key={step.title} className={`flex flex-col gap-4 p-4 ${card} ${cardHover}`}>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface">
+                <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-surface">
                   <Image
                     src={["/images/step-post.webp", "/images/step-reserve.webp", "/images/step-pickup.webp"][i]}
                     alt=""
@@ -116,7 +116,7 @@ export default async function Home() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover"
                   />
-                  <span className="glass absolute start-3 top-3 rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                  <span className="glass absolute inset-s-3 top-3 rounded-full px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
                     {fmt(t.home.stepLabel, { n: `0${i + 1}` })}
                   </span>
                 </div>
@@ -170,8 +170,8 @@ export default async function Home() {
       <section className="pb-20 sm:pb-24">
         <Container>
           <div className="relative isolate overflow-hidden rounded-[28px] bg-primary px-6 py-14 text-center shadow-modal sm:px-12 sm:py-20">
-            <div aria-hidden className="absolute -end-24 -top-24 -z-10 h-80 w-80 rounded-full bg-forest blur-3xl" />
-            <div aria-hidden className="absolute -bottom-28 -start-16 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
+            <div aria-hidden className="absolute -inset-e-24 -top-24 -z-10 h-80 w-80 rounded-full bg-forest blur-3xl" />
+            <div aria-hidden className="absolute -bottom-28 -inset-s-16 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
             <p className="glass-dark mx-auto inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-mint">
               <Handshake className="h-3.5 w-3.5" aria-hidden />
               {t.home.heroEyebrow}
@@ -338,7 +338,7 @@ function AvailableSkeleton() {
         <div className="mb-8 h-20 w-80 max-w-full animate-pulse rounded-2xl bg-surface" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[460px] animate-pulse rounded-[20px] bg-surface" />
+            <div key={i} className="h-115 animate-pulse rounded-[20px] bg-surface" />
           ))}
         </div>
       </Container>
@@ -374,9 +374,9 @@ function Audience({
   const iconTile = tone === "mint" ? "bg-mint text-mint-ink" : "bg-accent-soft text-accent-ink";
   return (
     <div className="grid items-center gap-8 rounded-[28px] bg-surface p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
-      <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card ${reverse ? "lg:order-2" : ""}`}>
+      <div className={`relative aspect-4/3 overflow-hidden rounded-2xl shadow-card ${reverse ? "lg:order-2" : ""}`}>
         <Image src={photo} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-        <span className="glass absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold text-primary">
+        <span className="glass absolute inset-s-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold text-primary">
           <TagIcon className="h-4 w-4 text-secondary" aria-hidden />
           {photoTag}
         </span>
@@ -391,7 +391,7 @@ function Audience({
             return (
               <li key={point} className="flex items-center gap-4">
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconTile}`}>
-                  <Icon className="h-[18px] w-[18px]" aria-hidden />
+                  <Icon className="h-4.5 w-4.5" aria-hidden />
                 </span>
                 <span className="font-medium text-ink">{point}</span>
               </li>

@@ -109,12 +109,12 @@ export function RegisterForm() {
             return (
               <label
                 key={option.value}
-                className="group relative cursor-pointer rounded-2xl border-2 border-transparent bg-surface p-4 transition hover:bg-surface-high has-[:checked]:border-primary has-[:checked]:bg-mint/30 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint"
+                className="group relative cursor-pointer rounded-2xl border-2 border-transparent bg-surface p-4 transition hover:bg-surface-high has-[:checked]:border-primary has-[:checked]:bg-mint/30 has-focus-visible:ring-4 has-focus-visible:ring-mint"
               >
                 {/* filled check when chosen, empty circle when not */}
                 <span
                   aria-hidden
-                  className="absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border-2 border-forest/15 bg-white text-transparent group-has-[:checked]:border-primary group-has-[:checked]:bg-primary group-has-[:checked]:text-white"
+                  className="absolute inset-e-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border-2 border-forest/15 bg-white text-transparent group-has-[:checked]:border-primary group-has-[:checked]:bg-primary group-has-[:checked]:text-white"
                 >
                   <Check className="h-3.5 w-3.5" strokeWidth={3} />
                 </span>

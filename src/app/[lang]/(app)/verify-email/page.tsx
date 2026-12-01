@@ -49,7 +49,7 @@ async function Content() {
         </>
       ) : (
         <>
-          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.1em] text-secondary">{t.verify.eyebrow}</p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-secondary">{t.verify.eyebrow}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">{t.verify.title}</h1>
           <p className="mt-3 text-muted">
             <WithEmail text={t.verify.text} email={user.email} />

@@ -67,7 +67,7 @@ export function DonationPreview({
       <p className="mt-1 text-sm text-muted">{t.donationForm.previewText}</p>
 
       <div aria-hidden className="mt-4 overflow-hidden rounded-[20px] bg-white shadow-lift">
-        <div className="relative aspect-[16/10] bg-surface">
+        <div className="relative aspect-16/10 bg-surface">
           {/* eslint-disable-next-line @next/next/no-img-element -- a local preview (blob:), our photo route or a static file */}
           <img src={src} alt="" className="h-full w-full object-cover" />
           <div className="absolute inset-x-3 top-3 flex flex-wrap justify-between gap-2">

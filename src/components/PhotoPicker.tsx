@@ -91,7 +91,7 @@ export function PhotoPicker({
                   inputRef.current?.click();
                 }
               }}
-              className="inline-flex h-10 cursor-pointer items-center rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/[0.04] focus:outline-none focus:ring-2 focus:ring-mint"
+              className="inline-flex h-10 cursor-pointer items-center rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/4 focus:outline-none focus:ring-2 focus:ring-mint"
             >
               {hasPhoto ? t.donationForm.replacePhoto : t.donationForm.choosePhoto}
             </label>

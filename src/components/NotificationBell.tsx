@@ -21,7 +21,7 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
     >
       <Bell className="h-5 w-5" aria-hidden />
       {count > 0 && (
-        <span className="absolute -top-0.5 -end-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-cream">
+        <span className="absolute -top-0.5 -inset-e-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white ring-2 ring-cream">
           {count > 9 ? "9+" : count}
         </span>
       )}

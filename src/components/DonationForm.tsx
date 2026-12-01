@@ -92,7 +92,7 @@ function Section({ n, title, aside, children }: { n: number; title: React.ReactN
     <section className={`${card} p-5 sm:p-7`}>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-secondary">{fmt(t.home.stepLabel, { n: `0${n}` })}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-secondary">{fmt(t.home.stepLabel, { n: `0${n}` })}</p>
           <h2 className="mt-1 text-lg font-semibold text-ink">{title}</h2>
         </div>
         {aside}
@@ -241,7 +241,7 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
 
   // The date fields depend on the visitor's time zone, so the form renders in the browser only.
   if (!isClient) {
-    return <div className="h-[56rem] animate-pulse rounded-2xl bg-surface" aria-hidden />;
+    return <div className="h-224 animate-pulse rounded-2xl bg-surface" aria-hidden />;
   }
 
   const err = (field: string) => (errors[field] ? "border-danger focus:border-danger" : "");
@@ -276,7 +276,7 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
                 return (
                   <label
                     key={type}
-                    className={`relative flex cursor-pointer flex-col gap-3 rounded-2xl border-2 p-4 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mint ${
+                    className={`relative flex cursor-pointer flex-col gap-3 rounded-2xl border-2 p-4 transition has-focus-visible:ring-4 has-focus-visible:ring-mint ${
                       on ? "border-primary bg-mint/30" : "border-transparent bg-surface hover:bg-surface-high"
                     }`}
                   >
@@ -293,7 +293,7 @@ export function DonationForm({ mode, donationId, initial, donorName }: Props) {
                     </span>
                     <span className="text-sm font-semibold leading-snug text-ink">{f.food(type)}</span>
                     {on && (
-                      <span className="absolute end-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white" aria-hidden>
+                      <span className="absolute inset-e-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-white" aria-hidden>
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                     )}

@@ -57,7 +57,7 @@ export function AppTopBar(props: Props) {
   const { user, unread } = props;
 
   return (
-    <div className="flex h-[72px] items-center gap-3 px-5 sm:px-8 lg:h-20">
+    <div className="flex h-18 items-center gap-3 px-5 sm:px-8 lg:h-20">
       {/* phones and tablets: the logo (the sidebar is hidden) */}
       <Link href="/" aria-label={t.common.brand} className="shrink-0 rounded-xl lg:hidden">
         <Logo name={t.common.brand} sub={t.common.brandAlt} />
@@ -70,7 +70,7 @@ export function AppTopBar(props: Props) {
           // phones: no room here; "Add donation" is in the menu panel
           <div className="hidden sm:block">
             <Link href="/donations/new" className={button("primary", "md")}>
-              <Plus className="h-[18px] w-[18px]" aria-hidden />
+              <Plus className="h-4.5 w-4.5" aria-hidden />
               {t.dashboard.addDonation.replace(/^\+\s*/, "")}
             </Link>
           </div>
@@ -96,7 +96,7 @@ function SearchBox({ className = "", onSubmit }: { className?: string; onSubmit?
     <Form action="/donations" role="search" onSubmit={onSubmit} className={className}>
       <label className="relative block">
         <span className="sr-only">{t.nav.search}</span>
-        <Search className="pointer-events-none absolute start-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
+        <Search className="pointer-events-none absolute inset-s-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
         <input
           type="search"
           name="q"

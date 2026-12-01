@@ -15,8 +15,8 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col lg:ps-72">
-      {/* z-[1100]: above Leaflet maps (their panes and controls go up to 1000). */}
-      <aside className="fixed inset-y-0 start-0 z-[1100] hidden w-72 flex-col bg-surface lg:flex">
+      {/* z-1100: above Leaflet maps (their panes and controls go up to 1000). */}
+      <aside className="fixed inset-y-0 inset-s-0 z-1100 hidden w-72 flex-col bg-surface lg:flex">
         <Suspense
           fallback={
             <div className="flex h-20 items-center px-6">
@@ -28,11 +28,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </Suspense>
       </aside>
 
-      <header className="sticky top-0 z-[1100] bg-cream/85 shadow-[0_1px_8px_rgb(1_45_29/0.04)] backdrop-blur-xl">
+      <header className="sticky top-0 z-1100 bg-cream/85 shadow-[0_1px_8px_rgb(1_45_29/0.04)] backdrop-blur-xl">
         <SkipLink label={t.nav.skipToContent} />
         <Suspense
           fallback={
-            <div className="flex h-[72px] items-center px-5 sm:px-8 lg:h-20">
+            <div className="flex h-18 items-center px-5 sm:px-8 lg:h-20">
               <Link href="/" aria-label={t.common.brand} className="lg:hidden">
                 <Logo name={t.common.brand} sub={t.common.brandAlt} />
               </Link>

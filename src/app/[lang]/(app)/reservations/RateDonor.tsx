@@ -94,7 +94,7 @@ export function RateDonor({
         aria-labelledby={titleId}
         // Click on the dimmed backdrop (outside the panel) closes it.
         onClick={(e) => e.target === dialog && close()}
-        className="m-auto max-h-[92dvh] w-[36rem] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[28px] bg-white p-0 text-ink shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[92dvh] w-xl max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[28px] bg-white p-0 text-ink shadow-modal backdrop:bg-primary/40 backdrop:backdrop-blur-sm"
       >
         <form onSubmit={submit} className="space-y-6 p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">

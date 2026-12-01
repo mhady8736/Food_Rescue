@@ -49,7 +49,7 @@ export default async function DonationPage({ params }: PageProps<"/[lang]/donati
   return (
     <main className="flex-1 pb-16">
       <Container className="pt-6 sm:pt-8">
-        <Suspense fallback={<div className="mt-8 h-[32rem] animate-pulse rounded-[28px] bg-surface" />}>
+        <Suspense fallback={<div className="mt-8 h-128 animate-pulse rounded-[28px] bg-surface" />}>
           <Details params={params} />
         </Suspense>
       </Container>
@@ -104,7 +104,7 @@ async function Details({ params }: { params: PageProps<"/[lang]/donations/[id]">
               imageFile={d.imageFile}
               foodType={d.foodType}
               alt={fmt(t.donation.photoAlt, { food: f.food(d.foodType) })}
-              className="aspect-[16/10] w-full"
+              className="aspect-16/10 w-full"
             />
             <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
               <span className="rounded-full bg-white/95"><StatusBadge status={d.status} /></span>

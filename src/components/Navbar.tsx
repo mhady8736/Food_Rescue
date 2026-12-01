@@ -19,10 +19,10 @@ export async function Navbar() {
   ];
 
   return (
-    // z-[1100]: above Leaflet maps (their panes and controls go up to 1000).
-    <header className="sticky top-0 z-[1100] bg-cream/85 shadow-[0_1px_8px_rgb(1_45_29/0.04)] backdrop-blur-xl">
+    // z-1100: above Leaflet maps (their panes and controls go up to 1000).
+    <header className="sticky top-0 z-1100 bg-cream/85 shadow-[0_1px_8px_rgb(1_45_29/0.04)] backdrop-blur-xl">
       <SkipLink label={t.nav.skipToContent} />
-      <Container className="flex h-[72px] items-center gap-4 lg:h-20 lg:gap-8">
+      <Container className="flex h-18 items-center gap-4 lg:h-20 lg:gap-8">
         <Link href="/" aria-label={t.common.brand} className="shrink-0 rounded-xl">
           <Logo name={t.common.brand} sub={t.common.brandAlt} />
         </Link>
@@ -50,7 +50,7 @@ export function SkipLink({ label }: { label: string }) {
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+      className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
     >
       {label}
     </a>

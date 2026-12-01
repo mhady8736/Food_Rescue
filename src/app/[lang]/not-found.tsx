@@ -15,15 +15,15 @@ export default async function NotFound() {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex flex-1 items-center justify-center px-5 py-12 outline-none sm:py-16">
-        <div className="w-full max-w-4xl rounded-[32px] bg-white p-6 text-center shadow-lift sm:p-12">
-          <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+        <div className="w-full max-w-4xl rounded-4xl bg-white p-6 text-center shadow-lift sm:p-12">
+          <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-muted">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
             404 · {t.notFound.title}
           </p>
 
-          <div className="relative mx-auto mt-6 aspect-[21/9] max-w-2xl overflow-hidden rounded-[24px] bg-surface">
+          <div className="relative mx-auto mt-6 aspect-21/9 max-w-2xl overflow-hidden rounded-3xl bg-surface">
             <Image src="/images/hero-bakery.webp" alt="" fill sizes="(min-width: 768px) 672px, 100vw" className="object-cover" />
-            <span className="glass absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-primary">
+            <span className="glass absolute bottom-3 inset-s-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-primary">
               <UtensilsCrossed className="h-3.5 w-3.5" aria-hidden />
               {t.common.brand}
             </span>

@@ -1,0 +1,4 @@
+{
+  // design/ is the Stitch export (reference only, ignored by git): don't check its Tailwind classes.
+  "tailwindCSS.files.exclude": ["**/.git/**", "**/node_modules/**", "**/.hg/**", "**/.svn/**", "**/design/**"]
+}

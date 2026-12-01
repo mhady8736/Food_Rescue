@@ -33,7 +33,7 @@ export async function AuthLayout({
     <main className="flex-1 py-8 sm:py-12">
       <Container className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         {/* ---------- photo panel (large screens) */}
-        <aside className="relative isolate hidden min-h-[640px] overflow-hidden rounded-[28px] p-10 text-white shadow-lift lg:flex lg:flex-col">
+        <aside className="relative isolate hidden min-h-160 overflow-hidden rounded-[28px] p-10 text-white shadow-lift lg:flex lg:flex-col">
           <Image
             src={mode === "register" ? "/images/donor-chef.webp" : "/images/receivers-kitchen.webp"}
             alt=""
@@ -43,7 +43,7 @@ export async function AuthLayout({
           />
           <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-primary/80 via-primary/85 to-primary" />
 
-          <p className="glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-mint">
+          <p className="glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
             <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
             {t.home.heroEyebrow}
           </p>
@@ -65,7 +65,7 @@ export async function AuthLayout({
           </ol>
 
           <div className="mt-auto pt-8">
-            <Suspense fallback={<div className="h-[76px] rounded-2xl bg-white/10" aria-hidden />}>
+            <Suspense fallback={<div className="h-19 rounded-2xl bg-white/10" aria-hidden />}>
               <PanelStat />
             </Suspense>
           </div>

@@ -101,7 +101,7 @@ export function AccountMenu({ user }: { user: NonNullable<NavUserInfo> }) {
       {open && (
         <div
           id={panelId}
-          className="absolute end-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-white shadow-lift"
+          className="absolute inset-e-0 top-full z-10 mt-2 w-64 overflow-hidden rounded-2xl border border-line bg-white shadow-lift"
         >
           <div className="border-b border-line px-4 py-3">
             <p className="text-xs text-muted">{t.nav.signedInAs}</p>
@@ -171,7 +171,7 @@ export function LogoutIconButton() {
       title={t.nav.logOut}
       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-danger/10 hover:text-danger disabled:opacity-60"
     >
-      <LogOut className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />
+      <LogOut className="h-4.5 w-4.5 rtl:-scale-x-100" aria-hidden />
     </button>
   );
 }

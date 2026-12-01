@@ -167,12 +167,12 @@ async function ReservationCard({ reservation: r }: { reservation: MyReservation 
 
   return (
     <article className={`grid gap-5 p-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:p-5 lg:grid-cols-[16rem_minmax(0,1fr)] ${card}`}>
-      <Link href={`/donations/${d.id}`} className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:min-h-52">
+      <Link href={`/donations/${d.id}`} className="relative block aspect-16/10 overflow-hidden rounded-2xl bg-surface sm:aspect-auto sm:min-h-52">
         <DonationPhoto imageFile={d.imageFile} foodType={d.foodType} alt="" className="h-full w-full sm:absolute sm:inset-0" iconClass="text-4xl" />
-        <span className="absolute start-3 top-3 rounded-full bg-white/95"><StatusBadge status={r.status} /></span>
+        <span className="absolute inset-s-3 top-3 rounded-full bg-white/95"><StatusBadge status={r.status} /></span>
         {open && (
           <span
-            className={`absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
+            className={`absolute bottom-3 inset-s-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${
               expiresSoon(d.expiryTime, now) ? "bg-[#ffdad6] text-danger" : "bg-accent-soft text-accent-ink"
             }`}
           >

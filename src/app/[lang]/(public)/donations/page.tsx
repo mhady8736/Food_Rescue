@@ -36,7 +36,7 @@ export default async function DonationsPage({ searchParams }: PageProps<"/[lang]
         <Image src="/images/hero-bakery.webp" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-primary via-primary/90 to-primary/60 rtl:bg-linear-to-l" />
         <Container>
-          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-mint">
+          <p className="glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-mint">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-mint motion-reduce:animate-none" aria-hidden />
             {t.browse.eyebrow}
           </p>
@@ -149,7 +149,7 @@ async function Results({
       {showMap ? (
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {/* phones: the map first; large screens: the map stays in view next to the list */}
-          <div className="h-[22rem] overflow-hidden rounded-[20px] shadow-card sm:h-[28rem] lg:sticky lg:top-24 lg:order-2 lg:h-[calc(100dvh-8rem)]">
+          <div className="h-88 overflow-hidden rounded-[20px] shadow-card sm:h-112 lg:sticky lg:top-24 lg:order-2 lg:h-[calc(100dvh-8rem)]">
             <ResultsMap donations={donations} query={parsed.data} now={now} />
           </div>
           <div className="flex flex-col gap-4 lg:order-1">{list}</div>
