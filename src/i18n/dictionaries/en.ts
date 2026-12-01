@@ -574,6 +574,13 @@ const en = {
     changing: "Changing…",
     passwordChanged: "Your password was changed.",
     viewPublic: "View my public profile →",
+    eyebrow: "Account settings",
+    detailsText: "Your name and how people can reach you.",
+    locationText: "Where you usually are. It's used to show the food nearest to you.",
+    securityText: "Use at least 8 characters.",
+    emailLocked: "Email can't be changed",
+    accountTitle: "Your account",
+    memberSince: "Member since {date}",
   },
 
   publicProfile: {

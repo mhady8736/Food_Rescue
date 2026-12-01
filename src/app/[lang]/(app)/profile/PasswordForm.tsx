@@ -3,7 +3,10 @@
 // Change password: current + new. Sends POST /api/profile/password.
 import { useState } from "react";
 import { button } from "@/components/ui/button";
-import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles";
+import { ShieldCheck } from "lucide-react";
+import { PasswordInput } from "@/components/auth/PasswordInput";
+import { errorBoxClass, labelClass } from "@/components/form-styles";
+import { SettingsCard } from "./SettingsCard";
 import { useI18n } from "@/i18n/client";
 
 export function PasswordForm() {
@@ -50,38 +53,23 @@ export function PasswordForm() {
     errors[name] ? <p className="mt-1.5 text-sm text-danger">{errors[name]}</p> : null;
 
   return (
-    <form onSubmit={onSubmit} className="mt-5 space-y-5" noValidate>
+    <SettingsCard icon={ShieldCheck} title={t.profile.passwordTitle} text={t.profile.securityText}>
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="currentPassword" className={labelClass}>{t.profile.currentPassword}</label>
-          <input
-            id="currentPassword"
-            name="currentPassword"
-            type="password"
-            required
-            autoComplete="current-password"
-            className={inputClass}
-          />
+          <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" />
           {fieldError("currentPassword")}
         </div>
         <div>
           <label htmlFor="newPassword" className={labelClass}>{t.profile.newPassword}</label>
-          <input
-            id="newPassword"
-            name="newPassword"
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            placeholder={t.profile.newPasswordHint}
-            className={inputClass}
-          />
+          <PasswordInput id="newPassword" name="newPassword" autoComplete="new-password" placeholder={t.profile.newPasswordHint} meter />
           {fieldError("newPassword")}
         </div>
       </div>
 
       {error && <p role="alert" className={errorBoxClass}>{error}</p>}
-      {done && <p role="status" className="rounded-xl border border-forest/15 bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.passwordChanged}</p>}
+      {done && <p role="status" className="rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink">{t.profile.passwordChanged}</p>}
 
       <button
         type="submit"
@@ -91,5 +79,6 @@ export function PasswordForm() {
         {pending ? t.profile.changing : t.profile.changePassword}
       </button>
     </form>
+    </SettingsCard>
   );
 }

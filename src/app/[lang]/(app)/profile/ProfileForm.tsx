@@ -2,7 +2,8 @@
 
 // Edit name, phone, address and location. Sends PATCH /api/profile.
 // Empty phone/address = remove them. Location: click the map, use the browser location, or remove it.
-import { Crosshair, X } from "lucide-react";
+// One form shown as two cards (details, location) with one Save button, as in the design.
+import { Check, LocateFixed, Lock, MapPin, UserRound, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { button } from "@/components/ui/button";
 import { useState } from "react";
@@ -10,13 +11,17 @@ import { errorBoxClass, inputClass, labelClass } from "@/components/form-styles"
 import { LocationPickerLazy } from "@/components/map/MapLoaders";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/core";
+import { SettingsCard } from "./SettingsCard";
 
 type Coords = { lat: number; lng: number } | null;
 
 export function ProfileForm({
   user,
+  email,
 }: {
   user: { name: string; phone: string | null; address: string | null; lat: number | null; lng: number | null };
+  /** shown, but it can't be changed */
+  email: string;
 }) {
   const router = useRouter();
   const { t, errorText, fieldErrors } = useI18n();
@@ -92,102 +97,123 @@ export function ProfileForm({
     errors[name] ? <p className="mt-1.5 text-sm text-danger">{errors[name]}</p> : null;
 
   return (
-    <form onSubmit={onSubmit} className="mt-5 space-y-5" noValidate onChange={() => setDone(false)}>
-      <div>
-        <label htmlFor="name" className={labelClass}>{t.profile.name}</label>
-        <input id="name" name="name" defaultValue={user.name} required autoComplete="name" className={inputClass} />
-        {fieldError("name")}
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="phone" className={labelClass}>
-            {t.profile.phone} <span className="font-normal text-muted">{t.common.optional}</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            dir="ltr"
-            defaultValue={user.phone ?? ""}
-            autoComplete="tel"
-            className={inputClass}
-          />
-          {fieldError("phone")}
+    <form onSubmit={onSubmit} className="space-y-6" noValidate onChange={() => setDone(false)}>
+      <SettingsCard icon={UserRound} title={t.profile.detailsTitle} text={t.profile.detailsText}>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="name" className={labelClass}>{t.profile.name}</label>
+            <input id="name" name="name" defaultValue={user.name} required autoComplete="name" className={inputClass} />
+            {fieldError("name")}
+          </div>
+          <div>
+            <label htmlFor="phone" className={labelClass}>
+              {t.profile.phone} <span className="font-normal text-muted">{t.common.optional}</span>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              dir="ltr"
+              defaultValue={user.phone ?? ""}
+              autoComplete="tel"
+              className={`${inputClass} rtl:text-right`}
+            />
+            {fieldError("phone")}
+          </div>
+          <div className="sm:col-span-2">
+            <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
+              <label htmlFor="email" className="text-sm font-medium text-ink">{t.profile.email}</label>
+              <span className="inline-flex items-center gap-1 text-xs text-muted">
+                <Lock className="h-3.5 w-3.5" aria-hidden />
+                {t.profile.emailLocked}
+              </span>
+            </div>
+            <input id="email" value={email} readOnly dir="ltr" className={`${inputClass} cursor-not-allowed text-muted rtl:text-right`} />
+          </div>
         </div>
-        <div>
-          <label htmlFor="address" className={labelClass}>
-            {t.profile.address} <span className="font-normal text-muted">{t.common.optional}</span>
-          </label>
-          <input
-            id="address"
-            name="address"
-            dir="auto"
-            defaultValue={user.address ?? ""}
-            autoComplete="street-address"
-            className={inputClass}
-          />
-          {fieldError("address")}
-        </div>
-      </div>
+      </SettingsCard>
 
-      <div className="rounded-xl border border-line bg-cream px-4 py-3">
-        <p className="text-sm font-medium">{t.profile.location}</p>
-        <p className="mt-1 text-sm text-muted">
-          {coords
-            ? fmt(t.profile.locationSet, { lat: coords.lat.toFixed(4), lng: coords.lng.toFixed(4) })
-            : t.profile.locationNone}
-        </p>
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      <SettingsCard
+        icon={MapPin}
+        title={t.profile.location}
+        text={t.profile.locationText}
+        aside={
           <button
             type="button"
             onClick={shareLocation}
             disabled={locating}
-            className="font-medium text-forest underline-offset-4 hover:underline disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-secondary hover:bg-surface-high hover:text-primary disabled:opacity-60"
           >
-            <Crosshair className="me-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />
+            <LocateFixed className="h-4 w-4" aria-hidden />
             {locating ? t.profile.gettingLocation : t.profile.useLocation}
           </button>
-          {coords && (
-            <button
-              type="button"
-              onClick={() => {
-                setCoords(null);
+        }
+      >
+        <div className="space-y-4">
+          <div>
+            <label htmlFor="address" className={labelClass}>
+              {t.profile.address} <span className="font-normal text-muted">{t.common.optional}</span>
+            </label>
+            <input
+              id="address"
+              name="address"
+              dir="auto"
+              defaultValue={user.address ?? ""}
+              autoComplete="street-address"
+              className={inputClass}
+            />
+            {fieldError("address")}
+          </div>
+          {locationError && <p role="alert" className="text-xs text-danger">{locationError}</p>}
+          <div className="relative h-64 overflow-hidden rounded-2xl sm:h-72">
+            <LocationPickerLazy
+              value={coords}
+              onChange={(p) => {
+                setCoords(p);
                 setDone(false);
+                setLocationError(null);
               }}
-              className="inline-flex items-center gap-1 text-muted underline-offset-4 hover:text-primary hover:underline"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden />
-              {t.profile.clearLocation}
-            </button>
-          )}
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <p className="text-muted">
+              {coords
+                ? fmt(t.profile.locationSet, { lat: coords.lat.toFixed(4), lng: coords.lng.toFixed(4) })
+                : t.profile.locationNone}
+            </p>
+            {coords && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCoords(null);
+                  setDone(false);
+                }}
+                className="inline-flex items-center gap-1 font-medium text-muted hover:text-danger"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden />
+                {t.profile.clearLocation}
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-muted">{t.map.pickHint} {t.profile.locationHint}</p>
+          {fieldError("lat")}
         </div>
-        {locationError && <p className="mt-1 text-xs text-danger">{locationError}</p>}
-        <p className="mt-3 text-xs text-muted">{t.map.pickHint}</p>
-        <div className="mt-2 h-60 overflow-hidden rounded-lg border border-ink/10">
-          <LocationPickerLazy
-            value={coords}
-            onChange={(p) => {
-              setCoords(p);
-              setDone(false);
-              setLocationError(null);
-            }}
-          />
-        </div>
-        <p className="mt-1 text-xs text-muted">{t.profile.locationHint}</p>
-        {fieldError("lat")}
-      </div>
+      </SettingsCard>
 
       {error && <p role="alert" className={errorBoxClass}>{error}</p>}
-      {done && <p role="status" className="rounded-xl border border-forest/15 bg-mint/50 px-4 py-3 text-sm text-primary">{t.profile.saved}</p>}
+      {done && (
+        <p role="status" className="flex items-center gap-2 rounded-2xl bg-mint/50 px-4 py-3 text-sm font-medium text-mint-ink">
+          <Check className="h-4 w-4" aria-hidden />
+          {t.profile.saved}
+        </p>
+      )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className={button("primary", "md")}
-      >
-        {pending ? t.profile.saving : t.profile.save}
-      </button>
+      <div className="flex justify-end">
+        <button type="submit" disabled={pending} className={button("primary", "lg", "sm:min-w-52")}>
+          <Check className="h-4 w-4" aria-hidden />
+          {pending ? t.profile.saving : t.profile.save}
+        </button>
+      </div>
     </form>
   );
 }

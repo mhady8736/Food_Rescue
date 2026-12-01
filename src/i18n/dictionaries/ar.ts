@@ -637,6 +637,13 @@ const ar: Dictionary = {
     changing: "جارٍ التغيير…",
     passwordChanged: "تم تغيير كلمة المرور.",
     viewPublic: "عرض ملفي العام ←",
+    eyebrow: "إعدادات الحساب",
+    detailsText: "اسمك وطريقة التواصل معك.",
+    locationText: "المكان الذي تتواجد فيه عادةً، ويُستخدم لعرض أقرب طعام إليك.",
+    securityText: "استخدم 8 أحرف على الأقل.",
+    emailLocked: "لا يمكن تغيير البريد الإلكتروني",
+    accountTitle: "حسابك",
+    memberSince: "عضو منذ {date}",
   },
 
   publicProfile: {
